@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.7.5] - 2026-12-05 20:25 IST
+
+### Added (Gigs Marketplace)
+- **CodeCanyon Script Installation & Setup Gig (`gig-codecanyon-script-installation`)**:
+  - Added `/gigs/install-and-setup-any-codecanyon-script` to [src/data/gigs.ts](file:///g:/rakebig-com-new-site/src/data/gigs.ts) under `programming-tech`.
+  - Covers PHP / Laravel, Node.js, Flutter, and React Native CodeCanyon script deployment, admin panel configuration, SSL, SMTP, payment gateways, and signed mobile app builds across Basic (₹2,099 / $25), Standard (₹5,499 / $65), and Premium (₹12,599 / $150) tiers.
+  - Added fresh studio thumbnail [public/assets/gigs/gig-codecanyon-script-installation.jpg](file:///g:/rakebig-com-new-site/public/assets/gigs/gig-codecanyon-script-installation.jpg).
+  - Updated [public/sitemap.xml](file:///g:/rakebig-com-new-site/public/sitemap.xml) and [public/llms.txt](file:///g:/rakebig-com-new-site/public/llms.txt) for SEO and LLM indexing.
+
 ## [1.7.4] - 2026-10-25 10:41 IST
 
 ### Added (Documentation & SEO)

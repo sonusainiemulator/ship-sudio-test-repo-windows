@@ -1935,4 +1935,109 @@ export const GIGS_CATALOG: GigItem[] = [
       }
     ],
   },
+  {
+    id: "gig-codecanyon-script-installation",
+    slug: "install-and-setup-any-codecanyon-script",
+    title: "I will install and setup any CodeCanyon script, admin panel, and mobile apps",
+    category: "programming-tech",
+    subcategory: "Script Installation & Setup",
+    badge: "BESTSELLER",
+    seller: {
+      name: "Rakebig Deploy Core",
+      avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=100&h=100&fit=crop&crop=faces",
+      badge: "Top Rated",
+      role: "Senior PHP, Laravel, Node.js & Flutter Deployment Engineers",
+    },
+    rating: 4.9,
+    reviewsCount: 214,
+    ordersInQueue: 6,
+    thumbnail: "/assets/gigs/gig-codecanyon-script-installation.jpg",
+    shortDescription: "End-to-end CodeCanyon / Envato script installation on cPanel, VPS, or cloud servers. Complete PHP, Laravel, Node.js, Flutter & React Native setup with admin panel configuration, SSL, and payment gateways.",
+    packages: {
+      basic: {
+        name: "Basic",
+        title: "Web Script & Database Install",
+        description: "Complete installation of any PHP, Laravel, or Node.js CodeCanyon web script on your cPanel or VPS with database setup, SSL, and basic admin panel configuration.",
+        priceInr: 2099,
+        priceUsd: 25,
+        deliveryDays: 1,
+        revisions: "3 Revisions",
+        features: [
+          "CodeCanyon PHP / Laravel / Node.js script upload & setup",
+          "MySQL / PostgreSQL database creation & migration",
+          "Domain pointing, .htaccess & Let's Encrypt SSL setup",
+          "Basic admin panel configuration & site branding",
+          "Cron jobs & environment (.env) configuration",
+          "14 days post-install bug-fix warranty",
+        ],
+      },
+      standard: {
+        name: "Standard",
+        title: "Full Web Stack, SMTP & Payment Setup",
+        description: "Full production setup of web script + admin panel customization, SMTP transactional emails, payment gateways (Stripe/Razorpay/PayPal), Firebase/API keys, and server tuning.",
+        priceInr: 5499,
+        priceUsd: 65,
+        deliveryDays: 2,
+        revisions: "Unlimited Revisions",
+        features: [
+          "Everything in Basic",
+          "Complete admin panel configuration & role permissions",
+          "SMTP / Mailgun / SendGrid email delivery setup",
+          "Payment gateway integration (Stripe, PayPal, Razorpay)",
+          "Google Maps, reCAPTCHA & social login API setup",
+          "cPanel / aaPanel / Ubuntu VPS performance & security tuning",
+          "30 days post-launch technical support",
+        ],
+      },
+      premium: {
+        name: "Premium",
+        title: "Web + Flutter / React Native App Setup",
+        description: "Complete turnkey deployment: backend web script + admin panel + Flutter or React Native mobile app reskinning, API connection, Firebase push notifications, and release APK/AAB & IPA build.",
+        priceInr: 12599,
+        priceUsd: 150,
+        deliveryDays: 4,
+        revisions: "Unlimited Revisions",
+        features: [
+          "Everything in Standard",
+          "Flutter or React Native Android & iOS app configuration",
+          "App branding (logo, splash screen, package name & colors)",
+          "REST API linking between mobile apps & admin backend",
+          "Firebase Auth, FCM push notifications & Google Maps SDK",
+          "Signed release APK/AAB & Xcode iOS archive ready for stores",
+          "60 days dedicated deployment & troubleshooting SLA",
+        ],
+      },
+    },
+    technologies: ["PHP / Laravel", "Node.js", "Flutter", "React Native", "cPanel / VPS", "MySQL & Firebase"],
+    seoKeywords: [
+      "CodeCanyon script installation",
+      "install CodeCanyon PHP script",
+      "Laravel script setup cPanel VPS",
+      "Flutter CodeCanyon app setup",
+      "React Native CodeCanyon setup",
+      "Node.js script deployment",
+      "Envato script installation service",
+      "CodeCanyon admin panel configuration",
+      "hire CodeCanyon developer",
+      "mobile app compilation APK AAB"
+    ],
+    faqs: [
+      {
+        question: "Which types of CodeCanyon scripts and tech stacks do you install?",
+        answer: "We install and configure all major CodeCanyon web and mobile stacks, including PHP (CodeIgniter, Core PHP, Laravel), Node.js / Express / Next.js backends, Flutter mobile apps, and React Native apps across SaaS, eCommerce, LMS, POS, taxi, and delivery scripts."
+      },
+      {
+        question: "What hosting or server environments are supported?",
+        answer: "We deploy on shared hosting (cPanel, Plesk, Hostinger hPanel) as well as cloud VPS servers (DigitalOcean, AWS EC2, Contabo, Hetzner, Vultr) using aaPanel, Coolify, Nginx, Apache, or Docker with full SSL."
+      },
+      {
+        question: "Do I need to provide my own CodeCanyon purchase license?",
+        answer: "Yes. You provide the original CodeCanyon zip archive and purchase code/license key, along with your hosting/VPS access and API keys (payment gateways, Firebase, Google Maps, SMTP) so everything is configured cleanly under your ownership."
+      },
+      {
+        question: "Can you fix installation errors or missing server extensions?",
+        answer: "Yes! If your script fails due to PHP version mismatches, missing ionCube/extensions, Composer/NPM dependency issues, or CORS/API errors, we resolve all environment issues and verify the live admin panel and app connectivity before delivery."
+      }
+    ],
+  },
 ];

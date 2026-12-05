@@ -227,6 +227,11 @@ Fixed transparent pricing, SLA warranties, direct engineer communication, and 10
     - Pricing: From $59 (₹4,999) / Standard $219 (₹16,999) / Premium $449 (₹34,999).
     - Technologies: Hermes Agent, OpenClaw, n8n, Model Context Protocol (MCP), Claude AI.
 
+17. Install & Setup Any CodeCanyon Script, Admin Panel & Mobile Apps (https://www.rakebig.com/gigs/install-and-setup-any-codecanyon-script)
+    - Scope: End-to-end installation and configuration of CodeCanyon / Envato scripts (PHP, Laravel, Node.js, Flutter, React Native) on cPanel or VPS with admin panel setup, SSL, SMTP, payment gateways, and signed mobile builds.
+    - Pricing: Basic $25 (₹2,099) / Standard $65 (₹5,499) / Premium $150 (₹12,599).
+    - Technologies: PHP / Laravel, Node.js, Flutter, React Native, cPanel / VPS, MySQL & Firebase.
+
 ## Company, Culture & Case Studies
 - About Us: https://www.rakebig.com/about
   - Detailed agency background, 100% source code ownership philosophy, engineering standards, and global offices in India (HQ) and London (UK).
