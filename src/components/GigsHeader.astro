@@ -2121,11 +2121,13 @@ const whatsappPhoneClean = SUPPORT_PHONE.replace(/[^0-9]/g, "");
     background: #ffffff;
     border-top: 1px solid #e4e5e7;
     border-bottom: 1px solid #e4e5e7;
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.09);
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
     visibility: hidden;
     opacity: 0;
     transform: translateY(4px);
-    transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s;
+    transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s;
     pointer-events: none;
     z-index: 100;
   }
@@ -2139,7 +2141,7 @@ const whatsappPhoneClean = SUPPORT_PHONE.replace(/[^0-9]/g, "");
 
   .gh-mega-container {
     position: relative;
-    padding: 24px 20px 28px 20px;
+    padding: 16px 20px 18px 20px;
   }
 
   .gh-mega-panel {
@@ -2151,28 +2153,23 @@ const whatsappPhoneClean = SUPPORT_PHONE.replace(/[^0-9]/g, "");
   }
 
   .gh-mega-columns {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 32px 36px;
-    align-items: start;
-  }
-
-  .gh-mega-panel--ai .gh-mega-columns {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 28px 48px;
+    column-count: 4;
+    column-gap: 24px;
   }
 
   .gh-mega-group {
-    display: flex;
-    flex-direction: column;
-    margin-bottom: 8px;
+    display: block;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 16px;
   }
 
   .gh-mega-group__title {
-    font-size: 0.95rem;
+    font-size: 0.86rem;
     font-weight: 700;
     color: #222325;
-    margin: 0 0 14px 0;
+    margin: 0 0 6px 0;
+    line-height: 1.3;
     letter-spacing: -0.01em;
   }
 
@@ -2182,18 +2179,21 @@ const whatsappPhoneClean = SUPPORT_PHONE.replace(/[^0-9]/g, "");
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 3px;
   }
 
   .gh-mega-item {
     display: inline-flex;
     align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    font-size: 0.86rem;
+    justify-content: flex-start;
+    gap: 6px;
+    width: auto;
+    max-width: 100%;
+    font-size: 0.815rem;
+    line-height: 1.35;
     color: #62646a;
     text-decoration: none;
-    padding: 1px 0;
+    padding: 2px 0;
     transition: color 0.15s ease;
   }
 
@@ -2206,15 +2206,14 @@ const whatsappPhoneClean = SUPPORT_PHONE.replace(/[^0-9]/g, "");
   }
 
   .gh-tag-pill {
-    font-size: 0.62rem;
+    font-size: 0.58rem;
     font-weight: 700;
-    padding: 1px 6px;
+    padding: 1px 5px;
     border-radius: 9999px;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    line-height: 1.3;
+    line-height: 1.25;
     flex-shrink: 0;
-    margin-left: 6px;
   }
 
   .gh-tag-pill--new {
@@ -2238,13 +2237,13 @@ const whatsappPhoneClean = SUPPORT_PHONE.replace(/[^0-9]/g, "");
   .gh-mega-action-link {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     color: #4361ee;
-    font-size: 0.86rem;
+    font-size: 0.8rem;
     font-weight: 600;
     text-decoration: none;
-    margin-top: 14px;
-    padding-top: 10px;
+    margin-top: 8px;
+    padding-top: 6px;
     border-top: 1px solid #f1f2f4;
     transition: all 0.15s ease;
   }
@@ -2255,8 +2254,8 @@ const whatsappPhoneClean = SUPPORT_PHONE.replace(/[^0-9]/g, "");
   }
 
   .gh-wand-icon {
-    width: 14px;
-    height: 14px;
+    width: 13px;
+    height: 13px;
     stroke-width: 2.2;
     flex-shrink: 0;
   }
@@ -2265,9 +2264,9 @@ const whatsappPhoneClean = SUPPORT_PHONE.replace(/[^0-9]/g, "");
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    margin-top: 24px;
-    padding: 14px 20px;
+    gap: 14px;
+    margin-top: 12px;
+    padding: 10px 16px;
     border-top: 1px solid #f1f2f4;
     background: #fafafa;
     border-radius: 6px;

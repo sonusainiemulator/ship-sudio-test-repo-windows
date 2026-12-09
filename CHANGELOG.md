@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.7.6] - 2026-12-09 21:30 IST
+
+### Improved (Gigs Header Mega Menu)
+- **Compact Fiverr-Style Desktop Mega Menu ([src/components/GigsHeader.astro](file:///g:/rakebig-com-new-site/src/components/GigsHeader.astro))**:
+  - Switched `.gh-mega-columns` from stretched CSS Grid rows to 4-column masonry layout (`column-count: 4; column-gap: 24px;` with `break-inside: avoid`) to eliminate large vertical whitespace gaps beneath shorter category groups.
+  - Tightened container padding (`16px 20px 18px`), group spacing (`margin-bottom: 16px`, title `margin-bottom: 6px`), item spacing (`gap: 3px`, `0.815rem`, `line-height: 1.35`), and bottom banner padding.
+  - Placed `NEW` / `HOT` / `POPULAR` pills directly inline beside each link label (`justify-content: flex-start; gap: 6px`) instead of pushing them to the far right edge, and added `max-height: calc(100vh - 120px); overflow-y: auto` for smaller viewports.
+
 ## [1.7.5] - 2026-12-05 20:25 IST
 
 ### Added (Gigs Marketplace)
