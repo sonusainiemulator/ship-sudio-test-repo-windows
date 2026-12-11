@@ -87,6 +87,7 @@ Hub: https://www.rakebig.com/solutions
 
 ## Pre-Engineered App Clones (100% Source Code Ownership)
 Hub: https://www.rakebig.com/clones
+Flagship All-in-One SuperApp: https://www.rakebig.com/superapp (Multi-Vendor Commerce, Ride-Hailing, On-Demand Services, Unified Wallet, Laravel + Flutter + Vue.js)
 
 1. Zepto Clone (https://www.rakebig.com/clones/zepto-clone)
    - Sub-10-minute quick-commerce grocery delivery platform with customer apps, dark-store pickers, and fleet dispatch.

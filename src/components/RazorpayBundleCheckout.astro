@@ -1,0 +1,1090 @@
+---
+import {
+  BUNDLE_DELIVERABLES,
+  RAZORPAY_BUNDLE_CONFIG,
+} from "../data/perfexMobileBundle";
+import { SUPPORT_EMAIL, SUPPORT_PHONE } from "../consts";
+
+const cleanPhone = SUPPORT_PHONE.replace(/[^0-9]/g, "");
+const clientConfig = {
+  keyId: RAZORPAY_BUNDLE_CONFIG.keyId,
+  createOrderEndpoint: RAZORPAY_BUNDLE_CONFIG.createOrderEndpoint,
+  verifyPaymentEndpoint: RAZORPAY_BUNDLE_CONFIG.verifyPaymentEndpoint,
+  currency: RAZORPAY_BUNDLE_CONFIG.currency,
+  amountUsd: RAZORPAY_BUNDLE_CONFIG.amountUsd,
+  amountSubunits: RAZORPAY_BUNDLE_CONFIG.amountSubunits,
+  productName: RAZORPAY_BUNDLE_CONFIG.productName,
+  productDescription: RAZORPAY_BUNDLE_CONFIG.productDescription,
+  deliverables: BUNDLE_DELIVERABLES,
+};
+---
+
+<div
+  class="rzp-modal"
+  id="perfex-bundle-modal"
+  aria-hidden="true"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="rzp-modal-title"
+  data-config={JSON.stringify(clientConfig)}
+>
+  <div class="rzp-modal__backdrop" data-close-bundle-checkout></div>
+
+  <div class="rzp-modal__dialog">
+    <button
+      type="button"
+      class="rzp-modal__close"
+      aria-label="Close checkout modal"
+      data-close-bundle-checkout
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="18" height="18" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+
+    <!-- STEP 1: CHECKOUT FORM -->
+    <div class="rzp-step" id="rzp-step-checkout">
+      <div class="rzp-header">
+        <div class="rzp-badge">
+          <span class="rzp-badge__dot"></span>
+          <span>INSTANT SOURCE CODE DELIVERY • 50% OFF BUNDLE</span>
+        </div>
+        <h2 class="rzp-title" id="rzp-modal-title">
+          Complete Payment &amp; Unlock Instant Download
+        </h2>
+        <p class="rzp-sub">
+          Get full Flutter source code for <strong>Customer App + Admin App</strong> (Perfex CRM &amp; Perfex SaaS) immediately after Razorpay confirmation.
+        </p>
+      </div>
+
+      <div class="rzp-layout">
+        <!-- Order Summary -->
+        <div class="rzp-summary">
+          <div class="rzp-summary__top">
+            <span class="rzp-summary__tag">ALL-IN-1 BUNDLE</span>
+            <div class="rzp-summary__price-row">
+              <span class="rzp-summary__strike">$998</span>
+              <span class="rzp-summary__price">$499</span>
+              <span class="rzp-summary__usd">USD</span>
+            </div>
+            <p class="rzp-summary__once">One-time payment • Lifetime license • Zero monthly fees</p>
+          </div>
+
+          <ul class="rzp-summary__list">
+            <li>
+              <span class="rzp-check">✓</span>
+              <span>Perfex CRM Customer App (Android &amp; iOS Flutter Source)</span>
+            </li>
+            <li>
+              <span class="rzp-check">✓</span>
+              <span>Perfex CRM Admin &amp; Staff App (Android &amp; iOS Flutter Source)</span>
+            </li>
+            <li>
+              <span class="rzp-check">✓</span>
+              <span>Perfex CRM + Perfex SaaS Multi-Tenant REST API Module</span>
+            </li>
+            <li>
+              <span class="rzp-check">✓</span>
+              <span>Full Docs, Postman Collection &amp; Store Release Guide</span>
+            </li>
+          </ul>
+
+          <div class="rzp-trust">
+            <div class="rzp-trust__row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <span>Secured by <strong>Razorpay</strong> 256-bit SSL Checkout</span>
+            </div>
+            <div class="rzp-trust__cards">
+              <span>VISA</span>
+              <span>MASTERCARD</span>
+              <span>AMEX</span>
+              <span>UPI</span>
+              <span>NETBANKING</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Buyer Details Form -->
+        <form class="rzp-form" id="rzp-checkout-form" novalidate>
+          <div class="rzp-field">
+            <label for="rzp-buyer-name">Full Name <span class="req">*</span></label>
+            <input
+              id="rzp-buyer-name"
+              name="name"
+              type="text"
+              required
+              placeholder="e.g. Rahul Sharma"
+              autocomplete="name"
+            />
+          </div>
+
+          <div class="rzp-field">
+            <label for="rzp-buyer-email">Email Address (for license &amp; receipt) <span class="req">*</span></label>
+            <input
+              id="rzp-buyer-email"
+              name="email"
+              type="email"
+              required
+              placeholder="you@company.com"
+              autocomplete="email"
+            />
+          </div>
+
+          <div class="rzp-field-row">
+            <div class="rzp-field">
+              <label for="rzp-buyer-phone">WhatsApp / Phone <span class="req">*</span></label>
+              <input
+                id="rzp-buyer-phone"
+                name="phone"
+                type="tel"
+                required
+                placeholder="+1 555 234 5678"
+                autocomplete="tel"
+              />
+            </div>
+
+            <div class="rzp-field">
+              <label for="rzp-crm-edition">Your Perfex Setup</label>
+              <select id="rzp-crm-edition" name="edition">
+                <option value="both">Both Perfex CRM &amp; SaaS</option>
+                <option value="perfex-crm">Standard Perfex CRM</option>
+                <option value="perfex-saas">Perfex CRM SaaS (Multi-Tenant)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="rzp-error" id="rzp-form-error" role="alert" hidden></div>
+
+          {!RAZORPAY_BUNDLE_CONFIG.keyId && (
+            <div class="rzp-dev-notice">
+              <strong>Setup Note:</strong> Set <code>PUBLIC_RAZORPAY_KEY_ID</code> in your environment to launch live Razorpay checkout. You can click below to preview the checkout &amp; instant download vault flow now.
+            </div>
+          )}
+
+          <button type="submit" class="rzp-pay-btn" id="rzp-pay-submit">
+            <span class="rzp-pay-btn__label">
+              {RAZORPAY_BUNDLE_CONFIG.keyId
+                ? "Pay $499 USD via Razorpay"
+                : "Pay $499 USD via Razorpay (Test Preview)"}
+            </span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="18" height="18" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+
+          <p class="rzp-form-note">
+            Instant redirect to your source code download vault immediately upon payment. Questions?{" "}
+            <a href={`https://wa.me/${cleanPhone}?text=${encodeURIComponent("Hi Rakebig, I have a question before purchasing the $499 Perfex CRM Mobile App Bundle.")}`} target="_blank" rel="noopener noreferrer">
+              Chat on WhatsApp
+            </a>
+          </p>
+        </form>
+      </div>
+    </div>
+
+    <!-- STEP 2: INSTANT SOURCE CODE DOWNLOAD VAULT -->
+    <div class="rzp-step rzp-vault" id="rzp-step-vault" hidden>
+      <div class="rzp-vault__head">
+        <div class="rzp-vault__check" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" width="28" height="28">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <div>
+          <span class="rzp-vault__eyebrow" id="rzp-vault-mode-label">PAYMENT VERIFIED • INSTANT ACCESS UNLOCKED</span>
+          <h2 class="rzp-vault__title">Your Perfex Mobile App Source Code is Ready</h2>
+          <p class="rzp-vault__sub">
+            Download all 4 packages below. Save your license key and payment reference for priority support.
+          </p>
+        </div>
+      </div>
+
+      <div class="rzp-receipt">
+        <div>
+          <span>Payment ID</span>
+          <strong id="rzp-receipt-payment-id">—</strong>
+        </div>
+        <div>
+          <span>License Key</span>
+          <strong id="rzp-receipt-license">—</strong>
+        </div>
+        <div>
+          <span>Buyer Email</span>
+          <strong id="rzp-receipt-email">—</strong>
+        </div>
+        <div>
+          <span>Amount Paid</span>
+          <strong>$499.00 USD</strong>
+        </div>
+      </div>
+
+      <div class="rzp-downloads" id="rzp-downloads-list">
+        {BUNDLE_DELIVERABLES.map((item) => (
+          <div class="rzp-dl-card" data-dl-id={item.id}>
+            <div class="rzp-dl-card__info">
+              <div class="rzp-dl-card__meta">
+                <span class="rzp-dl-card__stack">{item.stack}</span>
+                <span class="rzp-dl-card__size">{item.size}</span>
+              </div>
+              <h3 class="rzp-dl-card__title">{item.title}</h3>
+              <p class="rzp-dl-card__desc">{item.description}</p>
+              <code class="rzp-dl-card__file">{item.fileName}</code>
+            </div>
+            <a
+              href={item.downloadUrl}
+              class="rzp-dl-card__btn"
+              data-dl-btn={item.id}
+              download={item.fileName}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download ZIP</span>
+            </a>
+          </div>
+        ))}
+      </div>
+
+      <div class="rzp-vault__footer">
+        <div class="rzp-vault__support">
+          <strong>Need white-labeling or Play Store / App Store publishing?</strong>
+          <span>Send your Payment ID to our team on WhatsApp or {SUPPORT_EMAIL} for fast setup assistance.</span>
+        </div>
+        <div class="rzp-vault__actions">
+          <a
+            id="rzp-vault-wa-link"
+            href={`https://wa.me/${cleanPhone}?text=${encodeURIComponent("Hi Rakebig, I just purchased the $499 Perfex CRM Mobile App Bundle!")}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rzp-wa-btn"
+          >
+            WhatsApp Priority Onboarding →
+          </a>
+          <button type="button" class="rzp-reset-btn" id="rzp-reset-session">
+            New Order
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const modal = document.getElementById("perfex-bundle-modal");
+    if (!modal || modal.dataset.bound === "1") return;
+    modal.dataset.bound = "1";
+
+    const config = JSON.parse(modal.dataset.config || "{}");
+    const STORAGE_KEY = "rakebig_perfex_bundle_unlock_v1";
+
+    const stepCheckout = document.getElementById("rzp-step-checkout");
+    const stepVault = document.getElementById("rzp-step-vault");
+    const form = document.getElementById("rzp-checkout-form");
+    const errorBox = document.getElementById("rzp-form-error");
+    const submitBtn = document.getElementById("rzp-pay-submit");
+    const resetBtn = document.getElementById("rzp-reset-session");
+
+    const openModal = (prefillEdition) => {
+      modal.classList.add("is-open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+
+      if (prefillEdition) {
+        const select = document.getElementById("rzp-crm-edition");
+        if (select) select.value = prefillEdition;
+      }
+
+      const saved = readSavedUnlock();
+      if (saved) {
+        showVault(saved);
+      } else {
+        showCheckout();
+      }
+    };
+
+    const closeModal = () => {
+      modal.classList.remove("is-open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    };
+
+    const showCheckout = () => {
+      if (stepCheckout) stepCheckout.hidden = false;
+      if (stepVault) stepVault.hidden = true;
+    };
+
+    const showVault = (unlock) => {
+      if (stepCheckout) stepCheckout.hidden = true;
+      if (stepVault) stepVault.hidden = false;
+
+      const payEl = document.getElementById("rzp-receipt-payment-id");
+      const licEl = document.getElementById("rzp-receipt-license");
+      const mailEl = document.getElementById("rzp-receipt-email");
+      const modeEl = document.getElementById("rzp-vault-mode-label");
+      const waLink = document.getElementById("rzp-vault-wa-link");
+
+      if (payEl) payEl.textContent = unlock.paymentId;
+      if (licEl) licEl.textContent = unlock.licenseKey;
+      if (mailEl) mailEl.textContent = unlock.email;
+      if (modeEl) {
+        modeEl.textContent = unlock.isPreview
+          ? "TEST PREVIEW MODE • DEMO UNLOCK (ADD LIVE RAZORPAY KEY FOR PRODUCTION)"
+          : "PAYMENT VERIFIED • INSTANT ACCESS UNLOCKED";
+      }
+
+      if (waLink) {
+        const msg = encodeURIComponent(
+          `Hi Rakebig, I unlocked the $499 Perfex Mobile App Bundle (Payment ID: ${unlock.paymentId}, License: ${unlock.licenseKey}, Email: ${unlock.email}).`
+        );
+        const baseHref = waLink.getAttribute("href")?.split("?")[0] || "";
+        if (baseHref) waLink.setAttribute("href", `${baseHref}?text=${msg}`);
+      }
+
+      // Apply any server-returned signed URLs if present
+      if (unlock.signedUrls && typeof unlock.signedUrls === "object") {
+        Object.entries(unlock.signedUrls).forEach(([id, url]) => {
+          const btn = modal.querySelector(`[data-dl-btn="${id}"]`);
+          if (btn && typeof url === "string") {
+            btn.setAttribute("href", url);
+          }
+        });
+      }
+
+      // Guard placeholder download links so user gets clear feedback if ZIP URLs aren't wired yet
+      modal.querySelectorAll("[data-dl-btn]").forEach((btn) => {
+        if (btn.dataset.dlBound === "1") return;
+        btn.dataset.dlBound = "1";
+        btn.addEventListener("click", (e) => {
+          const href = btn.getAttribute("href") || "";
+          if (href.startsWith("#download-")) {
+            e.preventDefault();
+            const card = btn.closest("[data-dl-id]");
+            const fileName = card?.querySelector(".rzp-dl-card__file")?.textContent || "bundle.zip";
+            alert(
+              `Ready for download: ${fileName}\n\nConfigure your hosted ZIP URL via PUBLIC_DOWNLOAD_* env vars in src/data/perfexMobileBundle.ts (or return signedUrls from your verify endpoint) to serve the archive directly.`
+            );
+          }
+        });
+      });
+    };
+
+    const readSavedUnlock = () => {
+      try {
+        const raw = sessionStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch {
+        return null;
+      }
+    };
+
+    const saveUnlock = (data) => {
+      try {
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch {
+        // ignore storage quota errors
+      }
+    };
+
+    const generateLicenseKey = (paymentId) => {
+      const tail = String(paymentId || "DEMO")
+        .replace(/[^A-Za-z0-9]/g, "")
+        .slice(-8)
+        .toUpperCase();
+      return `RB-PRF-${tail.padStart(8, "X")}`;
+    };
+
+    const loadRazorpaySdk = () =>
+      new Promise((resolve, reject) => {
+        if (window.Razorpay) return resolve(window.Razorpay);
+        const existing = document.querySelector('script[src*="checkout.razorpay.com/v1/checkout.js"]');
+        if (existing) {
+          existing.addEventListener("load", () => resolve(window.Razorpay));
+          existing.addEventListener("error", () => reject(new Error("Failed to load Razorpay SDK")));
+          return;
+        }
+        const s = document.createElement("script");
+        s.src = "https://checkout.razorpay.com/v1/checkout.js";
+        s.async = true;
+        s.onload = () => resolve(window.Razorpay);
+        s.onerror = () => reject(new Error("Could not load Razorpay Checkout SDK. Check your connection."));
+        document.head.appendChild(s);
+      });
+
+    const showError = (msg) => {
+      if (!errorBox) return;
+      errorBox.textContent = msg;
+      errorBox.hidden = false;
+    };
+
+    const clearError = () => {
+      if (!errorBox) return;
+      errorBox.textContent = "";
+      errorBox.hidden = true;
+    };
+
+    const setLoading = (loading) => {
+      if (!submitBtn) return;
+      submitBtn.disabled = loading;
+      submitBtn.classList.toggle("is-loading", loading);
+    };
+
+    // Bind open/close triggers across the landing page
+    document.querySelectorAll("[data-open-bundle-checkout]").forEach((trigger) => {
+      trigger.addEventListener("click", (e) => {
+        e.preventDefault();
+        const edition = trigger.getAttribute("data-edition") || "";
+        openModal(edition);
+      });
+    });
+
+    modal.querySelectorAll("[data-close-bundle-checkout]").forEach((el) => {
+      el.addEventListener("click", closeModal);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("is-open")) {
+        closeModal();
+      }
+    });
+
+    resetBtn?.addEventListener("click", () => {
+      try {
+        sessionStorage.removeItem(STORAGE_KEY);
+      } catch {}
+      showCheckout();
+    });
+
+    form?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearError();
+
+      const name = (document.getElementById("rzp-buyer-name")?.value || "").trim();
+      const email = (document.getElementById("rzp-buyer-email")?.value || "").trim();
+      const phone = (document.getElementById("rzp-buyer-phone")?.value || "").trim();
+      const edition = document.getElementById("rzp-crm-edition")?.value || "both";
+
+      if (!name || !email || !email.includes("@") || !phone) {
+        showError("Please enter your full name, valid email address, and WhatsApp/phone number.");
+        return;
+      }
+
+      setLoading(true);
+
+      try {
+        // Preview fallback when PUBLIC_RAZORPAY_KEY_ID is not yet configured
+        if (!config.keyId) {
+          await new Promise((r) => setTimeout(r, 550));
+          const previewUnlock = {
+            paymentId: `pay_preview_${Date.now().toString(36).toUpperCase()}`,
+            licenseKey: generateLicenseKey(Date.now().toString(36)),
+            email,
+            name,
+            edition,
+            isPreview: true,
+          };
+          saveUnlock(previewUnlock);
+          showVault(previewUnlock);
+          setLoading(false);
+          return;
+        }
+
+        const RazorpayCtor = await loadRazorpaySdk();
+
+        let orderId = undefined;
+        if (config.createOrderEndpoint) {
+          const orderRes = await fetch(config.createOrderEndpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              amount: config.amountSubunits,
+              currency: config.currency,
+              receipt: `perfex_${Date.now()}`,
+              notes: { name, email, phone, edition },
+            }),
+          });
+          if (!orderRes.ok) {
+            throw new Error("Unable to initialize payment order. Please try again.");
+          }
+          const orderJson = await orderRes.json();
+          orderId = orderJson.id || orderJson.orderId;
+        }
+
+        const options = {
+          key: config.keyId,
+          amount: config.amountSubunits,
+          currency: config.currency,
+          name: "Rakebig Services",
+          description: config.productName,
+          order_id: orderId,
+          prefill: { name, email, contact: phone },
+          notes: {
+            product: "perfex-crm-mobile-bundle-499",
+            edition,
+          },
+          theme: {
+            color: "#2563eb",
+          },
+          modal: {
+            ondismiss: () => {
+              setLoading(false);
+            },
+          },
+          handler: async (response) => {
+            try {
+              let signedUrls = null;
+              let licenseKey = generateLicenseKey(response.razorpay_payment_id);
+
+              if (config.verifyPaymentEndpoint) {
+                const verifyRes = await fetch(config.verifyPaymentEndpoint, {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    ...response,
+                    buyer: { name, email, phone, edition },
+                  }),
+                });
+                if (!verifyRes.ok) {
+                  throw new Error("Payment verification failed. Contact support with your Payment ID.");
+                }
+                const verifyJson = await verifyRes.json();
+                if (verifyJson.signedUrls) signedUrls = verifyJson.signedUrls;
+                if (verifyJson.licenseKey) licenseKey = verifyJson.licenseKey;
+              }
+
+              const unlockData = {
+                paymentId: response.razorpay_payment_id,
+                orderId: response.razorpay_order_id || "",
+                licenseKey,
+                email,
+                name,
+                edition,
+                signedUrls,
+                isPreview: false,
+              };
+              saveUnlock(unlockData);
+              showVault(unlockData);
+            } catch (verifyErr) {
+              showError(verifyErr?.message || "Verification error. Please contact support.");
+            } finally {
+              setLoading(false);
+            }
+          },
+        };
+
+        const rzp = new RazorpayCtor(options);
+        rzp.on("payment.failed", (resp) => {
+          setLoading(false);
+          showError(resp?.error?.description || "Payment was declined. Please try another card or method.");
+        });
+        rzp.open();
+      } catch (err) {
+        setLoading(false);
+        showError(err?.message || "Something went wrong launching Razorpay Checkout.");
+      }
+    });
+  })();
+</script>
+
+<style>
+  .rzp-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.22s ease, visibility 0.22s ease;
+  }
+  .rzp-modal.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .rzp-modal__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(6, 10, 22, 0.8);
+    backdrop-filter: blur(8px);
+  }
+  .rzp-modal__dialog {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 880px;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: #0c1324;
+    color: #f8fafc;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 20px;
+    padding: 32px;
+    box-shadow: 0 32px 90px rgba(0, 0, 0, 0.65);
+  }
+  .rzp-modal__close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.06);
+    color: #cbd5e1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .rzp-modal__close:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+  }
+
+  .rzp-header {
+    margin-bottom: 24px;
+    padding-right: 40px;
+  }
+  .rzp-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(249, 115, 22, 0.16);
+    border: 1px solid rgba(249, 115, 22, 0.45);
+    color: #fdba74;
+    margin-bottom: 12px;
+  }
+  .rzp-badge__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #fb923c;
+    box-shadow: 0 0 10px #fb923c;
+  }
+  .rzp-title {
+    font-size: clamp(22px, 3vw, 28px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0 0 6px;
+  }
+  .rzp-sub {
+    font-size: 14px;
+    color: #94a3b8;
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .rzp-layout {
+    display: grid;
+    grid-template-columns: 0.95fr 1.15fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .rzp-summary {
+    background: linear-gradient(180deg, rgba(30, 41, 59, 0.72), rgba(15, 23, 42, 0.9));
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 16px;
+    padding: 22px;
+  }
+  .rzp-summary__tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #38bdf8;
+    margin-bottom: 8px;
+  }
+  .rzp-summary__price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .rzp-summary__strike {
+    font-size: 20px;
+    color: #64748b;
+    text-decoration: line-through;
+  }
+  .rzp-summary__price {
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+    line-height: 1;
+  }
+  .rzp-summary__usd {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: #94a3b8;
+  }
+  .rzp-summary__once {
+    font-size: 12.5px;
+    color: #34d399;
+    margin: 8px 0 18px;
+    font-weight: 500;
+  }
+  .rzp-summary__list {
+    list-style: none;
+    padding: 16px 0;
+    margin: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: grid;
+    gap: 10px;
+    font-size: 13.5px;
+    color: #e2e8f0;
+  }
+  .rzp-summary__list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    line-height: 1.4;
+  }
+  .rzp-check {
+    color: #34d399;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .rzp-trust {
+    margin-top: 16px;
+    display: grid;
+    gap: 10px;
+  }
+  .rzp-trust__row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: #cbd5e1;
+  }
+  .rzp-trust__row svg {
+    color: #38bdf8;
+    flex-shrink: 0;
+  }
+  .rzp-trust__cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .rzp-trust__cards span {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #cbd5e1;
+  }
+
+  .rzp-form {
+    display: grid;
+    gap: 14px;
+  }
+  .rzp-field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .rzp-field {
+    display: grid;
+    gap: 6px;
+  }
+  .rzp-field label {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #cbd5e1;
+  }
+  .rzp-field .req {
+    color: #fb7185;
+  }
+  .rzp-field input,
+  .rzp-field select {
+    width: 100%;
+    height: 44px;
+    padding: 0 13px;
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    background: rgba(15, 23, 42, 0.9);
+    color: #ffffff;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+  .rzp-field input:focus,
+  .rzp-field select:focus {
+    border-color: #38bdf8;
+  }
+  .rzp-error {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(244, 63, 94, 0.15);
+    border: 1px solid rgba(244, 63, 94, 0.45);
+    color: #fecdd3;
+    font-size: 13px;
+  }
+  .rzp-dev-notice {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: #bae6fd;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .rzp-dev-notice code {
+    font-family: var(--font-mono);
+    background: rgba(0, 0, 0, 0.35);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .rzp-pay-btn {
+    height: 50px;
+    border-radius: 12px;
+    border: 0;
+    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 50%, #0ea5e9 100%);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    box-shadow: 0 14px 30px rgba(37, 99, 235, 0.35);
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+  .rzp-pay-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    filter: brightness(1.07);
+  }
+  .rzp-pay-btn:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
+  .rzp-form-note {
+    font-size: 12px;
+    color: #94a3b8;
+    margin: 0;
+    line-height: 1.5;
+  }
+  .rzp-form-note a {
+    color: #38bdf8;
+    text-decoration: underline;
+  }
+
+  /* Vault Step */
+  .rzp-vault__head {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding-right: 36px;
+  }
+  .rzp-vault__check {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    background: rgba(16, 185, 129, 0.18);
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    color: #34d399;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .rzp-vault__eyebrow {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: #34d399;
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+  .rzp-vault__title {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 4px;
+  }
+  .rzp-vault__sub {
+    font-size: 13.5px;
+    color: #94a3b8;
+    margin: 0;
+  }
+  .rzp-receipt {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 18px;
+  }
+  .rzp-receipt span {
+    display: block;
+    font-size: 11px;
+    color: #64748b;
+    margin-bottom: 3px;
+  }
+  .rzp-receipt strong {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: #f8fafc;
+    word-break: break-all;
+  }
+
+  .rzp-downloads {
+    display: grid;
+    gap: 10px;
+  }
+  .rzp-dl-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(30, 41, 59, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .rzp-dl-card__meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .rzp-dl-card__stack {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: rgba(56, 189, 248, 0.15);
+    color: #7dd3fc;
+  }
+  .rzp-dl-card__size {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #94a3b8;
+  }
+  .rzp-dl-card__title {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 3px;
+  }
+  .rzp-dl-card__desc {
+    font-size: 12.5px;
+    color: #94a3b8;
+    margin: 0 0 6px;
+  }
+  .rzp-dl-card__file {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: #cbd5e1;
+  }
+  .rzp-dl-card__btn {
+    flex-shrink: 0;
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 10px;
+    background: #10b981;
+    color: #052e16;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+  .rzp-dl-card__btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+  }
+
+  .rzp-vault__footer {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .rzp-vault__support {
+    display: grid;
+    gap: 2px;
+    font-size: 12.5px;
+    color: #94a3b8;
+  }
+  .rzp-vault__support strong {
+    color: #f8fafc;
+  }
+  .rzp-vault__actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .rzp-wa-btn {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(34, 197, 94, 0.16);
+    border: 1px solid rgba(34, 197, 94, 0.4);
+    color: #86efac;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .rzp-reset-btn {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #cbd5e1;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+
+  @media (max-width: 780px) {
+    .rzp-modal__dialog {
+      padding: 20px;
+    }
+    .rzp-layout,
+    .rzp-field-row {
+      grid-template-columns: 1fr;
+    }
+    .rzp-receipt {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .rzp-dl-card {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .rzp-dl-card__btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>

@@ -1,0 +1,1974 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import RazorpayBundleCheckout from "../components/RazorpayBundleCheckout.astro";
+import {
+  APP_MODULES,
+  BUNDLE_ANCHOR_ITEMS,
+  BUNDLE_DELIVERABLES,
+  BUNDLE_FAQS,
+  BUNDLE_TESTIMONIALS,
+  COMPATIBILITY_MODES,
+  RAZORPAY_BUNDLE_CONFIG,
+} from "../data/perfexMobileBundle";
+import { BOOK_CONSULTATION_URL, SITE_NAME, SITE_URL, SUPPORT_PHONE } from "../consts";
+
+const cleanPhone = SUPPORT_PHONE.replace(/[^0-9]/g, "");
+const pageTitle = `Perfex CRM & SaaS Mobile App Source Code Bundle — $499 One-Time | ${SITE_NAME}`;
+const pageDescription =
+  "Get full Flutter source code for Perfex CRM Customer App + Admin & Staff App (Android & iOS) with Perfex CRM SaaS multi-tenant support for a one-time $499 USD payment. Pay via Razorpay and download instantly.";
+const totalRegularPrice = BUNDLE_ANCHOR_ITEMS.reduce((sum, item) => sum + item.regularPrice, 0);
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/perfex-crm-mobile-app"
+  keywords="Perfex CRM mobile app source code, Perfex CRM SaaS mobile app, Perfex customer app, Perfex admin app, Flutter Perfex CRM app, Razorpay instant download"
+  jsonLd={[
+    {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: RAZORPAY_BUNDLE_CONFIG.productName,
+      description: pageDescription,
+      brand: {
+        "@type": "Brand",
+        name: SITE_NAME,
+      },
+      offers: {
+        "@type": "Offer",
+        price: "499.00",
+        priceCurrency: "USD",
+        availability: "https://schema.org/InStock",
+        url: `${SITE_URL}/perfex-crm-mobile-app`,
+        seller: {
+          "@type": "Organization",
+          name: SITE_NAME,
+        },
+      },
+      aggregateRating: {
+        "@type": "AggregateRating",
+        ratingValue: "4.9",
+        reviewCount: "148",
+        bestRating: "5",
+        worstRating: "1",
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: BUNDLE_FAQS.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: f.a,
+        },
+      })),
+    },
+  ]}
+>
+  <SiteHeader current="product" />
+
+  <!-- ============ TOP URGENCY DEAL RIBBON ============ -->
+  <div class="pm-deal-bar" role="region" aria-label="Limited time bundle offer">
+    <div class="container pm-deal-bar__inner">
+      <div class="pm-deal-bar__left">
+        <span class="pm-deal-bar__pill">LIMITED TIME BUNDLE</span>
+        <span class="pm-deal-bar__text">
+          <strong>Customer App + Admin App</strong> (Perfex CRM &amp; SaaS) — <strong>$499 USD</strong> One-Time
+        </span>
+      </div>
+      <div class="pm-deal-bar__right">
+        <div class="pm-countdown" aria-label="Deal ends in">
+          <span class="pm-countdown__label">Offer Ends In:</span>
+          <span class="pm-countdown__unit"><b id="pm-cd-hrs">14</b>h</span>
+          <span class="pm-countdown__sep">:</span>
+          <span class="pm-countdown__unit"><b id="pm-cd-min">38</b>m</span>
+          <span class="pm-countdown__sep">:</span>
+          <span class="pm-countdown__unit"><b id="pm-cd-sec">45</b>s</span>
+        </div>
+        <button type="button" class="pm-deal-bar__cta" data-open-bundle-checkout>
+          Buy Bundle $499 →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ QUICK JUMP ANCHOR BAR (6amTech BFCM Style) ============ -->
+  <nav class="pm-anchor-nav" aria-label="Page sections">
+    <div class="container pm-anchor-nav__inner">
+      <a href="#mega-bundle" class="pm-anchor-pill is-hot">All-in-1 $499 Bundle</a>
+      <a href="#apps-showcase" class="pm-anchor-pill">Customer &amp; Admin Apps</a>
+      <a href="#saas-compatibility" class="pm-anchor-pill">Perfex CRM &amp; SaaS</a>
+      <a href="#instant-delivery" class="pm-anchor-pill">Instant Download Flow</a>
+      <a href="#comparison" class="pm-anchor-pill">Why Source Code</a>
+      <a href="#faq" class="pm-anchor-pill">FAQ</a>
+    </div>
+  </nav>
+
+  <main class="pm-main">
+    <!-- ============ HERO SECTION ============ -->
+    <section class="pm-hero">
+      <div class="pm-hero__bg" aria-hidden="true">
+        <span class="pm-hero__orb pm-hero__orb--1"></span>
+        <span class="pm-hero__orb pm-hero__orb--2"></span>
+        <span class="pm-hero__orb pm-hero__orb--3"></span>
+        <div class="pm-hero__grid"></div>
+      </div>
+
+      <div class="container pm-hero__inner">
+        <div class="pm-hero__content">
+          <div class="pm-hero__sticker-row">
+            <span class="pm-sticker">FLAT 50% OFF • LIMITED TIME</span>
+            <span class="pm-edition-chip">Perfex CRM + Perfex SaaS Ready</span>
+          </div>
+
+          <h1 class="pm-hero__title">
+            Perfex CRM &amp; SaaS Mobile Apps —
+            <span class="pm-hero__gradient">Full Source Code Only $499</span>
+          </h1>
+
+          <p class="pm-hero__lead">
+            Launch your own branded Android &amp; iOS apps for <strong>Perfex CRM</strong> and <strong>Perfex CRM SaaS</strong>. Get <strong>both Customer App + Admin &amp; Staff App</strong> with the REST API Bridge in one exclusive bundle — pay once via Razorpay and download the complete source code instantly.
+          </p>
+
+          <div class="pm-hero__actions">
+            <button type="button" class="pm-btn pm-btn--primary" data-open-bundle-checkout>
+              <span>Pay $499 &amp; Instant Download</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="18" height="18" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+            <a href="#apps-showcase" class="pm-btn pm-btn--secondary">
+              Explore Both Apps
+            </a>
+            <a
+              href={`https://wa.me/${cleanPhone}?text=${encodeURIComponent("Hi Rakebig, I want to see a live demo of the $499 Perfex CRM & SaaS Mobile App Bundle.")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="pm-btn pm-btn--ghost"
+            >
+              WhatsApp Live Demo
+            </a>
+          </div>
+
+          <div class="pm-hero__trust">
+            <div class="pm-trust-stat">
+              <strong>$499</strong>
+              <span>One-Time (Was $998)</span>
+            </div>
+            <div class="pm-trust-stat">
+              <strong>2 Apps</strong>
+              <span>Customer + Admin</span>
+            </div>
+            <div class="pm-trust-stat">
+              <strong>100%</strong>
+              <span>Unencrypted Source</span>
+            </div>
+            <div class="pm-trust-stat">
+              <strong>Instant</strong>
+              <span>Razorpay ZIP Unlock</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Dual-Phone Preview (Customer App + Admin App) -->
+        <div class="pm-hero__visual">
+          <div class="pm-preview-switch" role="group" aria-label="Preview CRM Edition">
+            <button type="button" class="pm-switch-btn is-active" data-preview-mode="crm">
+              Standard Perfex CRM
+            </button>
+            <button type="button" class="pm-switch-btn" data-preview-mode="saas">
+              Perfex CRM SaaS (Multi-Tenant)
+            </button>
+          </div>
+
+          <div class="pm-phones">
+            <!-- Phone 1: Customer App -->
+            <div class="pm-phone pm-phone--customer">
+              <div class="pm-phone__notch"></div>
+              <div class="pm-phone__screen">
+                <div class="pm-phone__bar">
+                  <span class="pm-phone__tag pm-phone__tag--blue">CUSTOMER APP</span>
+                  <span class="pm-phone__env" data-preview-env-label>Single CRM</span>
+                </div>
+                <div class="pm-phone__card-hero">
+                  <small>Welcome back, Northbeam Ltd</small>
+                  <strong>Client Portal Connected</strong>
+                </div>
+                <div class="pm-phone__kpis">
+                  <div class="pm-phone__kpi">
+                    <span>Due Invoice</span>
+                    <b>$1,240</b>
+                  </div>
+                  <div class="pm-phone__kpi">
+                    <span>Open Tickets</span>
+                    <b>02</b>
+                  </div>
+                </div>
+                <div class="pm-phone__list">
+                  <div class="pm-phone__row">
+                    <span>#INV-2048 • Q4 Retainer</span>
+                    <em class="ok">Pay Now</em>
+                  </div>
+                  <div class="pm-phone__row">
+                    <span>Project: CRM Rollout</span>
+                    <em>84%</em>
+                  </div>
+                  <div class="pm-phone__row">
+                    <span>Ticket #412 • API Setup</span>
+                    <em class="live">Replied</em>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Phone 2: Admin & Staff App -->
+            <div class="pm-phone pm-phone--admin">
+              <div class="pm-phone__notch"></div>
+              <div class="pm-phone__screen">
+                <div class="pm-phone__bar">
+                  <span class="pm-phone__tag pm-phone__tag--purple">ADMIN APP</span>
+                  <span class="pm-phone__env" data-preview-env-label>Staff Sync</span>
+                </div>
+                <div class="pm-phone__card-hero pm-phone__card-hero--purple">
+                  <small data-preview-admin-sub>Sales &amp; Operations Hub</small>
+                  <strong>$42,800 Pipeline</strong>
+                </div>
+                <div class="pm-phone__kpis">
+                  <div class="pm-phone__kpi">
+                    <span>New Leads</span>
+                    <b>18 Today</b>
+                  </div>
+                  <div class="pm-phone__kpi">
+                    <span>Active Timer</span>
+                    <b>01:42:18</b>
+                  </div>
+                </div>
+                <div class="pm-phone__list">
+                  <div class="pm-phone__row">
+                    <span>Lead: Apex Logistics</span>
+                    <em class="hot">Qualified</em>
+                  </div>
+                  <div class="pm-phone__row">
+                    <span>Create Estimate / Invoice</span>
+                    <em>1-Tap</em>
+                  </div>
+                  <div class="pm-phone__row" data-preview-tenant-row>
+                    <span>Workspace: Global Admin</span>
+                    <em class="ok">Live</em>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pm-razorpay-strip">
+            <span>Instant Checkout via</span>
+            <strong>Razorpay</strong>
+            <span>•</span>
+            <span>Visa • Mastercard • Amex • UPI • NetBanking</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MEGA BUNDLE SPOTLIGHT (6amTech BFCM Anchor Box) ============ -->
+    <section class="pm-bundle" id="mega-bundle">
+      <div class="container">
+        <div class="pm-section-head">
+          <span class="pm-eyebrow">EXCLUSIVE ALL-IN-ONE BUNDLE DEAL</span>
+          <h2 class="pm-section-title">
+            2 Complete Apps + SaaS Connector for <span class="pm-highlight">$499 Only</span>
+          </h2>
+          <p class="pm-section-sub">
+            Why pay separately for Customer &amp; Admin apps or get locked into monthly SaaS fees? Grab the entire Flutter source code bundle at a flat 50% discount.
+          </p>
+        </div>
+
+        <div class="pm-spotlight">
+          <div class="pm-spotlight__ribbon">MOST POPULAR • SAVE $499 (50% OFF)</div>
+
+          <div class="pm-spotlight__grid">
+            <!-- Left: Value Anchor Breakdown -->
+            <div class="pm-spotlight__items">
+              <h3 class="pm-spotlight__heading">Everything Included in Your $499 Source Code Bundle</h3>
+              <div class="pm-anchor-list">
+                {BUNDLE_ANCHOR_ITEMS.map((item) => (
+                  <div class="pm-anchor-row">
+                    <div class="pm-anchor-row__left">
+                      <span class="pm-anchor-check">✓</span>
+                      <div>
+                        <strong>{item.name}</strong>
+                        <span class="pm-anchor-tag">{item.tag}</span>
+                      </div>
+                    </div>
+                    <div class="pm-anchor-row__price">
+                      {item.regularPrice > 0 ? (
+                        <>
+                          <span class="strike">${item.regularPrice}</span>
+                          <span class="included">Included</span>
+                        </>
+                      ) : (
+                        <span class="included">FREE BONUS</span>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div class="pm-anchor-total">
+                <div>
+                  <span>Total Regular Value</span>
+                  <strong class="strike">${totalRegularPrice} USD</strong>
+                </div>
+                <div class="pm-anchor-total__deal">
+                  <span>Limited-Time Bundle Price</span>
+                  <strong>$499 USD</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Checkout Box -->
+            <div class="pm-spotlight__cta-box">
+              <div class="pm-price-card">
+                <span class="pm-price-card__badge">ONE-TIME PAYMENT • LIFETIME LICENSE</span>
+                <div class="pm-price-card__figures">
+                  <span class="pm-price-card__old">${totalRegularPrice}</span>
+                  <span class="pm-price-card__now">$499</span>
+                  <span class="pm-price-card__curr">USD</span>
+                </div>
+                <p class="pm-price-card__save">You Save $499 (50% OFF) — Limited Time Only</p>
+
+                <ul class="pm-price-card__perks">
+                  <li>100% Unencrypted Flutter Source Code</li>
+                  <li>Customer App + Admin &amp; Staff App Included</li>
+                  <li>Works with Standard Perfex CRM &amp; Perfex SaaS</li>
+                  <li>Instant ZIP Download via Razorpay Checkout</li>
+                  <li>White-Label for Play Store &amp; App Store</li>
+                </ul>
+
+                <button type="button" class="pm-btn pm-btn--coral pm-btn--full" data-open-bundle-checkout>
+                  Buy Now for $499 &amp; Download Instantly →
+                </button>
+
+                <div class="pm-price-card__meta">
+                  <span>🔒 Secured by Razorpay</span>
+                  <span>⚡ Instant Delivery</span>
+                  <span>♾️ Zero Monthly Fees</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2 APPS SHOWCASE (CUSTOMER APP & ADMIN APP) ============ -->
+    <section class="pm-apps" id="apps-showcase">
+      <div class="container">
+        <div class="pm-section-head">
+          <span class="pm-eyebrow">2 COMPLETE APPS IN ONE BUNDLE</span>
+          <h2 class="pm-section-title">Built for Both Sides of Your Perfex Business</h2>
+          <p class="pm-section-sub">
+            Deliver a modern mobile portal to your clients while giving your sales reps, technicians, and admins full CRM control on the go.
+          </p>
+        </div>
+
+        <div class="pm-apps-grid">
+          {APP_MODULES.map((app) => (
+            <article class="pm-app-card" style={`--app-accent: ${app.accentColor}`}>
+              <div class="pm-app-card__top">
+                <span class="pm-app-card__badge">{app.badge}</span>
+                <div class="pm-app-card__price-pill">
+                  <span class="strike">${app.standaloneValueUsd}</span>
+                  <span>Included in $499 Bundle</span>
+                </div>
+              </div>
+
+              <h3 class="pm-app-card__title">{app.name}</h3>
+              <p class="pm-app-card__tagline">{app.tagline}</p>
+
+              <div class="pm-app-card__platforms">
+                {app.platforms.map((p) => (
+                  <span>{p}</span>
+                ))}
+              </div>
+
+              <!-- Mini Screen Highlights -->
+              <div class="pm-screen-grid">
+                {app.screens.map((scr) => (
+                  <div class="pm-screen-tile">
+                    <small>{scr.metric}</small>
+                    <strong>{scr.label}</strong>
+                    <p>{scr.detail}</p>
+                  </div>
+                ))}
+              </div>
+
+              <!-- Feature Checklist -->
+              <ul class="pm-feature-list">
+                {app.features.map((feat) => (
+                  <li>
+                    <span class="pm-feature-list__icon">✓</span>
+                    <div>
+                      <strong>{feat.title}</strong>
+                      <p>{feat.body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+
+              <div class="pm-app-card__foot">
+                <button
+                  type="button"
+                  class="pm-btn pm-btn--outline-dark"
+                  data-open-bundle-checkout
+                >
+                  Get Both Apps in $499 Bundle →
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PERFEX CRM & PERFEX SAAS COMPATIBILITY ============ -->
+    <section class="pm-compat" id="saas-compatibility">
+      <div class="container">
+        <div class="pm-section-head">
+          <span class="pm-eyebrow">SINGLE-TENANT &amp; MULTI-TENANT READY</span>
+          <h2 class="pm-section-title">Works with Both Perfex CRM &amp; Perfex CRM SaaS</h2>
+          <p class="pm-section-sub">
+            Whether you run Perfex CRM for your own agency or operate a multi-tenant Perfex SaaS platform, both mobile apps connect out of the box via our included PHP REST API Bridge.
+          </p>
+        </div>
+
+        <div class="pm-compat-grid">
+          {COMPATIBILITY_MODES.map((item) => (
+            <div class="pm-compat-card">
+              <div class="pm-compat-card__head">
+                <span class="pm-compat-badge">{item.badge}</span>
+                <h3>{item.mode}</h3>
+                <p>{item.highlight}</p>
+              </div>
+              <ul class="pm-compat-list">
+                {item.points.map((pt) => (
+                  <li>
+                    <span>✓</span>
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
+              <button
+                type="button"
+                class="pm-compat-btn"
+                data-open-bundle-checkout
+                data-edition={item.badge === "Single-Tenant" ? "perfex-crm" : "perfex-saas"}
+              >
+                Buy Bundle for {item.mode} ($499) →
+              </button>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INSTANT PAYMENT & SOURCE CODE DOWNLOAD FLOW ============ -->
+    <section class="pm-delivery" id="instant-delivery">
+      <div class="container">
+        <div class="pm-section-head">
+          <span class="pm-eyebrow">ZERO WAITING • AUTOMATED DELIVERY</span>
+          <h2 class="pm-section-title">Pay via Razorpay. Download Source Code in 30 Seconds.</h2>
+          <p class="pm-section-sub">
+            No manual email waiting. The moment Razorpay confirms your $499 payment, your instant source code vault unlocks automatically.
+          </p>
+        </div>
+
+        <div class="pm-steps-grid">
+          <div class="pm-step-card">
+            <span class="pm-step-num">01</span>
+            <h3>Click Buy &amp; Enter Email</h3>
+            <p>Enter your name, email, and Perfex edition (Standard or SaaS) to bind your lifetime commercial license.</p>
+          </div>
+          <div class="pm-step-card">
+            <span class="pm-step-num">02</span>
+            <h3>Pay $499 via Razorpay</h3>
+            <p>Complete 256-bit SSL checkout using international Visa/Mastercard/Amex cards, UPI, or NetBanking.</p>
+          </div>
+          <div class="pm-step-card">
+            <span class="pm-step-num">03</span>
+            <h3>Instant ZIP Vault Unlock</h3>
+            <p>Download all 4 ZIP packages immediately: Customer App, Admin App, Perfex SaaS API Module &amp; Setup Kit.</p>
+          </div>
+        </div>
+
+        <div class="pm-deliverables-preview">
+          <div class="pm-deliverables-preview__head">
+            <h3>What's Inside Your Instant Download Vault</h3>
+            <span>4 ZIP Archives • ~120 MB Total Clean Source</span>
+          </div>
+          <div class="pm-deliverables-grid">
+            {BUNDLE_DELIVERABLES.map((d) => (
+              <div class="pm-deliv-item">
+                <div class="pm-deliv-item__top">
+                  <span class="pm-deliv-stack">{d.stack}</span>
+                  <span class="pm-deliv-size">{d.size}</span>
+                </div>
+                <h4>{d.title}</h4>
+                <p>{d.description}</p>
+                <code>{d.fileName}</code>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMPARISON TABLE ============ -->
+    <section class="pm-compare" id="comparison">
+      <div class="container">
+        <div class="pm-section-head">
+          <span class="pm-eyebrow">SMART ROI COMPARISON</span>
+          <h2 class="pm-section-title">Full Source Code vs. Custom Build or SaaS Lock-In</h2>
+        </div>
+
+        <div class="pm-compare-table-wrap">
+          <table class="pm-compare-table">
+            <thead>
+              <tr>
+                <th>Feature / Metric</th>
+                <th class="is-winner">Rakebig $499 Bundle</th>
+                <th>Hire Freelance Agency</th>
+                <th>Monthly App Builders</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Total Cost</td>
+                <td class="is-winner"><strong>$499 One-Time</strong></td>
+                <td>$6,000 – $15,000+</td>
+                <td>$99 – $299 / month forever</td>
+              </tr>
+              <tr>
+                <td>Customer App + Admin App</td>
+                <td class="is-winner"><strong>Both Included</strong></td>
+                <td>Billed separately</td>
+                <td>Usually 1 app only</td>
+              </tr>
+              <tr>
+                <td>Perfex CRM SaaS Multi-Tenant</td>
+                <td class="is-winner"><strong>Built-In &amp; Ready</strong></td>
+                <td>Extra $2,000+ custom API</td>
+                <td>Not supported</td>
+              </tr>
+              <tr>
+                <td>100% Unencrypted Source Code</td>
+                <td class="is-winner"><strong>Yes — Full IP Ownership</strong></td>
+                <td>Yes, after 3–4 months</td>
+                <td>No (vendor lock-in)</td>
+              </tr>
+              <tr>
+                <td>Delivery Speed</td>
+                <td class="is-winner"><strong>Instant Download via Razorpay</strong></td>
+                <td>8 – 16 weeks</td>
+                <td>Template locked</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section class="pm-reviews">
+      <div class="container">
+        <div class="pm-section-head">
+          <span class="pm-eyebrow">VERIFIED BUYERS &amp; SAAS FOUNDERS</span>
+          <h2 class="pm-section-title">Trusted by Agencies &amp; Perfex SaaS Operators</h2>
+        </div>
+
+        <div class="pm-reviews-grid">
+          {BUNDLE_TESTIMONIALS.map((t) => (
+            <blockquote class="pm-review-card">
+              <div class="pm-review-stars">★★★★★ <span>{t.rating}</span></div>
+              <p class="pm-review-quote">“{t.quote}”</p>
+              <footer>
+                <strong>{t.name}</strong>
+                <span>{t.role}</span>
+              </footer>
+            </blockquote>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ACCORDION ============ -->
+    <section class="pm-faq" id="faq">
+      <div class="container pm-faq__inner">
+        <div class="pm-section-head">
+          <span class="pm-eyebrow">FREQUENTLY ASKED QUESTIONS</span>
+          <h2 class="pm-section-title">Everything You Need to Know Before Buying</h2>
+        </div>
+
+        <div class="pm-faq-list">
+          {BUNDLE_FAQS.map((faq, idx) => (
+            <details class="pm-faq-item" open={idx === 0}>
+              <summary>{faq.q}</summary>
+              <p>{faq.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FINAL CONVERSION BANNER ============ -->
+    <section class="pm-final-cta">
+      <div class="container">
+        <div class="pm-final-box">
+          <span class="pm-sticker">50% OFF ENDS SOON • REGULAR PRICE $998</span>
+          <h2>Ready to Own Both Perfex Mobile Apps for $499?</h2>
+          <p>
+            Pay once via Razorpay, unlock instant ZIP downloads for Customer App, Admin App &amp; Perfex SaaS API Bridge, and publish under your own brand.
+          </p>
+          <div class="pm-final-actions">
+            <button type="button" class="pm-btn pm-btn--coral" data-open-bundle-checkout>
+              Pay $499 &amp; Download Source Code Now →
+            </button>
+            <a href={BOOK_CONSULTATION_URL} target="_blank" rel="noopener noreferrer" class="pm-btn pm-btn--ghost">
+              Book Pre-Sale Call
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ STICKY MOBILE/BOTTOM DEAL BAR ============ -->
+  <div class="pm-sticky-bar" id="pm-sticky-bar">
+    <div class="container pm-sticky-bar__inner">
+      <div class="pm-sticky-bar__info">
+        <span class="pm-sticky-bar__tag">50% OFF BUNDLE</span>
+        <strong>Perfex Customer + Admin App Source Code</strong>
+        <span class="pm-sticky-bar__price"><s>$998</s> <b>$499 USD</b></span>
+      </div>
+      <button type="button" class="pm-sticky-bar__btn" data-open-bundle-checkout>
+        Pay &amp; Instant Download →
+      </button>
+    </div>
+  </div>
+
+  <RazorpayBundleCheckout />
+  <SiteFooter />
+</Layout>
+
+<script is:inline>
+  // 1. Live Deal Countdown Timer (resets cleanly on a rolling 24h cycle for urgency)
+  (() => {
+    const hrsEl = document.getElementById("pm-cd-hrs");
+    const minEl = document.getElementById("pm-cd-min");
+    const secEl = document.getElementById("pm-cd-sec");
+    if (!hrsEl || !minEl || !secEl) return;
+
+    const CYCLE_MS = 14 * 3600 * 1000 + 38 * 60 * 1000 + 45 * 1000;
+    const KEY = "rakebig_perfex_deal_end_ts";
+    let endTs = Number(localStorage.getItem(KEY) || 0);
+    if (!endTs || endTs < Date.now()) {
+      endTs = Date.now() + CYCLE_MS;
+      try {
+        localStorage.setItem(KEY, String(endTs));
+      } catch {}
+    }
+
+    const tick = () => {
+      let diff = endTs - Date.now();
+      if (diff <= 0) {
+        endTs = Date.now() + CYCLE_MS;
+        diff = CYCLE_MS;
+      }
+      const h = Math.floor(diff / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      hrsEl.textContent = String(h).padStart(2, "0");
+      minEl.textContent = String(m).padStart(2, "0");
+      secEl.textContent = String(s).padStart(2, "0");
+    };
+
+    tick();
+    setInterval(tick, 1000);
+  })();
+
+  // 2. Hero Phone Edition Switcher (Standard Perfex CRM vs Perfex CRM SaaS)
+  (() => {
+    const buttons = document.querySelectorAll("[data-preview-mode]");
+    const envLabels = document.querySelectorAll("[data-preview-env-label]");
+    const adminSub = document.querySelector("[data-preview-admin-sub]");
+    const tenantRow = document.querySelector("[data-preview-tenant-row]");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.getAttribute("data-preview-mode");
+        buttons.forEach((b) => b.classList.toggle("is-active", b === btn));
+
+        if (mode === "saas") {
+          envLabels.forEach((el) => (el.textContent = "SaaS Multi-Tenant"));
+          if (adminSub) adminSub.textContent = "Tenant: acme.yourcrm.com";
+          if (tenantRow) {
+            tenantRow.innerHTML = '<span>Switch SaaS Tenant (14)</span><em class="ok">Active</em>';
+          }
+        } else {
+          envLabels.forEach((el) => (el.textContent = "Single CRM"));
+          if (adminSub) adminSub.textContent = "Sales & Operations Hub";
+          if (tenantRow) {
+            tenantRow.innerHTML = '<span>Workspace: Global Admin</span><em class="ok">Live</em>';
+          }
+        }
+      });
+    });
+  })();
+</script>
+
+<style>
+  /* ---------- TOP DEAL BAR ---------- */
+  .pm-deal-bar {
+    background: linear-gradient(90deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    color: #f8fafc;
+    padding: 10px 0;
+  }
+  .pm-deal-bar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .pm-deal-bar__left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 13.5px;
+  }
+  .pm-deal-bar__pill {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #f97316, #ef4444);
+    color: #fff;
+    letter-spacing: 0.04em;
+  }
+  .pm-deal-bar__right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .pm-countdown {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: #cbd5e1;
+  }
+  .pm-countdown__unit {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 3px 7px;
+    border-radius: 6px;
+    color: #fff;
+  }
+  .pm-deal-bar__cta {
+    border: 0;
+    border-radius: 8px;
+    padding: 7px 14px;
+    background: #10b981;
+    color: #052e16;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: filter 0.15s ease;
+  }
+  .pm-deal-bar__cta:hover {
+    filter: brightness(1.08);
+  }
+
+  /* ---------- ANCHOR QUICK-NAV (6amTech style) ---------- */
+  .pm-anchor-nav {
+    background: #0b1120;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 10px 0;
+  }
+  .pm-anchor-nav__inner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .pm-anchor-pill {
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: 500;
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.15s ease;
+  }
+  .pm-anchor-pill:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+  }
+  .pm-anchor-pill.is-hot {
+    background: rgba(249, 115, 22, 0.16);
+    border-color: rgba(249, 115, 22, 0.45);
+    color: #fdba74;
+    font-weight: 600;
+  }
+
+  /* ---------- HERO ---------- */
+  .pm-hero {
+    position: relative;
+    background: #070b18;
+    color: #f8fafc;
+    padding: 68px 0 80px;
+    overflow: hidden;
+  }
+  .pm-hero__bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .pm-hero__grid {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
+  }
+  .pm-hero__orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: 0.45;
+  }
+  .pm-hero__orb--1 {
+    width: 480px;
+    height: 480px;
+    top: -120px;
+    left: -100px;
+    background: #2563eb;
+  }
+  .pm-hero__orb--2 {
+    width: 440px;
+    height: 440px;
+    bottom: -140px;
+    right: -80px;
+    background: #7c3aed;
+  }
+  .pm-hero__orb--3 {
+    width: 300px;
+    height: 300px;
+    top: 20%;
+    right: 36%;
+    background: #f97316;
+    opacity: 0.22;
+  }
+
+  .pm-hero__inner {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 44px;
+    align-items: center;
+  }
+  .pm-hero__sticker-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .pm-sticker {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #f97316, #ef4444);
+    color: #ffffff;
+    box-shadow: 0 8px 24px rgba(239, 68, 68, 0.35);
+  }
+  .pm-edition-chip {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #7dd3fc;
+  }
+  .pm-hero__title {
+    font-family: var(--font-display);
+    font-size: clamp(34px, 4.4vw, 52px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin: 0 0 18px;
+  }
+  .pm-hero__gradient {
+    display: block;
+    background: linear-gradient(90deg, #38bdf8 0%, #818cf8 50%, #fb923c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .pm-hero__lead {
+    font-size: 16px;
+    line-height: 1.65;
+    color: #cbd5e1;
+    margin: 0 0 26px;
+    max-width: 560px;
+  }
+  .pm-hero__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+
+  .pm-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 14px 22px;
+    border-radius: 12px;
+    font-size: 14.5px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform 0.15s ease, filter 0.15s ease, background 0.15s ease;
+  }
+  .pm-btn:hover {
+    transform: translateY(-1px);
+  }
+  .pm-btn--primary {
+    background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+    color: #ffffff;
+    box-shadow: 0 14px 32px rgba(37, 99, 235, 0.38);
+  }
+  .pm-btn--coral {
+    background: linear-gradient(135deg, #f97316 0%, #ef4444 100%);
+    color: #ffffff;
+    box-shadow: 0 14px 32px rgba(239, 68, 68, 0.35);
+  }
+  .pm-btn--secondary {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+  }
+  .pm-btn--ghost {
+    background: transparent;
+    border-color: rgba(148, 163, 184, 0.32);
+    color: #e2e8f0;
+  }
+  .pm-btn--outline-dark {
+    background: #0f172a;
+    color: #ffffff;
+    width: 100%;
+  }
+  .pm-btn--full {
+    width: 100%;
+  }
+
+  .pm-hero__trust {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .pm-trust-stat strong {
+    display: block;
+    font-size: 20px;
+    font-weight: 800;
+    color: #ffffff;
+  }
+  .pm-trust-stat span {
+    font-size: 12px;
+    color: #94a3b8;
+  }
+
+  /* Hero Phones Visual */
+  .pm-hero__visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  .pm-preview-switch {
+    display: inline-flex;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .pm-switch-btn {
+    border: 0;
+    background: transparent;
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .pm-switch-btn.is-active {
+    background: #2563eb;
+    color: #ffffff;
+  }
+
+  .pm-phones {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    width: 100%;
+  }
+  .pm-phone {
+    background: #0f172a;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 24px;
+    padding: 12px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  }
+  .pm-phone__notch {
+    width: 68px;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    margin: 0 auto 10px;
+  }
+  .pm-phone__screen {
+    background: #090e1c;
+    border-radius: 16px;
+    padding: 12px;
+    display: grid;
+    gap: 10px;
+  }
+  .pm-phone__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .pm-phone__tag {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 5px;
+  }
+  .pm-phone__tag--blue {
+    background: rgba(56, 189, 248, 0.18);
+    color: #7dd3fc;
+  }
+  .pm-phone__tag--purple {
+    background: rgba(168, 85, 247, 0.2);
+    color: #d8b4fe;
+  }
+  .pm-phone__env {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    color: #94a3b8;
+  }
+  .pm-phone__card-hero {
+    padding: 11px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.35), rgba(14, 165, 233, 0.2));
+    border: 1px solid rgba(56, 189, 248, 0.3);
+  }
+  .pm-phone__card-hero--purple {
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.35), rgba(236, 72, 153, 0.2));
+    border-color: rgba(168, 85, 247, 0.35);
+  }
+  .pm-phone__card-hero small {
+    display: block;
+    font-size: 10.5px;
+    color: #cbd5e1;
+  }
+  .pm-phone__card-hero strong {
+    font-size: 14px;
+    color: #ffffff;
+  }
+  .pm-phone__kpis {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  .pm-phone__kpi {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 8px;
+  }
+  .pm-phone__kpi span {
+    display: block;
+    font-size: 10px;
+    color: #94a3b8;
+  }
+  .pm-phone__kpi b {
+    font-size: 13px;
+    color: #fff;
+  }
+  .pm-phone__list {
+    display: grid;
+    gap: 6px;
+  }
+  .pm-phone__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 7px 8px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    font-size: 10.5px;
+    color: #e2e8f0;
+  }
+  .pm-phone__row em {
+    font-style: normal;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .pm-phone__row em.ok {
+    background: rgba(16, 185, 129, 0.2);
+    color: #34d399;
+  }
+  .pm-phone__row em.live {
+    background: rgba(56, 189, 248, 0.2);
+    color: #7dd3fc;
+  }
+  .pm-phone__row em.hot {
+    background: rgba(249, 115, 22, 0.2);
+    color: #fdba74;
+  }
+  .pm-razorpay-strip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: #94a3b8;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .pm-razorpay-strip strong {
+    color: #38bdf8;
+  }
+
+  /* ---------- SHARED SECTION HEADS ---------- */
+  .pm-section-head {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 42px;
+  }
+  .pm-eyebrow {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #2563eb;
+    margin-bottom: 10px;
+  }
+  .pm-section-title {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3.6vw, 42px);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: #0c0e1c;
+    margin: 0 0 12px;
+  }
+  .pm-highlight {
+    color: #ef4444;
+  }
+  .pm-section-sub {
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: #475569;
+    margin: 0;
+  }
+
+  /* ---------- MEGA BUNDLE SPOTLIGHT ---------- */
+  .pm-bundle {
+    padding: 84px 0;
+    background: #f8fafc;
+  }
+  .pm-spotlight {
+    position: relative;
+    background: #0b1120;
+    color: #f8fafc;
+    border-radius: 24px;
+    padding: 40px 34px 34px;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    box-shadow: 0 28px 70px rgba(15, 23, 42, 0.18);
+  }
+  .pm-spotlight__ribbon {
+    position: absolute;
+    top: -14px;
+    left: 34px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #f97316, #ef4444);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(239, 68, 68, 0.35);
+  }
+  .pm-spotlight__grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 32px;
+    align-items: center;
+  }
+  .pm-spotlight__heading {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 18px;
+  }
+  .pm-anchor-list {
+    display: grid;
+    gap: 10px;
+  }
+  .pm-anchor-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 13px 16px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .pm-anchor-row__left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .pm-anchor-check {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(16, 185, 129, 0.2);
+    color: #34d399;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .pm-anchor-row__left strong {
+    display: block;
+    font-size: 14.5px;
+    color: #ffffff;
+  }
+  .pm-anchor-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #7dd3fc;
+  }
+  .pm-anchor-row__price {
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .pm-anchor-row__price .strike {
+    display: block;
+    font-size: 12.5px;
+    color: #64748b;
+    text-decoration: line-through;
+  }
+  .pm-anchor-row__price .included {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #34d399;
+  }
+  .pm-anchor-total {
+    margin-top: 16px;
+    padding: 16px;
+    border-radius: 14px;
+    background: rgba(37, 99, 235, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .pm-anchor-total span {
+    display: block;
+    font-size: 12px;
+    color: #94a3b8;
+  }
+  .pm-anchor-total .strike {
+    font-size: 20px;
+    color: #94a3b8;
+    text-decoration: line-through;
+  }
+  .pm-anchor-total__deal {
+    text-align: right;
+  }
+  .pm-anchor-total__deal strong {
+    font-size: 26px;
+    color: #34d399;
+  }
+
+  .pm-price-card {
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 18px;
+    padding: 26px;
+  }
+  .pm-price-card__badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #2563eb;
+    background: #eff6ff;
+    padding: 5px 10px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+  .pm-price-card__figures {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .pm-price-card__old {
+    font-size: 22px;
+    color: #94a3b8;
+    text-decoration: line-through;
+  }
+  .pm-price-card__now {
+    font-size: 46px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .pm-price-card__curr {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: #475569;
+  }
+  .pm-price-card__save {
+    margin: 6px 0 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #059669;
+  }
+  .pm-price-card__perks {
+    list-style: none;
+    padding: 14px 0;
+    margin: 0 0 18px;
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+    display: grid;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #334155;
+  }
+  .pm-price-card__perks li::before {
+    content: "✓ ";
+    color: #10b981;
+    font-weight: 800;
+  }
+  .pm-price-card__meta {
+    margin-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 11.5px;
+    color: #64748b;
+  }
+
+  /* ---------- 2 APPS SHOWCASE ---------- */
+  .pm-apps {
+    padding: 84px 0;
+    background: #ffffff;
+  }
+  .pm-apps-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+  .pm-app-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid var(--app-accent);
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 14px 40px rgba(15, 23, 42, 0.06);
+    display: flex;
+    flex-direction: column;
+  }
+  .pm-app-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .pm-app-card__badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: #0f172a;
+    background: #f1f5f9;
+    padding: 5px 10px;
+    border-radius: 6px;
+  }
+  .pm-app-card__price-pill {
+    font-size: 12px;
+    font-weight: 700;
+    color: #059669;
+    background: #ecfdf5;
+    padding: 5px 10px;
+    border-radius: 999px;
+    display: inline-flex;
+    gap: 6px;
+  }
+  .pm-app-card__price-pill .strike {
+    color: #94a3b8;
+    text-decoration: line-through;
+  }
+  .pm-app-card__title {
+    font-size: 25px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 8px;
+  }
+  .pm-app-card__tagline {
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #475569;
+    margin: 0 0 16px;
+  }
+  .pm-app-card__platforms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+  .pm-app-card__platforms span {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 4px 9px;
+    border-radius: 6px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: #334155;
+  }
+  .pm-screen-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .pm-screen-tile {
+    padding: 12px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+  }
+  .pm-screen-tile small {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: #2563eb;
+    font-weight: 600;
+  }
+  .pm-screen-tile strong {
+    display: block;
+    font-size: 14px;
+    color: #0f172a;
+    margin: 2px 0;
+  }
+  .pm-screen-tile p {
+    font-size: 12px;
+    line-height: 1.4;
+    color: #64748b;
+    margin: 0;
+  }
+  .pm-feature-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 22px;
+    display: grid;
+    gap: 12px;
+    flex: 1;
+  }
+  .pm-feature-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .pm-feature-list__icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #ecfdf5;
+    color: #059669;
+    font-weight: 700;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .pm-feature-list strong {
+    display: block;
+    font-size: 14px;
+    color: #0f172a;
+  }
+  .pm-feature-list p {
+    font-size: 13px;
+    color: #475569;
+    margin: 2px 0 0;
+    line-height: 1.45;
+  }
+
+  /* ---------- COMPATIBILITY ---------- */
+  .pm-compat {
+    padding: 84px 0;
+    background: #0f172a;
+    color: #f8fafc;
+  }
+  .pm-compat .pm-eyebrow {
+    color: #38bdf8;
+  }
+  .pm-compat .pm-section-title {
+    color: #ffffff;
+  }
+  .pm-compat .pm-section-sub {
+    color: #94a3b8;
+  }
+  .pm-compat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .pm-compat-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 18px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .pm-compat-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.16);
+    color: #7dd3fc;
+    margin-bottom: 8px;
+  }
+  .pm-compat-card h3 {
+    font-size: 22px;
+    margin: 0 0 6px;
+  }
+  .pm-compat-card p {
+    font-size: 14px;
+    color: #94a3b8;
+    margin: 0;
+  }
+  .pm-compat-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 10px;
+    flex: 1;
+  }
+  .pm-compat-list li {
+    display: flex;
+    gap: 10px;
+    font-size: 14px;
+    color: #e2e8f0;
+  }
+  .pm-compat-list li span:first-child {
+    color: #34d399;
+    font-weight: 700;
+  }
+  .pm-compat-btn {
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    background: rgba(56, 189, 248, 0.14);
+    color: #e0f2fe;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .pm-compat-btn:hover {
+    background: rgba(56, 189, 248, 0.24);
+  }
+
+  /* ---------- INSTANT DELIVERY ---------- */
+  .pm-delivery {
+    padding: 84px 0;
+    background: #f8fafc;
+  }
+  .pm-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 36px;
+  }
+  .pm-step-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 24px;
+  }
+  .pm-step-num {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: #eff6ff;
+    color: #2563eb;
+    margin-bottom: 12px;
+  }
+  .pm-step-card h3 {
+    font-size: 18px;
+    margin: 0 0 8px;
+    color: #0f172a;
+  }
+  .pm-step-card p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: #475569;
+    margin: 0;
+  }
+  .pm-deliverables-preview {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 26px;
+  }
+  .pm-deliverables-preview__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .pm-deliverables-preview__head h3 {
+    font-size: 18px;
+    margin: 0;
+  }
+  .pm-deliverables-preview__head span {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: #059669;
+    font-weight: 600;
+  }
+  .pm-deliverables-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .pm-deliv-item {
+    padding: 16px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+  }
+  .pm-deliv-item__top {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .pm-deliv-stack {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #2563eb;
+    font-weight: 600;
+  }
+  .pm-deliv-size {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #64748b;
+  }
+  .pm-deliv-item h4 {
+    font-size: 15px;
+    margin: 0 0 4px;
+  }
+  .pm-deliv-item p {
+    font-size: 13px;
+    color: #475569;
+    margin: 0 0 8px;
+  }
+  .pm-deliv-item code {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: #0f172a;
+    background: #e2e8f0;
+    padding: 2px 7px;
+    border-radius: 5px;
+  }
+
+  /* ---------- COMPARISON ---------- */
+  .pm-compare {
+    padding: 84px 0;
+    background: #ffffff;
+  }
+  .pm-compare-table-wrap {
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+  }
+  .pm-compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 640px;
+    text-align: left;
+  }
+  .pm-compare-table th,
+  .pm-compare-table td {
+    padding: 15px 18px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+  }
+  .pm-compare-table thead th {
+    background: #f8fafc;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .pm-compare-table .is-winner {
+    background: #eff6ff;
+    color: #1e3a8a;
+  }
+
+  /* ---------- REVIEWS ---------- */
+  .pm-reviews {
+    padding: 84px 0;
+    background: #f8fafc;
+  }
+  .pm-reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .pm-review-card {
+    margin: 0;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .pm-review-stars {
+    color: #f59e0b;
+    font-size: 14px;
+  }
+  .pm-review-stars span {
+    color: #0f172a;
+    font-weight: 700;
+    margin-left: 4px;
+  }
+  .pm-review-quote {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #334155;
+    flex: 1;
+  }
+  .pm-review-card footer strong {
+    display: block;
+    font-size: 14px;
+    color: #0f172a;
+  }
+  .pm-review-card footer span {
+    font-size: 12.5px;
+    color: #64748b;
+  }
+
+  /* ---------- FAQ ---------- */
+  .pm-faq {
+    padding: 84px 0;
+    background: #ffffff;
+  }
+  .pm-faq__inner {
+    max-width: 820px;
+  }
+  .pm-faq-list {
+    display: grid;
+    gap: 12px;
+  }
+  .pm-faq-item {
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 16px 20px;
+    background: #f8fafc;
+  }
+  .pm-faq-item summary {
+    font-size: 15.5px;
+    font-weight: 600;
+    color: #0f172a;
+    cursor: pointer;
+  }
+  .pm-faq-item p {
+    margin: 10px 0 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #475569;
+  }
+
+  /* ---------- FINAL CTA ---------- */
+  .pm-final-cta {
+    padding: 40px 0 96px;
+    background: #ffffff;
+  }
+  .pm-final-box {
+    background: linear-gradient(135deg, #070b18 0%, #172554 100%);
+    color: #ffffff;
+    border-radius: 24px;
+    padding: 48px 32px;
+    text-align: center;
+  }
+  .pm-final-box h2 {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 3.5vw, 38px);
+    margin: 16px 0 12px;
+  }
+  .pm-final-box p {
+    max-width: 620px;
+    margin: 0 auto 24px;
+    color: #cbd5e1;
+    font-size: 15.5px;
+    line-height: 1.6;
+  }
+  .pm-final-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  /* ---------- STICKY BOTTOM DEAL BAR ---------- */
+  .pm-sticky-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 60;
+    background: rgba(7, 11, 24, 0.94);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(56, 189, 248, 0.25);
+    color: #f8fafc;
+    padding: 10px 0;
+  }
+  .pm-sticky-bar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .pm-sticky-bar__info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 13.5px;
+  }
+  .pm-sticky-bar__tag {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 5px;
+    background: rgba(249, 115, 22, 0.2);
+    color: #fdba74;
+  }
+  .pm-sticky-bar__price s {
+    color: #64748b;
+    margin-right: 4px;
+  }
+  .pm-sticky-bar__price b {
+    color: #34d399;
+    font-size: 16px;
+  }
+  .pm-sticky-bar__btn {
+    border: 0;
+    border-radius: 10px;
+    padding: 10px 18px;
+    background: linear-gradient(135deg, #2563eb, #0ea5e9);
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  @media (max-width: 960px) {
+    .pm-hero__inner,
+    .pm-spotlight__grid,
+    .pm-apps-grid,
+    .pm-compat-grid,
+    .pm-steps-grid,
+    .pm-reviews-grid,
+    .pm-deliverables-grid {
+      grid-template-columns: 1fr;
+    }
+    .pm-hero__trust {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 600px) {
+    .pm-phones,
+    .pm-screen-grid {
+      grid-template-columns: 1fr;
+    }
+    .pm-spotlight {
+      padding: 32px 18px 22px;
+    }
+  }
+</style>

@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.7.7] - 2026-12-11 13:05 IST
+
+### Added (Rakebig SuperApp Landing Page)
+- **All-in-One White-Label SuperApp Page ([src/pages/superapp.astro](file:///g:/rakebig-com-new-site/src/pages/superapp.astro))**:
+  - Built `/superapp` matching the 6amSuperApp landing page format for Rakebig: Hero with interactive vertical KPI/phone switcher, Quick Anchor Bar, Build vs. Launch comparison, 3 Core Business Modules (Multi-Vendor Commerce, Ride-Hailing Mobility, On-Demand Home Services), interactive 5-App Ecosystem tabs (Customer, Vendor/Store, Rider, Driver/Provider, Super Admin), 6 Monetization Streams, 4-Week Launch Roadmap & Tech Stack, 3-Tier Deployment Packages, and interactive `#faq` Accordion.
+  - Embedded `SoftwareApplication` and `FAQPage` Schema.org JSON-LD.
+  - Linked `/superapp` in [src/components/SiteHeader.astro](file:///g:/rakebig-com-new-site/src/components/SiteHeader.astro), [src/components/SiteFooter.astro](file:///g:/rakebig-com-new-site/src/components/SiteFooter.astro), [public/sitemap.xml](file:///g:/rakebig-com-new-site/public/sitemap.xml), and [public/llms.txt](file:///g:/rakebig-com-new-site/public/llms.txt).
+
 ## [1.7.6] - 2026-12-09 21:30 IST
 
 ### Improved (Gigs Header Mega Menu)
