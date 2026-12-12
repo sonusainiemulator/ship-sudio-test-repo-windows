@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.7.8] - 2026-12-11 13:30 IST
+
+### Changed (Brand Favicon)
+- **Replaced Default Astro & Old Favicons with New Purple `R` Brand Icon**:
+  - Generated multi-resolution [public/favicon.ico](file:///g:/rakebig-com-new-site/public/favicon.ico) (16x16, 32x32, 48x48, 64x64), [public/favicon-32x32.png](file:///g:/rakebig-com-new-site/public/favicon-32x32.png), [public/favicon-16x16.png](file:///g:/rakebig-com-new-site/public/favicon-16x16.png), and [public/apple-touch-icon.png](file:///g:/rakebig-com-new-site/public/apple-touch-icon.png) from the uploaded brand icon (`#490993` + bold geometric `R`).
+  - Updated [public/favicon.svg](file:///g:/rakebig-com-new-site/public/favicon.svg) to crisp vector matching the new purple `R` mark.
+  - Updated `<link rel="icon">` and `apple-touch-icon` tags in [src/layouts/Layout.astro](file:///g:/rakebig-com-new-site/src/layouts/Layout.astro).
+
 ## [1.7.7] - 2026-12-11 13:05 IST
 
 ### Added (Rakebig SuperApp Landing Page)
