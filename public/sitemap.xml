@@ -323,6 +323,12 @@
 
   <!-- SERVICES -->
   <url>
+    <loc>https://www.rakebig.com/services/reskinning</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://www.rakebig.com/services/perfex-crm-solutions</loc>
     <lastmod>2026-09-24</lastmod>
     <changefreq>weekly</changefreq>

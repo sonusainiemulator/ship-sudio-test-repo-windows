@@ -2,357 +2,270 @@
 import Layout from "../layouts/Layout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
-import PrimaryButton from "../components/PrimaryButton.astro";
 import {
   SITE_NAME,
   SITE_URL,
   SUPPORT_PHONE,
-  TECH_SUPPORT_PHONE,
   BOOK_CONSULTATION_URL,
 } from "../consts";
 
-const pageTitle = `Rakebig SuperApp — All-in-One White-Label Multi-Service Super App | ${SITE_NAME}`;
+const pageTitle = `Rakebig SuperApp — Enterprise Super App Development | ${SITE_NAME}`;
 const pageDescription =
-  "Launch your own Gojek or Grab-style all-in-one Super App in weeks. Unifies multi-vendor food, grocery, eCommerce, ride-hailing, parcel delivery, and on-demand home services with 100% source code ownership.";
+  "Launch your enterprise super app with Rakebig SuperApp — combining multi-vendor eCommerce, ride-hailing & on-demand services. White-label, source code included, deploy in weeks.";
 
 const cleanPhone = SUPPORT_PHONE.replace(/[^0-9]/g, "");
-const waDemoUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(
-  "Hi Rakebig, I want a live demo and architecture walkthrough for the Rakebig SuperApp platform."
+const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(
+  "I want to chat about Rakebig SuperApp."
 )}`;
 
-const heroMetrics = [
-  { value: "3-in-1", label: "Commerce, Rides & Services" },
-  { value: "6+ Apps", label: "User, Store, Rider, Provider & Admin" },
-  { value: "100%", label: "Source Code & IP Ownership" },
-  { value: "2–6 Wks", label: "White-Label Go-Live" },
+const trustStats = [
+  { num: "150+", label: "Projects Delivered" },
+  { num: "3-in-1", label: "Core Business Systems" },
+  { num: "2–12 wks", label: "Go-Live Timeline" },
+  { num: "100%", label: "Source Code Ownership" },
 ];
 
-const buildVsLaunch = {
-  scratch: [
-    { label: "Time to Market", value: "12 to 24+ months of engineering & QA" },
-    { label: "Upfront Engineering Cost", value: "$250,000 – $1.5M+ in salaries & infra" },
-    { label: "Team Required", value: "10–18 specialists (Flutter, Laravel, DevOps, QA)" },
-    { label: "Complex Integrations", value: "Build maps, dispatch, wallets & 30+ gateways from zero" },
-    { label: "Production Risk", value: "Unproven edge cases in live fleet & order routing" },
-  ],
-  rakebig: [
-    { label: "Time to Market", value: "2 to 6 weeks from kickoff to Store release" },
-    { label: "Transparent Investment", value: "Starts at $3,999 with zero monthly royalties" },
-    { label: "Team Required", value: "Turnkey delivery handled by Rakebig's senior squad" },
-    { label: "Complex Integrations", value: "Pre-built Google Maps, Firebase, FCM, OTP & 30+ gateways" },
-    { label: "Production Risk", value: "Battle-tested modular codebase with full source ownership" },
-  ],
-};
+const scratchPoints = [
+  { strong: "$250k–$1.5M+ burn", rest: " on engineering, design, PM, and QA." },
+  { strong: "12–24 months", rest: " before you are in market." },
+  { strong: "", rest: "Hiring and retaining a full-stack, mobile, and DevOps team." },
+  { strong: "", rest: "Gateway, map, SMS, and notification integrations from zero." },
+  { strong: "", rest: "Every edge case discovered in production, on your users." },
+];
 
-const coreModules = [
+const rakebigPoints = [
+  { strong: "Typical deployments $4k–$25k+", rest: ", scoped to your needs." },
+  { strong: "Weeks to live", rest: ", not years." },
+  { strong: "", rest: "Production-hardened architecture proven across real launches." },
+  { strong: "", rest: "30+ payment gateways, Google/Mapbox maps, SMS & push built-in." },
+  { strong: "Full source code.", rest: " Your server, your brand, your roadmap." },
+];
+
+const coreProducts = [
   {
-    id: "commerce",
-    badge: "Module 01",
-    name: "Multi-Vendor Commerce & Quick-Commerce",
-    tagline: "Food, Grocery, Pharmacy, Retail & Parcel Delivery",
-    summary:
-      "Power hyperlocal dark stores, restaurants, pharmacies, and multi-category marketplaces inside one unified storefront with real-time inventory, POS billing, and scheduled deliveries.",
-    highlights: [
-      "Multi-zone storefront with automatic store discovery by GPS radius",
-      "Built-in restaurant & store POS, item variations, add-ons & flash deals",
-      "Same-day & instant parcel/courier pickup and drop-off flows",
-      "Automated rider assignment, order batching & live map ETA tracking",
-      "Takeaway, dine-in table booking, and scheduled slot deliveries",
-      "Multi-currency checkout with Wallet, Card, UPI, and Cash on Delivery",
+    accent: "mart",
+    subtitle: "Multi-Vendor Commerce",
+    title: "Multi-Vendor Marketplace",
+    desc: "A multi-vendor marketplace engine that powers food delivery, grocery, pharmacy, parcel, and general eCommerce with vendor apps, user apps, delivery apps, web storefronts, and full admin.",
+    bullets: [
+      "Multi-vendor marketplace script",
+      "Food delivery app script",
+      "Grocery delivery script",
+      "Pharmacy & parcel verticals",
+      "Vendor, user, rider & admin apps",
     ],
-    stats: [
-      { val: "5+", lbl: "Retail Verticals" },
-      { val: "<15m", lbl: "Quick-Commerce Flow" },
-      { val: "30+", lbl: "Payment Gateways" },
-    ],
+    tags: ["Food", "Grocery", "Pharmacy", "Parcel", "eCommerce"],
   },
   {
-    id: "mobility",
-    badge: "Module 02",
-    name: "Ride-Hailing & Fleet Mobility",
-    tagline: "Taxi, Bike Rides, Rentals & Intercity Dispatch",
-    summary:
-      "Launch an Uber or Grab-grade ride-hailing vertical sharing the exact same customer login and digital wallet. Supports dynamic surge pricing, bidding, and live safety monitoring.",
-    highlights: [
-      "Instant fare estimator across Bike, Auto, Sedan, SUV & Parcel vehicles",
-      "Real-time driver radar broadcast with auto-matching & manual dispatch",
-      "Dynamic zone-wise base fares, per-km rates, waiting charges & surge rules",
-      "Live GPS trip sharing, in-app masked calling/chat & SOS emergency alert",
-      "Driver onboarding KYC verification, vehicle docs & commission wallets",
-      "Scheduled rides, outstation trips & corporate ride billing profiles",
+    accent: "drive",
+    subtitle: "Mobility & Logistics",
+    title: "Ride-Hailing & Mobility",
+    desc: "Ride-hailing, taxi booking, and parcel mobility with rider, user, and admin apps. Real-time dispatch, pricing by zone, and the operational controls you expect from a Gojek- or Uber-style launch.",
+    bullets: [
+      "Ride-hailing & taxi booking",
+      "Parcel & same-day delivery",
+      "Zone-based fare engine",
+      "Driver onboarding & payouts",
+      "Live tracking, SOS & rating flows",
     ],
-    stats: [
-      { val: "Real-Time", lbl: "GPS Radar Dispatch" },
-      { val: "Dynamic", lbl: "Surge & Zone Pricing" },
-      { val: "SOS", lbl: "Live Safety Shield" },
-    ],
+    tags: ["Taxi", "Bike Rides", "Parcel", "Fleet Dispatch"],
   },
   {
-    id: "services",
-    badge: "Module 03",
-    name: "On-Demand Home & Local Services",
-    tagline: "Home Cleaning, Handyman, Salon, Repairs & Care",
-    summary:
-      "Connect customers with verified local professionals and service agencies for scheduled or instant home services, complete with time-slot calendars and OTP job verification.",
-    highlights: [
-      "Multi-tier service catalog with custom inspection quotes & add-on tasks",
-      "Provider availability calendars, instant booking or custom bidding requests",
-      "4-digit OTP verification on arrival and before final job completion",
-      "Agency / multi-technician team assignment for service companies",
-      "Automated invoice generation, repeat subscription bookings & tipping",
-      "Verified ratings, before/after photo proof & dispute resolution tools",
+    accent: "demand",
+    subtitle: "Service Marketplace",
+    title: "On-Demand Services",
+    desc: "On-demand service booking for handyman, beauty, home cleaning, repair, and tutoring. A full service-marketplace platform that turns local providers into a bookable, payable, reviewable network.",
+    bullets: [
+      "Service booking & scheduling",
+      "Provider onboarding",
+      "Multi-category service catalog",
+      "In-app chat, reviews & disputes",
+      "User, Provider, Service Man & Admin apps",
     ],
-    stats: [
-      { val: "OTP", lbl: "Verified Job Flow" },
-      { val: "Multi-Staff", lbl: "Agency & Solo Providers" },
-      { val: "Slots", lbl: "Smart Calendar Sync" },
-    ],
+    tags: ["Home Cleaning", "Repairs", "Salon", "Handyman"],
   },
 ];
 
-const ecosystemApps = [
+const platformFeatures = [
   {
-    id: "customer",
-    tab: "Customer App & Web",
-    role: "iOS, Android (Flutter) + Responsive Web Storefront",
-    headline: "One App, One Login, One Unified Digital Wallet",
-    desc: "Customers never switch apps or re-enter cards. They order groceries, hail a cab, send a parcel, and book a home cleaner using one identity, shared loyalty points, and a single wallet balance.",
-    features: [
-      "Unified home screen dynamically switching between verticals",
-      "Single Sign-On via Phone OTP, Google, Apple, or Email",
-      "Shared Super Wallet with instant top-ups, refunds & cashback",
-      "Real-time live map tracking for orders, rides & technicians",
-      "In-app chat, push notifications, multi-language & RTL support",
-      "Cross-vertical loyalty points, referral rewards & promo coupons",
-    ],
+    title: "Unified Super App Platform",
+    desc: "One customer app, one wallet, one identity across eCommerce, mobility, and services.",
   },
   {
-    id: "vendor",
-    tab: "Vendor / Store Panel",
-    role: "iOS, Android App + Dedicated Merchant Web Portal",
-    headline: "Complete Control for Merchants, Restaurants & Franchises",
-    desc: "Empower local stores, supermarkets, pharmacies, and restaurants to manage catalogs, toggle stock in real time, process POS walk-in orders, and track daily settlements effortlessly.",
-    features: [
-      "Real-time incoming order alerts with one-tap accept & prep timer",
-      "Full product catalog, variants, addons, stock & schedule controls",
-      "Built-in web POS terminal for walk-in and phone orders",
-      "AI-assisted product title & description generator",
-      "Store-level campaign banners, discount coupons & flash sales",
-      "Transparent commission breakdown & instant withdrawal requests",
-    ],
+    title: "30+ Payment Gateways",
+    desc: "Stripe, PayPal, Razorpay, Paystack, Flutterwave, SSLCommerz, and regional wallets.",
   },
   {
-    id: "rider",
-    tab: "Delivery & Rider App",
-    role: "Native Cross-Platform Fleet App (Flutter)",
-    headline: "High-Speed Logistics & Courier Fulfillment",
-    desc: "Built for speed in the field. Delivery partners receive nearby pickup jobs, follow turn-by-turn optimized navigation, capture proof of delivery, and monitor live earnings per trip.",
-    features: [
-      "Online/offline shift toggle with live geo-location heartbeat",
-      "Smart job radar showing pickup distance, payout & drop route",
-      "Multi-order batching for higher rider throughput per hour",
-      "Photo proof of delivery, digital signature & customer OTP check",
-      "Cash-in-hand ledger tracking & automated COD settlement limits",
-      "Daily, weekly & monthly payout summaries with bank withdrawal",
-    ],
+    title: "Google & Mapbox Ready",
+    desc: "Plug-and-play maps, routing, geofencing, and real-time ETA across every system.",
   },
   {
-    id: "provider",
-    tab: "Driver & Provider App",
-    role: "Dedicated App for Taxi Drivers & Service Pros",
-    headline: "Seamless Dispatch for Mobility & Home Services",
-    desc: "Drivers and certified technicians manage ride requests, service bookings, schedules, and customer handoffs from one streamlined mobile interface.",
-    features: [
-      "Instant ride & service job alerts with accept/decline countdown",
-      "Live turn-by-turn map navigation to customer pickup or home",
-      "OTP start/end verification for rides and on-site service jobs",
-      "Custom extra-charge invoicing for parts or additional work",
-      "Team management mode for service agencies with multiple staff",
-      "In-app wallet, commission statements & instant payout requests",
-    ],
+    title: "Vendor & Provider Portals",
+    desc: "Self-service onboarding, catalog management, order dashboards, and payouts.",
   },
   {
-    id: "admin",
-    tab: "Super Admin Command Center",
-    role: "Centralized Laravel + Vue.js Master Dashboard",
-    headline: "Command Every Zone, Commission & Vertical From One Screen",
-    desc: "Your operations headquarters. Draw map polygons for new cities, toggle business modules per zone, configure flexible commission or subscription plans, and watch live fleet heatmaps.",
-    features: [
-      "Interactive map polygon drawing for multi-city & multi-zone ops",
-      "Enable or disable Food, Grocery, Rides, Parcel & Services per zone",
-      "Flexible revenue rules: percentage commission, flat fee or SaaS plan",
-      "Live fleet monitoring, manual dispatch override & SLA alerts",
-      "Granular staff RBAC roles (Finance, Support, Ops, Marketing)",
-      "Comprehensive tax, GST/VAT, payout & unit-economics reporting",
-    ],
+    title: "In-App Chat & Push",
+    desc: "Firebase messaging, order chat, driver-rider chat, and push notifications.",
+  },
+  {
+    title: "Wallet & Loyalty",
+    desc: "In-app wallet, top-ups, refunds, promo codes, referrals, loyalty points, and cashback.",
+  },
+  {
+    title: "Admin Analytics",
+    desc: "Sales, revenue, rider utilization, and top vendor reports out of the box.",
+  },
+  {
+    title: "Real-Time Dispatch",
+    desc: "Nearest-driver assignment, delivery batching, live tracking, and ETA refresh.",
+  },
+  {
+    title: "Multi-Language & Currency",
+    desc: "RTL-ready, taxes, local currency formatting, and smooth experiences across regions.",
   },
 ];
 
-const monetizationStreams = [
+const ownershipBullets = [
   {
-    title: "Order & Ride Commissions",
-    desc: "Earn configurable fixed or percentage commissions on every food order, grocery basket, ride trip, parcel drop, and service booking.",
+    title: "Full source code, no black boxes.",
+    desc: "Laravel backend, Flutter mobile, Vue.js admin — the stack your engineers already know.",
   },
   {
-    title: "Vendor & Fleet Subscriptions",
-    desc: "Offer zero-commission SaaS monthly or annual subscription plans to high-volume stores, restaurants, and service agencies.",
+    title: "Your brand, end to end.",
+    desc: "Splash screens, icons, copy, color system, and Play Store / App Store listings all rebranded during deployment.",
   },
   {
-    title: "Delivery & Surge Logistics Fees",
-    desc: "Set distance-based delivery tiers, peak-hour surge multipliers, minimum-order surcharges, and express priority fees.",
+    title: "Your servers, your data.",
+    desc: "Deploy on AWS, GCP, Azure, DigitalOcean, or your own metal — we hand you the keys.",
   },
   {
-    title: "Featured Placements & Ads",
-    desc: "Monetize homepage carousels, category banners, and sponsored top search rankings for merchants and brands.",
-  },
-  {
-    title: "Unified Wallet Ecosystem",
-    desc: "Increase repeat purchase frequency across verticals with closed-loop wallet top-ups, cashback rules, and loyalty points.",
-  },
-  {
-    title: "City Franchise & White-Label B2B",
-    desc: "Spin up isolated geographic zones and license regional operations to city partners with separate settlements.",
+    title: "Lifetime ownership.",
+    desc: "No per-seat fees. No transaction revenue share. One deal, one price, one super app you control forever.",
   },
 ];
 
-const launchSteps = [
+const dealTiers = [
   {
-    step: "01",
-    duration: "Week 1",
-    title: "Architecture Scoping & Brand Kit",
-    desc: "Select your active verticals (Commerce, Mobility, Services), share brand colors, app names, logo, and local payment/SMS gateway preferences.",
+    size: "$4K–10K",
+    title: "Starter Super App",
+    desc: "Two systems live (commerce + mobility, or commerce + services). Standard rebrand, colors, logo, splash screens, Play Store and App Store listings. Default payment gateway set.",
+    tags: ["SMB operator", "2 systems", "3–4 weeks"],
   },
   {
-    step: "02",
-    duration: "Week 2",
-    title: "Cloud Infrastructure & Backend Setup",
-    desc: "Our DevOps engineers provision your hardened AWS / DigitalOcean / VPS cluster with Docker, Nginx, SSL, Redis caching, and automated backups.",
+    size: "$12K–20K",
+    title: "Full Super App",
+    desc: "All three systems bundled: commerce, mobility, and on-demand services. Custom-branded iOS and Android apps across customer, vendor, rider, and provider apps with additional gateways.",
+    tags: ["3 systems", "Custom design", "6–8 weeks"],
   },
   {
-    step: "03",
-    duration: "Week 3",
-    title: "White-Label App Builds & Gateways",
-    desc: "We compile custom-branded Flutter iOS & Android apps, wire Google Maps, Firebase FCM, OTP providers, and test every checkout & dispatch flow.",
-  },
-  {
-    step: "04",
-    duration: "Week 4",
-    title: "App Store Submission & Source Handover",
-    desc: "We assist with Google Play Store & Apple App Store publishing, deliver full GitHub/source code ownership, and train your operations team.",
+    size: "$25K+",
+    title: "Enterprise Flagship",
+    desc: "Full bundle plus bespoke modules built on top — new ordering flows, B2B channels, or custom integrations specific to your operation. Dedicated PM, SLA, and post-launch retainer.",
+    tags: ["3 systems", "Bespoke build", "10–12 weeks"],
   },
 ];
 
-const techStack = [
-  { name: "Laravel (PHP 8.x)", role: "Scalable REST API & Admin Core" },
-  { name: "Flutter & Dart", role: "Native-Speed iOS & Android Apps" },
-  { name: "Vue.js / Blade", role: "Reactive Web & POS Portals" },
-  { name: "MySQL & Redis", role: "ACID Transactions & Real-Time Cache" },
-  { name: "Firebase & FCM", role: "Live Chat, OTP & Instant Push" },
-  { name: "Google Maps SDK", role: "Geo-Fencing, Routing & Live ETA" },
-  { name: "Docker & Nginx", role: "Containerized Cloud Deployment" },
-  { name: "30+ Gateways", role: "Stripe, Razorpay, PayPal, Paystack+" },
+const compareRows = [
+  { cap: "Time to launch", rakebig: "2–12 weeks", scratch: "12–24 months", clone: "3–4 months" },
+  { cap: "Total investment", rakebig: "$4k–$25k+", scratch: "$250k–$1.5M+", clone: "$3k–$10k (frozen)" },
+  { cap: "Commerce + mobility + services bundled", rakebig: "Yes", scratch: "DIY", clone: "Rare" },
+  { cap: "Source code ownership", rakebig: "Full", scratch: "Full", clone: "Partial / obfuscated" },
+  { cap: "Active product roadmap", rakebig: "Quarterly releases", scratch: "You own it", clone: "Often abandoned" },
+  { cap: "Enterprise support & SLA", rakebig: "Optional retainer", scratch: "Internal", clone: "Best-effort" },
+  { cap: "Proven production load", rakebig: "Production-hardened", scratch: "Unproven", clone: "Varies" },
 ];
 
-const pricingPackages = [
+const enterpriseCards = [
   {
-    name: "Starter Super App",
-    badge: "Launch Fast",
-    priceUsd: "$3,999",
-    priceInr: "₹3,35,000",
-    timeline: "3–4 Weeks Delivery",
-    desc: "Ideal for regional startups launching 2 core business systems together with full white-label branding.",
-    featured: false,
-    features: [
-      "Any 2 Core Verticals (e.g., Commerce + Ride-Hailing or Commerce + Services)",
-      "Branded Customer App (Android & iOS) + Web Panel",
-      "Branded Vendor / Store & Rider / Driver Apps",
-      "Centralized Super Admin Panel with Multi-Zone Setup",
-      "Up to 2 Payment Gateways + Google Maps + Firebase Setup",
-      "Complete Source Code Ownership & VPS Deployment",
-      "Play Store & App Store Publishing Assistance",
-    ],
-    ctaLabel: "Book Starter Scope Call",
+    title: "Hardened Stack",
+    desc: "Laravel, Flutter, Vue — role-based access, CSRF protection, hashed credentials, JWT auth, and rate-limited APIs.",
   },
   {
-    name: "Full Super App Bundle",
-    badge: "Most Popular",
-    priceUsd: "$7,999",
-    priceInr: "₹6,69,000",
-    timeline: "4–6 Weeks Delivery",
-    desc: "The complete 3-in-1 Gojek-grade ecosystem combining Commerce, Ride-Hailing, Parcel, and On-Demand Services.",
-    featured: true,
-    features: [
-      "All 3 Core Verticals (Multi-Vendor Commerce, Ride-Hailing & Services)",
-      "All 5+ Apps & Portals (Customer, Store, Rider, Provider, Web & Admin)",
-      "Unified Digital Wallet, Loyalty Points & Cross-Vertical Login",
-      "Up to 5 Payment Gateways + WhatsApp/SMS Notification Hooks",
-      "Custom UI Theme Reskinning, Splash Screens & Multi-Language",
-      "High-Performance Cloud Server Hardening + Redis + S3 Backups",
-      "100% Full Source Code + 90 Days Priority Engineering SLA",
-    ],
-    ctaLabel: "Launch Full Super App",
+    title: "Dedicated PM & SLA",
+    desc: "Every enterprise deployment ships with a dedicated project manager, launch playbook, and optional post-launch retainer.",
   },
   {
-    name: "Enterprise Flagship",
-    badge: "Custom Scale",
-    priceUsd: "$15,000+",
-    priceInr: "Custom Quote",
-    timeline: "6–10 Weeks Delivery",
-    desc: "Tailored for funded startups, telecoms, and conglomerates needing bespoke modules, custom workflows, and HA clusters.",
-    featured: false,
-    features: [
-      "Everything in Full Super App Bundle",
-      "Bespoke Custom Module & API Engineering (ERP / CRM / KYC)",
-      "Multi-Country, Multi-Currency & Franchise Isolation",
-      "Load-Balanced AWS / Kubernetes Auto-Scaling Architecture",
-      "Dedicated Senior Project Manager & Flutter/Laravel Squad",
-      "Staging + CI/CD Pipelines & Security Penetration Audit",
-      "6 Months Dedicated SLA & Ongoing Feature Retainer",
-    ],
-    ctaLabel: "Request Enterprise Proposal",
+    title: "Your Region, Your Rules",
+    desc: "GDPR-friendly, region-pinned hosting on request, local payment gateways, regional tax rules, and multi-currency support.",
+  },
+  {
+    title: "Custom Systems",
+    desc: "Need a ride-share flow with custom fare rules, a B2B ordering channel, or custom driver KYC? We scope and ship it.",
+  },
+];
+
+const testimonials = [
+  {
+    quote:
+      "One of our requirements from day one was complete ownership of the platform. We didn't want recurring platform fees or restrictions on future development. With Rakebig SuperApp, we received the full source code, deployment support, and a stack our internal developers already knew.",
+    author: "Regional Super App Founder",
+    role: "Middle East · Multi-Service Launch",
+  },
+  {
+    quote:
+      "Launching a super app involves much more than publishing a mobile application. Payment gateways, maps, notifications, dispatch, and operational workflows all have to work together. Everything arrived integrated and production-tested, cutting our launch time dramatically.",
+    author: "Operations Director",
+    role: "Southeast Asia · Delivery & Mobility",
+  },
+  {
+    quote:
+      "We evaluated several clone scripts, but most felt disconnected. We needed commerce, mobility, and services working together in one customer experience. Our customers now use one account, one wallet, and one app across every daily service.",
+    author: "Marketplace Operator",
+    role: "East Africa · Commerce & Services",
+  },
+];
+
+const infraCards = [
+  {
+    title: "Runs on Any Major Cloud.",
+    desc: "AWS, GCP, Azure, DigitalOcean, or bare metal. No cloud lock-in, no vendor tie — deploy where your ops team is strongest.",
+  },
+  {
+    title: "Container-native & Kubernetes-ready.",
+    desc: "Dockerized services with production Dockerfiles per tier. Helm charts and K8s manifests available for enterprise deployments with zero-downtime releases.",
+  },
+  {
+    title: "Built to Scale.",
+    desc: "Stateless API tier, Redis cache and queue, read-replica friendly database, and CDN-ready static assets. Scale from launch day to millions of orders.",
+  },
+  {
+    title: "Observability & Security.",
+    desc: "Structured logs, health probes, and APM hooks for Grafana and Prometheus. End-to-end TLS, JWT rotation, rate-limited APIs, and encrypted secrets.",
   },
 ];
 
 const faqs = [
   {
-    q: "What is the Rakebig SuperApp and how does it work?",
-    a: "Rakebig SuperApp is a turnkey, white-label multi-service platform (similar to Gojek, Grab, or Careem) that unifies multi-vendor eCommerce (food, grocery, pharmacy, retail, parcel), ride-hailing/mobility, and on-demand home services inside one single customer app, login, and digital wallet — managed from one centralized Super Admin panel.",
+    q: "How much does it cost to build a super app from scratch vs. launching with Rakebig SuperApp?",
+    a: "Building a production-grade super app in-house typically costs $250k–$1.5M+ and takes 12–24 months to reach a stable v1. Typical Rakebig SuperApp deployments range from $4,000–$25,000+ depending on scope and customization depth, shipping in weeks with full source code included.",
   },
   {
-    q: "Do I get 100% complete source code ownership?",
-    a: "Yes. Every deployment includes full, unencrypted source code ownership for the Laravel backend, Vue.js web portals, and Flutter mobile applications (Customer, Store/Vendor, Rider, and Driver/Provider). There are no black boxes, vendor lock-ins, or recurring per-order SaaS royalties.",
+    q: "Is Rakebig SuperApp just a generic Gojek clone?",
+    a: "It is a production-grade, Gojek-style super app built on clean, modular architecture — not an abandoned frozen script. You get documented source code, full ownership, and dedicated engineering support.",
   },
   {
-    q: "Can I launch with 1 or 2 modules first and activate others later?",
-    a: "Yes! The architecture is completely modular. You can start with Multi-Vendor Commerce + Parcel or Ride-Hailing first to capture your initial city market, and toggle additional verticals (like Home Services or Car Rentals) later directly from the Super Admin dashboard without rebuilding your apps.",
+    q: "What is the typical super app development timeline?",
+    a: "Standard deployments complete in 2–6 weeks. Custom-branded deployments with deeper UI changes or custom system modifications typically land in 6–12 weeks. Timeline is scoped during our first call and locked before kickoff.",
   },
   {
-    q: "Which apps and web panels are included in the ecosystem?",
-    a: "A full bundle includes the Customer Mobile App (iOS & Android), Customer Web App, Store/Vendor App & Web Panel (with POS), Delivery Rider App, Driver/Service Provider App, and the centralized Laravel Super Admin Command Panel.",
+    q: "Can I build a super app like Gojek, Rappi, or Grab with this platform?",
+    a: "Yes. Rakebig SuperApp ships with the core systems those apps are built on: multi-vendor commerce (food, grocery, pharmacy, parcel), ride-hailing & mobility, and on-demand services. You rebrand, configure regions and gateways, and launch.",
   },
   {
-    q: "Can the entire platform be white-labeled with my own brand?",
-    a: "100%. We configure your brand name, app icons, splash screens, color palette, custom domain, email templates, store URLs, and package IDs (com.yourbrand.*) so every touchpoint is exclusively yours.",
+    q: "Do I own the source code?",
+    a: "Yes. Every deployment includes full source code for Customer, Vendor/Provider, Delivery Rider, Driver, and Service Man apps plus the Web Storefront and Admin Panel. You own the codebase, host where you choose, and extend freely with zero revenue share.",
   },
   {
-    q: "What tech stack powers the Rakebig SuperApp?",
-    a: "The backend and Super Admin panel run on Laravel (PHP 8.x) with MySQL and Redis caching for fast API response times. All cross-platform mobile apps are built in Flutter (Dart) for native 60fps iOS & Android performance, alongside Vue.js web storefronts.",
+    q: "Which payment gateways are supported?",
+    a: "30+ gateways out of the box including Stripe, PayPal, Razorpay, Paystack, SSLCommerz, Flutterwave, and regional wallets. Additional local gateways can be integrated during deployment.",
   },
   {
-    q: "Where is the platform hosted and what server requirements are needed?",
-    a: "It is a self-hosted solution, meaning you own your data and infrastructure completely. We deploy it on AWS, Google Cloud, DigitalOcean, Hetzner, or any Linux VPS (Ubuntu with Nginx/Apache, PHP 8.x, MySQL 8, Redis, and SSL) — either on your existing cloud account or newly provisioned servers.",
+    q: "What is the support model after launch?",
+    a: "Every enterprise deployment includes a dedicated project manager and priority launch support. Post-launch, we offer optional SLA-backed retainers covering updates, new features, and server monitoring.",
   },
   {
-    q: "How long does it take to customize and publish on Google Play & App Store?",
-    a: "Starter white-label deployments typically go live in 3–4 weeks. Full 3-vertical Super App bundles take 4–6 weeks including server hardening, payment gateway testing, and Play Store / Apple App Store review assistance.",
-  },
-  {
-    q: "Which payment gateways, maps, and languages are supported?",
-    a: "The platform ships ready for 30+ global and regional gateways (Stripe, PayPal, Razorpay, Paystack, Flutterwave, SSLCommerz, MercadoPago, Apple Pay, Google Pay, plus Cash on Delivery & In-App Wallet), Google Maps SDK for routing/geo-fencing, Firebase OTP/FCM, and full multi-language + RTL (Arabic/Hebrew) support.",
-  },
-  {
-    q: "Do you provide post-launch support, maintenance, and custom development?",
-    a: "Yes. Every package includes a post-launch engineering warranty (up to 90 days on the Full Bundle and 6 months on Enterprise), plus optional dedicated retainer squads if you want continuous custom feature development as you scale.",
+    q: "Who is this for?",
+    a: "Enterprise operators, regional marketplaces, delivery groups, mobility operators, and founders launching their own Gojek-style super app who need the full stack ready on day one — not a blank slate.",
   },
 ];
 ---
@@ -360,13 +273,13 @@ const faqs = [
 <Layout
   title={pageTitle}
   description={pageDescription}
-  keywords="SuperApp, White Label Super App, Gojek Clone, Grab Clone, Multi Service App, 6amSuperApp Alternative, Flutter Super App, Laravel Multi Vendor App, Rakebig SuperApp"
+  keywords="SuperApp, Enterprise Super App, White Label Super App, Gojek Clone, Grab Clone, Multi Service App, Laravel Flutter Super App, Rakebig SuperApp"
   canonicalPath="/superapp"
   jsonLd={[
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      name: "Rakebig SuperApp — White-Label Multi-Service Platform",
+      name: "Rakebig SuperApp — Enterprise Super App Platform",
       applicationCategory: "BusinessApplication",
       operatingSystem: "iOS, Android, Web",
       description: pageDescription,
@@ -374,8 +287,8 @@ const faqs = [
       offers: {
         "@type": "AggregateOffer",
         priceCurrency: "USD",
-        lowPrice: "3999",
-        highPrice: "15000",
+        lowPrice: "4000",
+        highPrice: "25000",
         offerCount: "3",
       },
       provider: {
@@ -400,186 +313,140 @@ const faqs = [
 >
   <SiteHeader current="product" />
 
-  <main class="sa-page">
-    <!-- ==================== 1. HERO SECTION ==================== -->
-    <section class="sa-hero" id="overview">
-      <div class="sa-hero__glow sa-hero__glow--1" aria-hidden="true"></div>
-      <div class="sa-hero__glow sa-hero__glow--2" aria-hidden="true"></div>
-      <div class="sa-hero__grid-bg" aria-hidden="true"></div>
-
-      <div class="container sa-hero__inner">
-        <div class="sa-hero__content reveal">
-          <div class="sa-eyebrow-pill">
-            <span class="sa-eyebrow-pill__dot"></span>
-            <span>Rakebig SuperApp · Production-Ready White-Label Ecosystem</span>
-          </div>
-
-          <h1 class="sa-hero__title">
-            Launch Your Own <span class="sa-grad-text">All-in-One Super App</span> in Weeks, Not Years
-          </h1>
-
-          <p class="sa-hero__lead">
-            Unite multi-vendor commerce (food, grocery, pharmacy, retail &amp; parcel), ride-hailing mobility, and on-demand home services inside one unified customer app, single login, and shared digital wallet — with <strong>100% source code ownership</strong>.
-          </p>
-
-          <div class="sa-hero__actions">
-            <a href={BOOK_CONSULTATION_URL} target="_blank" rel="noopener noreferrer" class="sa-btn sa-btn--primary">
-              <span>Book Free Live Demo</span>
-              <svg viewBox="0 0 16 16" fill="currentColor" width="14" height="14" aria-hidden="true">
-                <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z" />
-              </svg>
-            </a>
-            <a href={waDemoUrl} target="_blank" rel="noopener noreferrer" class="sa-btn sa-btn--wa">
-              <span>Chat on WhatsApp</span>
-            </a>
-            <a href="#pricing" class="sa-btn sa-btn--ghost">
-              <span>View Packages</span>
-            </a>
-          </div>
-
-          <div class="sa-hero__metrics">
-            {heroMetrics.map((m) => (
-              <div class="sa-metric-box">
-                <strong>{m.value}</strong>
-                <span>{m.label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <!-- Interactive SuperApp Device Preview -->
-        <div class="sa-hero__visual reveal">
-          <div class="sa-mockup-card">
-            <div class="sa-mockup-card__topbar">
-              <div class="sa-mockup-dots">
-                <span></span><span></span><span></span>
-              </div>
-              <span class="sa-mockup-url">superapp-admin.rakebig.com</span>
-              <span class="sa-mockup-live">LIVE ECOSYSTEM</span>
-            </div>
-
-            <div class="sa-mockup-body">
-              <div class="sa-mockup-sidebar">
-                <div class="sa-mockup-brand">
-                  <span class="sa-mockup-logo">R</span>
-                  <div>
-                    <strong>SuperAdmin</strong>
-                    <small>All Zones Active</small>
-                  </div>
-                </div>
-                <div class="sa-mockup-nav">
-                  <button type="button" class="sa-mockup-nav-btn is-active" data-hero-preview="commerce">🛒 Commerce</button>
-                  <button type="button" class="sa-mockup-nav-btn" data-hero-preview="mobility">🚕 Ride-Hailing</button>
-                  <button type="button" class="sa-mockup-nav-btn" data-hero-preview="services">🛠️ Home Services</button>
-                </div>
-                <div class="sa-mockup-wallet">
-                  <span>Unified Wallet Pool</span>
-                  <strong>$184,920.00</strong>
-                </div>
-              </div>
-
-              <div class="sa-mockup-stage">
-                <div class="sa-mockup-kpis">
-                  <div class="sa-kpi">
-                    <small>Active Orders</small>
-                    <strong id="hero-kpi-orders">1,428</strong>
-                  </div>
-                  <div class="sa-kpi">
-                    <small>Online Fleet</small>
-                    <strong id="hero-kpi-fleet">386</strong>
-                  </div>
-                  <div class="sa-kpi">
-                    <small>Avg Dispatch</small>
-                    <strong id="hero-kpi-sla">18 sec</strong>
-                  </div>
-                </div>
-
-                <div class="sa-mockup-phone-row">
-                  <div class="sa-phone-preview">
-                    <div class="sa-phone-notch"></div>
-                    <div class="sa-phone-header">
-                      <span>Good Evening 👋</span>
-                      <span class="sa-phone-wallet-pill">Wallet: $142</span>
-                    </div>
-                    <div class="sa-phone-grid">
-                      <div class="sa-phone-tile sa-phone-tile--1">🍔 Food</div>
-                      <div class="sa-phone-tile sa-phone-tile--2">🥬 Grocery</div>
-                      <div class="sa-phone-tile sa-phone-tile--3">🚕 Ride</div>
-                      <div class="sa-phone-tile sa-phone-tile--4">📦 Parcel</div>
-                      <div class="sa-phone-tile sa-phone-tile--5">💊 Pharmacy</div>
-                      <div class="sa-phone-tile sa-phone-tile--6">🔧 Repair</div>
-                    </div>
-                    <div class="sa-phone-tracker" id="hero-tracker-text">
-                      <span class="sa-tracker-dot"></span>
-                      <span>Rider #204 arriving in 6 mins • Live Map</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Quick Subnav Anchors -->
-      <div class="sa-anchor-bar">
-        <div class="container sa-anchor-bar__inner">
-          <a href="#why-superapp">Why Rakebig SuperApp</a>
-          <a href="#modules">Core Modules</a>
-          <a href="#ecosystem">Apps Ecosystem</a>
-          <a href="#monetization">Monetization</a>
-          <a href="#how-it-works">Launch Timeline</a>
-          <a href="#pricing">Pricing</a>
+  <main class="sa-wrap">
+    <!-- Quick Sticky Section Bar (matching 6amSuperApp navigation) -->
+    <nav class="sa-subnav" aria-label="SuperApp sections">
+      <div class="sa-container sa-subnav__inner">
+        <div class="sa-subnav__links">
+          <a href="#platform">Platform</a>
+          <a href="#products">Products</a>
+          <a href="#features">Features</a>
+          <a href="#whitelabel">White-label</a>
+          <a href="#cases">Deployments</a>
+          <a href="#compare">Compare</a>
+          <a href="#infra">Infrastructure</a>
           <a href="#faq">FAQ</a>
         </div>
+        <div class="sa-subnav__ctas">
+          <a class="sa-btn sa-btn--sm sa-btn--primary" href="#cta">Book a demo</a>
+          <a class="sa-btn sa-btn--sm sa-btn--wa" href={waUrl} target="_blank" rel="noopener noreferrer">WhatsApp us</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- 1. HERO -->
+    <section class="sa-hero">
+      <div class="sa-container sa-hero__inner">
+        <div>
+          <span class="sa-eyebrow sa-eyebrow--dark">Enterprise super app platform</span>
+          <h1>
+            Enterprise Super App Development <span class="sa-accent-grad">Without the 18-Month Build.</span>
+          </h1>
+          <p class="sa-hero__lead">
+            Rakebig SuperApp is a production-ready super app platform bundling multi-vendor commerce, ride-hailing, and on-demand services. Launch your own Gojek-style super app in weeks — white-label, full source code included, built for real-world scale.
+          </p>
+
+          <div class="sa-hero__ctas">
+            <a class="sa-btn sa-btn--primary" href="#cta">
+              Book a 30-min scoping call
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="18" height="18" aria-hidden="true">
+                <path d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+            </a>
+            <a class="sa-btn sa-btn--ghost" href={waUrl} target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.76.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.82 14.08c-.25.7-1.43 1.33-2 1.41-.51.08-1.16.11-1.88-.12-.43-.14-.99-.32-1.71-.63-3.02-1.3-4.99-4.34-5.14-4.54-.15-.2-1.23-1.63-1.23-3.11 0-1.48.78-2.21 1.05-2.51.27-.3.6-.38.8-.38s.4 0 .57.01c.2.01.46-.08.72.55.27.65.92 2.24.99 2.4.07.16.12.34.02.55-.1.2-.15.32-.3.5s-.32.4-.46.53c-.15.15-.31.31-.13.61.18.3.8 1.31 1.71 2.13 1.17 1.04 2.16 1.37 2.47 1.52.3.15.48.13.66-.08.18-.21.76-.89.96-1.19.2-.3.4-.25.67-.15.27.1 1.73.82 2.02.96.3.14.49.22.57.35.07.13.07.75-.17 1.45Z" />
+              </svg>
+              Chat on WhatsApp
+            </a>
+          </div>
+
+          <div class="sa-hero__meta">
+            <span>✓ Source code included</span>
+            <span>✓ Deploys in weeks, not years</span>
+            <span>✓ Typical deployments $4k–$25k+</span>
+          </div>
+        </div>
+
+        <!-- Clean 3-card mosaic matching 6amSuperApp -->
+        <div class="sa-hero__mosaic" aria-hidden="true">
+          <div class="sa-hero__glow"></div>
+          <div class="sa-mosaic-grid">
+            <div class="sa-hcard sa-hcard--1">
+              <span class="sa-hcard__label">Vertical 01</span>
+              <div class="sa-hcard__title">Multi-Vendor Commerce</div>
+              <p>Food, grocery, pharmacy, retail &amp; parcel delivery with store + rider apps.</p>
+            </div>
+            <div class="sa-hcard sa-hcard--2">
+              <span class="sa-hcard__label">Vertical 02</span>
+              <div class="sa-hcard__title">Ride-Hailing &amp; Fleet</div>
+              <p>Taxi, bike &amp; parcel dispatch with zone fares, live tracking &amp; SOS.</p>
+            </div>
+            <div class="sa-hcard sa-hcard--3">
+              <span class="sa-hcard__label">Vertical 03 · Unified Ecosystem</span>
+              <div class="sa-hcard__title">On-Demand Services + Single Wallet &amp; Admin</div>
+              <p>Home cleaning, repairs &amp; local pros sharing one customer app, login &amp; digital wallet.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ==================== 2. WHY SUPERAPP (BUILD VS LAUNCH) ==================== -->
-    <section class="sa-sec sa-sec--light" id="why-superapp">
-      <div class="container">
-        <div class="sa-sec-head reveal">
-          <span class="sa-sec-tag">WHY RAKEBIG SUPERAPP</span>
-          <h2>Skip the 18-Month Engineering Cycle &amp; Seven-Figure Burn</h2>
+    <!-- 2. TRUST STATS BAR -->
+    <section class="sa-trust" aria-label="Platform highlights">
+      <div class="sa-container sa-trust__inner">
+        {trustStats.map((s) => (
+          <div class="sa-trust__item">
+            <span class="sa-trust__num">{s.num}</span>
+            <div class="sa-trust__label">{s.label}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 3. BUILD VS. LAUNCH -->
+    <section class="sa-section" id="platform">
+      <div class="sa-container">
+        <div class="sa-section-head reveal">
+          <span class="sa-eyebrow">Build vs. Launch</span>
+          <h2>Super App Development Is Hard. Starting From Zero Is Harder.</h2>
           <p>
-            Building a multi-service super app from scratch requires orchestrating 5+ apps, real-time GPS dispatch, multi-vendor wallets, and 30+ payment gateways. Launch faster on a proven architecture you own outright.
+            You could spend 18 months and a seven-figure budget assembling the stack, hiring specialists, and burning down risk. Or you could start from a production-proven platform and go live in weeks.
           </p>
         </div>
 
-        <div class="sa-compare-grid reveal-stagger">
-          <div class="sa-compare-card sa-compare-card--scratch">
-            <div class="sa-compare-card__head">
-              <span class="sa-compare-badge sa-compare-badge--muted">Traditional Custom Build</span>
-              <h3>Building From Scratch</h3>
-              <p>Slow burn, fragmented teams, high production risk</p>
-            </div>
-            <ul class="sa-compare-list">
-              {buildVsLaunch.scratch.map((row) => (
+        <div class="sa-buybuild-grid reveal-stagger">
+          <div class="sa-buybuild-col is-negative">
+            <h3>
+              <span class="sa-ic sa-ic--x" aria-hidden="true">✕</span>
+              Build From Scratch
+            </h3>
+            <ul>
+              {scratchPoints.map((pt) => (
                 <li>
-                  <span class="sa-compare-icon sa-compare-icon--no" aria-hidden="true">✕</span>
-                  <div>
-                    <strong>{row.label}</strong>
-                    <span>{row.value}</span>
-                  </div>
+                  <span class="sa-ic sa-ic--x" aria-hidden="true">✕</span>
+                  <span>
+                    {pt.strong && <strong>{pt.strong}</strong>}
+                    {pt.rest}
+                  </span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div class="sa-compare-card sa-compare-card--rakebig">
-            <div class="sa-compare-card__head">
-              <span class="sa-compare-badge sa-compare-badge--green">Recommended Approach</span>
-              <h3>Launching with Rakebig SuperApp</h3>
-              <p>Production-ready foundation, 100% white-label ownership</p>
-            </div>
-            <ul class="sa-compare-list">
-              {buildVsLaunch.rakebig.map((row) => (
+          <div class="sa-buybuild-col is-positive">
+            <h3>
+              <span class="sa-ic sa-ic--ok" aria-hidden="true">✓</span>
+              Launch with Rakebig SuperApp
+            </h3>
+            <ul>
+              {rakebigPoints.map((pt) => (
                 <li>
-                  <span class="sa-compare-icon sa-compare-icon--yes" aria-hidden="true">✓</span>
-                  <div>
-                    <strong>{row.label}</strong>
-                    <span>{row.value}</span>
-                  </div>
+                  <span class="sa-ic sa-ic--ok" aria-hidden="true">✓</span>
+                  <span>
+                    {pt.strong && <strong>{pt.strong}</strong>}
+                    {pt.rest}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -588,42 +455,62 @@ const faqs = [
       </div>
     </section>
 
-    <!-- ==================== 3. CORE BUSINESS MODULES ==================== -->
-    <section class="sa-sec sa-sec--tinted" id="modules">
-      <div class="container">
-        <div class="sa-sec-head reveal">
-          <span class="sa-sec-tag">3 CORE SYSTEMS IN ONE PLATFORM</span>
-          <h2>Every On-Demand Vertical Under One Roof</h2>
+    <!-- 4. WHAT BUSINESS GETS (DARK + ARCHITECTURE TREE + 3 CARDS) -->
+    <section class="sa-section sa-section--dark" id="products">
+      <div class="sa-container">
+        <div class="sa-products-head reveal">
+          <span class="sa-eyebrow sa-eyebrow--dark">Unified Core Systems</span>
+          <h2>
+            What Business Gets From <span class="sa-accent-grad">Rakebig SuperApp</span>
+          </h2>
           <p>
-            Run a single vertical today or launch all three simultaneously. Each module shares the same user accounts, digital wallet, promo engine, and centralized Super Admin panel.
+            One integrated stack: commerce, mobility, and services sharing one backend, one account, and one wallet.
           </p>
         </div>
 
-        <div class="sa-modules-grid reveal-stagger">
-          {coreModules.map((mod) => (
-            <article class="sa-module-card" id={`module-${mod.id}`}>
-              <div class="sa-module-card__top">
-                <span class="sa-module-badge">{mod.badge}</span>
-                <h3>{mod.name}</h3>
-                <p class="sa-module-tagline">{mod.tagline}</p>
-                <p class="sa-module-summary">{mod.summary}</p>
+        <!-- Clean 1-to-3 Tree Diagram -->
+        <div class="sa-tree reveal" aria-hidden="true">
+          <div class="sa-tree__root">
+            <strong>Rakebig SuperApp</strong>
+            <span>1 Login · 1 Wallet · 1 Admin</span>
+          </div>
+          <div class="sa-tree__vline"></div>
+          <div class="sa-tree__fork">
+            <div class="sa-tree__child">
+              <div class="sa-tree__box sa-tree__box--mart">
+                <strong>Multi-Vendor Commerce</strong>
+                <span>Food · Grocery · Pharmacy · Parcel</span>
               </div>
+            </div>
+            <div class="sa-tree__child">
+              <div class="sa-tree__box sa-tree__box--drive">
+                <strong>Ride-Hailing &amp; Mobility</strong>
+                <span>Rides · Taxi · Logistics</span>
+              </div>
+            </div>
+            <div class="sa-tree__child">
+              <div class="sa-tree__box sa-tree__box--demand">
+                <strong>On-Demand Services</strong>
+                <span>Cleaning · Repairs · Salon</span>
+              </div>
+            </div>
+          </div>
+        </div>
 
-              <ul class="sa-module-features">
-                {mod.highlights.map((h) => (
-                  <li>
-                    <span class="sa-check">✓</span>
-                    <span>{h}</span>
-                  </li>
+        <div class="sa-products-grid reveal-stagger">
+          {coreProducts.map((prod) => (
+            <article class="sa-product-card" data-accent={prod.accent}>
+              <span class="sa-product-sub">{prod.subtitle}</span>
+              <h3>{prod.title}</h3>
+              <p>{prod.desc}</p>
+              <ul>
+                {prod.bullets.map((b) => (
+                  <li>{b}</li>
                 ))}
               </ul>
-
-              <div class="sa-module-stats">
-                {mod.stats.map((st) => (
-                  <div class="sa-module-stat">
-                    <strong>{st.val}</strong>
-                    <span>{st.lbl}</span>
-                  </div>
+              <div class="sa-module-tags">
+                {prod.tags.map((t) => (
+                  <span class="sa-module-tag">{t}</span>
                 ))}
               </div>
             </article>
@@ -632,204 +519,207 @@ const faqs = [
       </div>
     </section>
 
-    <!-- ==================== 4. COMPLETE APPS ECOSYSTEM ==================== -->
-    <section class="sa-sec sa-sec--dark" id="ecosystem">
-      <div class="container">
-        <div class="sa-sec-head sa-sec-head--dark reveal">
-          <span class="sa-sec-tag sa-sec-tag--light">CONNECTED ECOSYSTEM</span>
-          <h2>5 Dedicated Apps &amp; Panels Working in Real-Time Sync</h2>
-          <p>
-            Explore every stakeholder interface included in the Rakebig SuperApp suite — engineered with Flutter mobile apps and a high-speed Laravel + Vue.js web core.
-          </p>
+    <!-- 5. 9-TILE PLATFORM FEATURES -->
+    <section class="sa-section" id="features">
+      <div class="sa-container">
+        <div class="sa-section-head reveal">
+          <span class="sa-eyebrow">Built-In Capabilities</span>
+          <h2>Everything Your Super App Needs. Already Built.</h2>
+          <p>The things you would spend a year reinventing are the things Rakebig SuperApp gives you on day one.</p>
         </div>
 
-        <div class="sa-eco-tabs" role="tablist" aria-label="SuperApp Ecosystem Apps">
-          {ecosystemApps.map((app, index) => (
-            <button
-              type="button"
-              role="tab"
-              aria-selected={index === 0 ? "true" : "false"}
-              class={`sa-eco-tab ${index === 0 ? "is-active" : ""}`}
-              data-eco-tab={app.id}
-            >
-              {app.tab}
-            </button>
+        <div class="sa-features-grid reveal-stagger">
+          {platformFeatures.map((f, i) => (
+            <div class="sa-feature">
+              <div class="sa-feature__num">0{i + 1}</div>
+              <h4>{f.title}</h4>
+              <p>{f.desc}</p>
+            </div>
           ))}
         </div>
+      </div>
+    </section>
 
-        <div class="sa-eco-panels">
-          {ecosystemApps.map((app, index) => (
-            <div
-              role="tabpanel"
-              class={`sa-eco-panel ${index === 0 ? "is-active" : ""}`}
-              data-eco-panel={app.id}
-            >
-              <div class="sa-eco-panel__left">
-                <span class="sa-eco-role">{app.role}</span>
-                <h3>{app.headline}</h3>
-                <p>{app.desc}</p>
-                <div class="sa-eco-actions">
-                  <a href={BOOK_CONSULTATION_URL} target="_blank" rel="noopener noreferrer" class="sa-btn sa-btn--primary">
-                    Request {app.tab} Demo
-                  </a>
+    <!-- 6. WHITE-LABEL & SOURCE CODE (PEACH SECTION) -->
+    <section class="sa-section sa-section--peach" id="whitelabel">
+      <div class="sa-container sa-whitelabel reveal">
+        <div>
+          <span class="sa-eyebrow">100% White-Label Ownership</span>
+          <h2>Your Brand. Your Code. Your Infrastructure.</h2>
+          <p>
+            Rakebig SuperApp ships as a complete white-label solution — every deployment includes full source code for web admin, customer apps, vendor apps, rider apps, and provider apps. You host where you choose, extend where you need, and own what you ship.
+          </p>
+          <ul class="sa-whitelabel-bullets">
+            {ownershipBullets.map((b) => (
+              <li>
+                <span class="sa-ic sa-ic--ok" aria-hidden="true">✓</span>
+                <div>
+                  <strong>{b.title}</strong>
+                  <span>{b.desc}</span>
                 </div>
-              </div>
-
-              <div class="sa-eco-panel__right">
-                <ul class="sa-eco-checklist">
-                  {app.features.map((feat) => (
-                    <li>
-                      <span class="sa-eco-check" aria-hidden="true">✓</span>
-                      <span>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 5. UNIFIED ARCHITECTURE & MONETIZATION ==================== -->
-    <section class="sa-sec sa-sec--light" id="monetization">
-      <div class="container">
-        <div class="sa-sec-head reveal">
-          <span class="sa-sec-tag">REVENUE &amp; MONETIZATION ENGINE</span>
-          <h2>6 Built-In Ways to Monetize Your Super App From Day One</h2>
-          <p>
-            Configure different business models per city zone or vertical — combine commissions, SaaS subscriptions, surge logistics, and sponsored listings effortlessly.
-          </p>
-        </div>
-
-        <div class="sa-monetize-grid reveal-stagger">
-          {monetizationStreams.map((item, idx) => (
-            <div class="sa-monetize-card">
-              <span class="sa-monetize-num">0{idx + 1}</span>
-              <h3>{item.title}</h3>
-              <p>{item.desc}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 6. LAUNCH TIMELINE & TECH STACK ==================== -->
-    <section class="sa-sec sa-sec--tinted" id="how-it-works">
-      <div class="container">
-        <div class="sa-sec-head reveal">
-          <span class="sa-sec-tag">4-WEEK LAUNCH PLAYBOOK</span>
-          <h2>From Brand Kit to Live App Stores in 4 Structured Phases</h2>
-          <p>
-            Our dedicated Flutter, Laravel, and DevOps team handles server provisioning, custom branding, payment gateway wiring, and Play Store / App Store release.
-          </p>
-        </div>
-
-        <div class="sa-timeline-grid reveal-stagger">
-          {launchSteps.map((st) => (
-            <div class="sa-step-card">
-              <div class="sa-step-card__head">
-                <span class="sa-step-num">{st.step}</span>
-                <span class="sa-step-dur">{st.duration}</span>
-              </div>
-              <h3>{st.title}</h3>
-              <p>{st.desc}</p>
-            </div>
-          ))}
-        </div>
-
-        <div class="sa-tech-strip reveal" id="architecture">
-          <div class="sa-tech-strip__header">
-            <span>ENTERPRISE TECH STACK</span>
-            <h3>Modern, Unencrypted &amp; Developer-Friendly Codebase</h3>
-          </div>
-          <div class="sa-tech-grid">
-            {techStack.map((t) => (
-              <div class="sa-tech-pill">
-                <strong>{t.name}</strong>
-                <span>{t.role}</span>
-              </div>
+              </li>
             ))}
+          </ul>
+        </div>
+
+        <div class="sa-code-window" aria-label="White-label deployment configuration preview">
+          <div class="sa-code-bar">
+            <span class="sa-code-dot red"></span>
+            <span class="sa-code-dot yellow"></span>
+            <span class="sa-code-dot green"></span>
+            <span class="sa-code-label">superapp.config.ts</span>
           </div>
+          <div class="sa-code-line"><span class="cc">// Your Brand. Your Infrastructure.</span></div>
+          <div class="sa-code-line"><span class="ck">export const</span> superAppConfig = &#123;</div>
+          <div class="sa-code-line">&nbsp;&nbsp;brandName: <span class="cs">"YourBrand SuperApp"</span>,</div>
+          <div class="sa-code-line">&nbsp;&nbsp;stack: [<span class="cs">"Laravel"</span>, <span class="cs">"Flutter"</span>, <span class="cs">"Vue.js"</span>],</div>
+          <div class="sa-code-line">&nbsp;&nbsp;modules: &#123;</div>
+          <div class="sa-code-line">&nbsp;&nbsp;&nbsp;&nbsp;commerce: <span class="cn">true</span>, <span class="cc">// food, grocery, parcel</span></div>
+          <div class="sa-code-line">&nbsp;&nbsp;&nbsp;&nbsp;mobility: <span class="cn">true</span>, <span class="cc">// rides, taxi, fleet</span></div>
+          <div class="sa-code-line">&nbsp;&nbsp;&nbsp;&nbsp;services: <span class="cn">true</span>, <span class="cc">// home &amp; local pros</span></div>
+          <div class="sa-code-line">&nbsp;&nbsp;&#125;,</div>
+          <div class="sa-code-line">&nbsp;&nbsp;ownership: <span class="cs">"100% Full Source Code"</span>,</div>
+          <div class="sa-code-line">&nbsp;&nbsp;revenueShare: <span class="cn">0</span>, <span class="cc">// zero royalties</span></div>
+          <div class="sa-code-line">&#125;;</div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 7. PRICING PACKAGES ==================== -->
-    <section class="sa-sec sa-sec--light" id="pricing">
-      <div class="container">
-        <div class="sa-sec-head reveal">
-          <span class="sa-sec-tag">TRANSPARENT PACKAGES</span>
-          <h2>Choose the Super App Package Built for Your Stage</h2>
+    <!-- 7. REAL DEPLOYMENTS / DEAL SIZES (DARK) -->
+    <section class="sa-section sa-section--dark" id="cases">
+      <div class="sa-container">
+        <div class="sa-products-head reveal">
+          <span class="sa-eyebrow sa-eyebrow--dark">Deployments &amp; Investment</span>
+          <h2>Real Deployments. Real Deal Sizes.</h2>
           <p>
-            One-time project investment with 100% source code ownership, zero monthly per-order commissions to us, and milestone-based delivery.
+            Pricing scales to the scope of your launch. Here is the shape of standard Rakebig SuperApp deployments, scoped transparently before kickoff.
           </p>
         </div>
 
-        <div class="sa-pricing-grid reveal-stagger">
-          {pricingPackages.map((pkg) => (
-            <div class={`sa-price-card ${pkg.featured ? "sa-price-card--featured" : ""}`}>
-              <div class="sa-price-card__top">
-                <span class={`sa-price-badge ${pkg.featured ? "sa-price-badge--pop" : ""}`}>{pkg.badge}</span>
-                <h3>{pkg.name}</h3>
-                <div class="sa-price-amount">
-                  <strong>{pkg.priceUsd}</strong>
-                  <span>/ {pkg.priceInr}</span>
-                </div>
-                <span class="sa-price-timeline">⏱ {pkg.timeline}</span>
-                <p>{pkg.desc}</p>
-              </div>
-
-              <ul class="sa-price-features">
-                {pkg.features.map((f) => (
-                  <li>
-                    <span class="sa-check">✓</span>
-                    <span>{f}</span>
-                  </li>
+        <div class="sa-cases-grid reveal-stagger">
+          {dealTiers.map((d) => (
+            <div class="sa-case">
+              <div class="sa-case__size">{d.size}</div>
+              <h4>{d.title}</h4>
+              <p>{d.desc}</p>
+              <div class="sa-case__tags">
+                {d.tags.map((t) => (
+                  <span class="sa-case__tag">{t}</span>
                 ))}
-              </ul>
-
-              <div class="sa-price-card__footer">
-                <a
-                  href={`https://wa.me/${cleanPhone}?text=${encodeURIComponent(
-                    `Hi Rakebig, I am interested in the "${pkg.name}" (${pkg.priceUsd}) package for Rakebig SuperApp. Let's schedule a demo.`
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class={`sa-price-btn ${pkg.featured ? "sa-price-btn--featured" : ""}`}
-                >
-                  {pkg.ctaLabel}
-                </a>
               </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="sa-cases-cta">
+          <a class="sa-btn sa-btn--primary" href="#cta">Get a scoping call →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. COMPARISON TABLE -->
+    <section class="sa-section" id="compare">
+      <div class="sa-container">
+        <div class="sa-section-head reveal">
+          <span class="sa-eyebrow">Compare</span>
+          <h2>Rakebig SuperApp vs. the Alternatives</h2>
+          <p>How a production-grade super app platform stacks up against the two paths founders usually consider.</p>
+        </div>
+
+        <div class="sa-compare reveal">
+          <div class="sa-compare-row sa-compare-row--head">
+            <div>Capability</div>
+            <div class="is-highlight">Rakebig SuperApp</div>
+            <div>Build from scratch</div>
+            <div>Generic Gojek clone</div>
+          </div>
+          {compareRows.map((r) => (
+            <div class="sa-compare-row">
+              <div class="sa-compare-cap">{r.cap}</div>
+              <div class="is-highlight"><strong>{r.rakebig}</strong></div>
+              <div>{r.scratch}</div>
+              <div>{r.clone}</div>
             </div>
           ))}
         </div>
       </div>
     </section>
 
-    <!-- ==================== 8. FAQ SECTION (#faq) ==================== -->
-    <section class="sa-sec sa-sec--tinted" id="faq">
-      <div class="container sa-faq-container">
-        <div class="sa-sec-head reveal">
-          <span class="sa-sec-tag">FREQUENTLY ASKED QUESTIONS</span>
-          <h2>Everything You Need to Know About Rakebig SuperApp</h2>
-          <p>
-            Clear answers on source code ownership, hosting, modular scaling, tech stack, and App Store publishing.
-          </p>
+    <!-- 9. ENTERPRISE GRADE + TESTIMONIALS + INFRASTRUCTURE -->
+    <section class="sa-section sa-section--off" id="enterprise">
+      <div class="sa-container">
+        <div class="sa-section-head reveal">
+          <span class="sa-eyebrow">Enterprise Grade</span>
+          <h2>Built for the Deal Sizes You Care About.</h2>
+          <p>Security, support, and commercial structure expected by operators running real money through their super app.</p>
         </div>
 
-        <div class="sa-faq-list" id="sa-faq-list">
+        <div class="sa-four-grid reveal-stagger">
+          {enterpriseCards.map((c) => (
+            <div class="sa-mini-card">
+              <h4>{c.title}</h4>
+              <p>{c.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="sa-section" id="testimonials">
+      <div class="sa-container">
+        <div class="sa-section-head reveal">
+          <span class="sa-eyebrow">Operator Stories</span>
+          <h2>Trusted by Operators Worldwide.</h2>
+        </div>
+
+        <div class="sa-quotes-grid reveal-stagger">
+          {testimonials.map((t) => (
+            <blockquote class="sa-quote-card">
+              <p>“{t.quote}”</p>
+              <footer>
+                <strong>{t.author}</strong>
+                <span>{t.role}</span>
+              </footer>
+            </blockquote>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="sa-section sa-section--dark" id="infra">
+      <div class="sa-container">
+        <div class="sa-products-head reveal">
+          <span class="sa-eyebrow sa-eyebrow--dark">Infrastructure</span>
+          <h2>Deploy Anywhere. Scale Everywhere.</h2>
+          <p>Your super app runs on your stack — containerized, orchestrated, and observable on any major cloud or bare metal.</p>
+        </div>
+
+        <div class="sa-four-grid sa-four-grid--dark reveal-stagger">
+          {infraCards.map((c) => (
+            <div class="sa-mini-card sa-mini-card--dark">
+              <h4>{c.title}</h4>
+              <p>{c.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. FAQ (#faq) -->
+    <section class="sa-section" id="faq">
+      <div class="sa-container sa-faq-container">
+        <div class="sa-section-head reveal">
+          <span class="sa-eyebrow">FAQ</span>
+          <h2>Everything Enterprise Buyers Ask Us.</h2>
+          <p>Not on the list? Message us on WhatsApp and we will give you an honest answer.</p>
+        </div>
+
+        <div class="sa-faq-list">
           {faqs.map((item, idx) => (
-            <div class={`sa-faq-item ${idx === 0 ? "is-open" : ""}`} data-faq-item>
-              <button
-                type="button"
-                class="sa-faq-trigger"
-                aria-expanded={idx === 0 ? "true" : "false"}
-              >
+            <div class={`sa-faq-item ${idx === 0 ? "is-open" : ""}`} data-sa-faq>
+              <button type="button" class="sa-faq-trigger" aria-expanded={idx === 0 ? "true" : "false"}>
                 <span>{item.q}</span>
-                <svg class="sa-faq-chevron" viewBox="0 0 20 20" fill="currentColor" width="18" height="18" aria-hidden="true">
-                  <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
-                </svg>
+                <span class="sa-faq-plus" aria-hidden="true">+</span>
               </button>
               <div class="sa-faq-answer">
                 <p>{item.a}</p>
@@ -840,23 +730,19 @@ const faqs = [
       </div>
     </section>
 
-    <!-- ==================== 9. FINAL CTA BANNER ==================== -->
-    <section class="sa-cta-band">
-      <div class="container sa-cta-band__inner reveal">
-        <div class="sa-cta-band__copy">
-          <span class="sa-sec-tag sa-sec-tag--light">GET STARTED TODAY</span>
-          <h2>Ready to Launch Your City's Leading Super App?</h2>
-          <p>
-            Book a 30-minute technical walkthrough on Google Meet or Zoom, test all live mobile apps, and get a custom deployment roadmap within 2 hours.
-          </p>
-        </div>
-        <div class="sa-cta-band__actions">
-          <PrimaryButton label="Schedule Free Live Demo" href={BOOK_CONSULTATION_URL} bg="#ffffff" color="#0c0e1c" />
-          <a href={waDemoUrl} target="_blank" rel="noopener noreferrer" class="sa-btn sa-btn--wa">
-            <span>WhatsApp: {SUPPORT_PHONE}</span>
+    <!-- 11. FINAL CTA -->
+    <section class="sa-cta-sec" id="cta">
+      <div class="sa-container sa-cta-box reveal">
+        <h2>Book a 30-Minute Scoping Call.<br />Leave With a Deployment Plan.</h2>
+        <p>
+          Tell us your geography, vertical, and timeline. We will map the systems, the custom work, and the honest price. No deck theater — just the decisions that move your super app from idea to live.
+        </p>
+        <div class="sa-cta-actions">
+          <a class="sa-btn sa-btn--primary" href={BOOK_CONSULTATION_URL} target="_blank" rel="noopener noreferrer">
+            Book on Cal.com
           </a>
-          <a href="/clones" class="sa-btn sa-btn--ghost">
-            <span>Explore Individual Clones →</span>
+          <a class="sa-btn sa-btn--wa" href={waUrl} target="_blank" rel="noopener noreferrer">
+            WhatsApp {SUPPORT_PHONE}
           </a>
         </div>
       </div>
@@ -867,1178 +753,968 @@ const faqs = [
 </Layout>
 
 <script is:inline>
-  function initSuperAppPage() {
-    // 1. Ecosystem tabs switcher
-    const tabs = document.querySelectorAll("[data-eco-tab]");
-    const panels = document.querySelectorAll("[data-eco-panel]");
-    tabs.forEach((tab) => {
-      if (tab.dataset.bound === "1") return;
-      tab.dataset.bound = "1";
-      tab.addEventListener("click", () => {
-        const target = tab.getAttribute("data-eco-tab");
-        tabs.forEach((t) => {
-          const active = t.getAttribute("data-eco-tab") === target;
-          t.classList.toggle("is-active", active);
-          t.setAttribute("aria-selected", active ? "true" : "false");
-        });
-        panels.forEach((p) => {
-          p.classList.toggle("is-active", p.getAttribute("data-eco-panel") === target);
-        });
-      });
-    });
-
-    // 2. Hero interactive mini-preview switcher
-    const previewData = {
-      commerce: {
-        orders: "1,428",
-        fleet: "386",
-        sla: "18 sec",
-        tracker: "Rider #204 arriving in 6 mins • Live Map",
-      },
-      mobility: {
-        orders: "914",
-        fleet: "642",
-        sla: "9 sec",
-        tracker: "Driver Alex (Sedan) 2 mins away • OTP 4829",
-      },
-      services: {
-        orders: "532",
-        fleet: "215",
-        sla: "24 sec",
-        tracker: "Pro Plumber #88 scheduled Today 4:00 PM",
-      },
-    };
-    const previewBtns = document.querySelectorAll("[data-hero-preview]");
-    previewBtns.forEach((btn) => {
-      if (btn.dataset.bound === "1") return;
-      btn.dataset.bound = "1";
-      btn.addEventListener("click", () => {
-        const key = btn.getAttribute("data-hero-preview");
-        const data = previewData[key];
-        if (!data) return;
-        previewBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
-        const o = document.getElementById("hero-kpi-orders");
-        const f = document.getElementById("hero-kpi-fleet");
-        const s = document.getElementById("hero-kpi-sla");
-        const tr = document.getElementById("hero-tracker-text");
-        if (o) o.textContent = data.orders;
-        if (f) f.textContent = data.fleet;
-        if (s) s.textContent = data.sla;
-        if (tr) {
-          tr.innerHTML = `<span class="sa-tracker-dot"></span><span>${data.tracker}</span>`;
-        }
-      });
-    });
-
-    // 3. FAQ Accordion
-    const faqItems = document.querySelectorAll("[data-faq-item]");
-    faqItems.forEach((item) => {
+  function initSimpleSuperAppFaq() {
+    const items = document.querySelectorAll("[data-sa-faq]");
+    items.forEach((item) => {
       const btn = item.querySelector(".sa-faq-trigger");
       if (!btn || btn.dataset.bound === "1") return;
       btn.dataset.bound = "1";
       btn.addEventListener("click", () => {
-        const willOpen = !item.classList.contains("is-open");
-        faqItems.forEach((other) => {
+        const open = !item.classList.contains("is-open");
+        items.forEach((other) => {
           other.classList.remove("is-open");
-          const otherBtn = other.querySelector(".sa-faq-trigger");
-          if (otherBtn) otherBtn.setAttribute("aria-expanded", "false");
+          const ob = other.querySelector(".sa-faq-trigger");
+          if (ob) ob.setAttribute("aria-expanded", "false");
         });
-        if (willOpen) {
+        if (open) {
           item.classList.add("is-open");
           btn.setAttribute("aria-expanded", "true");
         }
       });
     });
   }
-
-  initSuperAppPage();
-  document.addEventListener("astro:after-swap", initSuperAppPage);
+  initSimpleSuperAppFaq();
+  document.addEventListener("astro:after-swap", initSimpleSuperAppFaq);
 </script>
 
 <style>
-  .sa-page {
+  .sa-wrap {
+    --c-bg-dark: #0b0b14;
+    --c-bg-dark-2: #141428;
+    --c-bg-peach: #fff2ea;
+    --c-bg-off: #fafaf9;
+    --c-accent: #ff7a2e;
+    --c-accent-soft: rgba(255, 122, 46, 0.12);
+    --c-success: #10b981;
+    --c-error: #e63946;
+    --t-hi: #0f0f1e;
+    --t-body: #3a3a4e;
+    --t-mute: #6b6b80;
+    --t-inv-body: rgba(255, 255, 255, 0.82);
+    --t-inv-mute: rgba(255, 255, 255, 0.62);
+    --b-light: rgba(15, 15, 30, 0.08);
+    --b-dark: rgba(255, 255, 255, 0.1);
+    color: var(--t-hi);
     background: #ffffff;
-    color: #0c0e1c;
   }
 
-  /* ---- HERO ---- */
-  .sa-hero {
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(155deg, #070b19 0%, #0f1733 52%, #191242 100%);
-    color: #ffffff;
-    padding-top: 72px;
+  .sa-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
   }
 
-  .sa-hero__grid-bg {
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-    background-size: 40px 40px;
-    pointer-events: none;
+  /* Subnav */
+  .sa-subnav {
+    background: #0b0b14;
+    border-bottom: 1px solid var(--b-dark);
+    position: sticky;
+    top: 0;
+    z-index: 30;
   }
 
-  .sa-hero__glow {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(110px);
-    opacity: 0.45;
-    pointer-events: none;
-  }
-
-  .sa-hero__glow--1 {
-    width: 460px;
-    height: 460px;
-    top: -120px;
-    left: -100px;
-    background: #7c3aed;
-  }
-
-  .sa-hero__glow--2 {
-    width: 420px;
-    height: 420px;
-    bottom: 40px;
-    right: -120px;
-    background: #06b6d4;
-  }
-
-  .sa-hero__inner {
-    position: relative;
-    z-index: 2;
-    display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    gap: 44px;
-    align-items: center;
-    padding-bottom: 56px;
-  }
-
-  .sa-eyebrow-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 14px;
-    border-radius: 999px;
-    background: rgba(139, 92, 246, 0.16);
-    border: 1px solid rgba(167, 139, 250, 0.35);
-    color: #ddd6fe;
-    font-size: 0.78rem;
-    font-weight: 600;
-    margin-bottom: 20px;
-  }
-
-  .sa-eyebrow-pill__dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #34d399;
-    box-shadow: 0 0 10px #34d399;
-  }
-
-  .sa-hero__title {
-    font-family: var(--font-display);
-    font-size: clamp(2.15rem, 4.2vw, 3.45rem);
-    line-height: 1.08;
-    font-weight: 400;
-    letter-spacing: -0.025em;
-    margin: 0 0 18px 0;
-  }
-
-  .sa-grad-text {
-    background: linear-gradient(95deg, #38bdf8 0%, #a78bfa 55%, #34d399 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .sa-hero__lead {
-    font-size: 1.04rem;
-    line-height: 1.65;
-    color: rgba(255, 255, 255, 0.78);
-    margin: 0 0 26px 0;
-    max-width: 560px;
-  }
-
-  .sa-hero__lead strong {
-    color: #ffffff;
-  }
-
-  .sa-hero__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 32px;
-  }
-
-  .sa-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 12px 20px;
-    border-radius: 10px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
-    cursor: pointer;
-  }
-
-  .sa-btn:hover {
-    transform: translateY(-2px);
-  }
-
-  .sa-btn--primary {
-    background: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%);
-    color: #ffffff;
-    box-shadow: 0 10px 24px rgba(124, 58, 237, 0.35);
-  }
-
-  .sa-btn--wa {
-    background: #10b981;
-    color: #052e16;
-    font-weight: 700;
-  }
-
-  .sa-btn--ghost {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    color: #ffffff;
-  }
-
-  .sa-hero__metrics {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .sa-metric-box {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 10px;
-    padding: 12px 10px;
-  }
-
-  .sa-metric-box strong {
-    display: block;
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: #ffffff;
-  }
-
-  .sa-metric-box span {
-    display: block;
-    font-size: 0.72rem;
-    line-height: 1.3;
-    color: rgba(255, 255, 255, 0.68);
-    margin-top: 2px;
-  }
-
-  /* Hero Visual Mockup */
-  .sa-mockup-card {
-    background: rgba(15, 23, 42, 0.9);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45);
-  }
-
-  .sa-mockup-card__topbar {
+  .sa-subnav__inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 10px 14px;
-    background: rgba(255, 255, 255, 0.04);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    font-size: 0.74rem;
+    gap: 16px;
+    padding-top: 10px;
+    padding-bottom: 10px;
   }
 
-  .sa-mockup-dots {
-    display: flex;
-    gap: 5px;
-  }
-
-  .sa-mockup-dots span {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.25);
-  }
-
-  .sa-mockup-url {
-    font-family: var(--font-mono);
-    color: rgba(255, 255, 255, 0.65);
-  }
-
-  .sa-mockup-live {
-    font-size: 0.65rem;
-    font-weight: 700;
-    padding: 2px 7px;
-    border-radius: 999px;
-    background: rgba(16, 185, 129, 0.2);
-    color: #6ee7b7;
-  }
-
-  .sa-mockup-body {
-    display: grid;
-    grid-template-columns: 165px 1fr;
-    gap: 14px;
-    padding: 16px;
-  }
-
-  .sa-mockup-sidebar {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    border-right: 1px solid rgba(255, 255, 255, 0.08);
-    padding-right: 12px;
-  }
-
-  .sa-mockup-brand {
+  .sa-subnav__links {
     display: flex;
     align-items: center;
-    gap: 8px;
-  }
-
-  .sa-mockup-logo {
-    width: 28px;
-    height: 28px;
-    border-radius: 7px;
-    background: linear-gradient(135deg, #7c3aed, #06b6d4);
-    display: grid;
-    place-items: center;
-    font-weight: 800;
-    font-size: 0.85rem;
-  }
-
-  .sa-mockup-brand strong {
-    display: block;
-    font-size: 0.82rem;
-  }
-
-  .sa-mockup-brand small {
-    font-size: 0.68rem;
-    color: #6ee7b7;
-  }
-
-  .sa-mockup-nav {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .sa-mockup-nav-btn {
-    text-align: left;
-    font-size: 0.76rem;
-    font-weight: 600;
-    color: rgba(255, 255, 255, 0.7);
-    background: transparent;
-    border: 1px solid transparent;
-    border-radius: 7px;
-    padding: 7px 9px;
-    cursor: pointer;
-    transition: all 0.15s ease;
-  }
-
-  .sa-mockup-nav-btn.is-active,
-  .sa-mockup-nav-btn:hover {
-    background: rgba(124, 58, 237, 0.25);
-    border-color: rgba(167, 139, 250, 0.4);
-    color: #ffffff;
-  }
-
-  .sa-mockup-wallet {
-    margin-top: auto;
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 8px;
-    padding: 10px;
-  }
-
-  .sa-mockup-wallet span {
-    display: block;
-    font-size: 0.68rem;
-    color: rgba(255, 255, 255, 0.6);
-  }
-
-  .sa-mockup-wallet strong {
-    font-size: 0.95rem;
-    color: #34d399;
-  }
-
-  .sa-mockup-stage {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .sa-mockup-kpis {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-  }
-
-  .sa-kpi {
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 8px;
-    padding: 8px 10px;
-  }
-
-  .sa-kpi small {
-    display: block;
-    font-size: 0.66rem;
-    color: rgba(255, 255, 255, 0.6);
-  }
-
-  .sa-kpi strong {
-    font-size: 0.96rem;
-    color: #ffffff;
-  }
-
-  .sa-phone-preview {
-    background: linear-gradient(160deg, #1e1b4b, #0f172a);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 14px;
-    padding: 10px 14px 12px;
-  }
-
-  .sa-phone-notch {
-    width: 44px;
-    height: 4px;
-    border-radius: 99px;
-    background: rgba(255, 255, 255, 0.2);
-    margin: 0 auto 10px;
-  }
-
-  .sa-phone-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.78rem;
-    font-weight: 600;
-    margin-bottom: 10px;
-  }
-
-  .sa-phone-wallet-pill {
-    font-size: 0.68rem;
-    background: rgba(52, 211, 153, 0.16);
-    color: #6ee7b7;
-    padding: 2px 8px;
-    border-radius: 99px;
-  }
-
-  .sa-phone-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 7px;
-    margin-bottom: 10px;
-  }
-
-  .sa-phone-tile {
-    background: rgba(255, 255, 255, 0.08);
-    border-radius: 8px;
-    padding: 8px 6px;
-    text-align: center;
-    font-size: 0.72rem;
-    font-weight: 600;
-  }
-
-  .sa-phone-tracker {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(37, 99, 235, 0.22);
-    border: 1px solid rgba(96, 165, 250, 0.35);
-    border-radius: 8px;
-    padding: 7px 10px;
-    font-size: 0.71rem;
-    color: #dbeafe;
-  }
-
-  .sa-tracker-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #34d399;
-    flex-shrink: 0;
-  }
-
-  /* Quick Anchor Bar */
-  .sa-anchor-bar {
-    position: relative;
-    z-index: 2;
-    background: rgba(255, 255, 255, 0.05);
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  .sa-anchor-bar__inner {
-    display: flex;
-    align-items: center;
-    gap: 24px;
+    gap: 20px;
     overflow-x: auto;
-    padding-top: 12px;
-    padding-bottom: 12px;
     scrollbar-width: none;
   }
 
-  .sa-anchor-bar__inner a {
-    color: rgba(255, 255, 255, 0.78);
+  .sa-subnav__links a {
+    color: rgba(255, 255, 255, 0.74);
     text-decoration: none;
-    font-size: 0.82rem;
+    font-size: 13.5px;
     font-weight: 500;
     white-space: nowrap;
     transition: color 0.15s ease;
   }
 
-  .sa-anchor-bar__inner a:hover {
+  .sa-subnav__links a:hover {
     color: #ffffff;
   }
 
-  /* ---- SHARED SECTION STYLES ---- */
-  .sa-sec {
-    padding: 76px 0;
-  }
-
-  .sa-sec--light {
-    background: #ffffff;
-  }
-
-  .sa-sec--tinted {
-    background: #f8fafc;
-    border-top: 1px solid #eef2f7;
-    border-bottom: 1px solid #eef2f7;
-  }
-
-  .sa-sec--dark {
-    background: linear-gradient(160deg, #090d1e 0%, #141135 100%);
-    color: #ffffff;
-  }
-
-  .sa-sec-head {
-    text-align: center;
-    max-width: 720px;
-    margin: 0 auto 44px;
-  }
-
-  .sa-sec-tag {
-    display: inline-block;
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    color: #6d28d9;
-    background: #f3e8ff;
-    padding: 4px 12px;
-    border-radius: 999px;
-    margin-bottom: 12px;
-  }
-
-  .sa-sec-tag--light {
-    color: #ddd6fe;
-    background: rgba(139, 92, 246, 0.22);
-  }
-
-  .sa-sec-head h2 {
-    font-family: var(--font-display);
-    font-size: clamp(1.75rem, 3.2vw, 2.55rem);
-    line-height: 1.15;
-    font-weight: 400;
-    margin: 0 0 12px 0;
-  }
-
-  .sa-sec-head p {
-    font-size: 1rem;
-    line-height: 1.65;
-    color: rgba(12, 14, 28, 0.68);
-    margin: 0;
-  }
-
-  .sa-sec-head--dark p {
-    color: rgba(255, 255, 255, 0.74);
-  }
-
-  /* ---- BUILD VS LAUNCH ---- */
-  .sa-compare-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-  }
-
-  .sa-compare-card {
-    border-radius: 16px;
-    padding: 28px;
-    border: 1px solid #e2e8f0;
-  }
-
-  .sa-compare-card--scratch {
-    background: #fafafa;
-  }
-
-  .sa-compare-card--rakebig {
-    background: linear-gradient(180deg, #faf5ff 0%, #ffffff 100%);
-    border: 2px solid #8b5cf6;
-    box-shadow: 0 18px 40px rgba(124, 58, 237, 0.1);
-  }
-
-  .sa-compare-badge {
-    display: inline-block;
-    font-size: 0.72rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    padding: 3px 10px;
-    border-radius: 999px;
-    margin-bottom: 10px;
-  }
-
-  .sa-compare-badge--muted {
-    background: #e2e8f0;
-    color: #475569;
-  }
-
-  .sa-compare-badge--green {
-    background: #dcfce7;
-    color: #166534;
-  }
-
-  .sa-compare-card__head h3 {
-    font-size: 1.35rem;
-    font-weight: 700;
-    margin: 0 0 4px 0;
-  }
-
-  .sa-compare-card__head p {
-    margin: 0 0 20px 0;
-    font-size: 0.9rem;
-    color: rgba(12, 14, 28, 0.62);
-  }
-
-  .sa-compare-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+  .sa-subnav__ctas {
     display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .sa-compare-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-  }
-
-  .sa-compare-icon {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    font-size: 0.78rem;
-    font-weight: 700;
-    flex-shrink: 0;
-    margin-top: 2px;
-  }
-
-  .sa-compare-icon--no {
-    background: #fee2e2;
-    color: #b91c1c;
-  }
-
-  .sa-compare-icon--yes {
-    background: #dcfce7;
-    color: #15803d;
-  }
-
-  .sa-compare-list strong {
-    display: block;
-    font-size: 0.92rem;
-    color: #0c0e1c;
-  }
-
-  .sa-compare-list span {
-    font-size: 0.86rem;
-    color: rgba(12, 14, 28, 0.68);
-  }
-
-  /* ---- 3 CORE MODULES ---- */
-  .sa-modules-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
-  }
-
-  .sa-module-card {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 16px;
-    padding: 26px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  .sa-module-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 18px 38px rgba(15, 23, 42, 0.08);
-  }
-
-  .sa-module-badge {
-    display: inline-block;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 600;
-    color: #2563eb;
-    background: #eff6ff;
-    padding: 3px 9px;
-    border-radius: 6px;
-    margin-bottom: 10px;
-  }
-
-  .sa-module-card h3 {
-    font-size: 1.2rem;
-    font-weight: 700;
-    margin: 0 0 4px 0;
-  }
-
-  .sa-module-tagline {
-    font-size: 0.84rem;
-    font-weight: 600;
-    color: #7c3aed;
-    margin: 0 0 12px 0;
-  }
-
-  .sa-module-summary {
-    font-size: 0.9rem;
-    line-height: 1.55;
-    color: rgba(12, 14, 28, 0.68);
-    margin: 0 0 18px 0;
-  }
-
-  .sa-module-features {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 22px 0;
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-  }
-
-  .sa-module-features li {
-    display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 8px;
-    font-size: 0.85rem;
-    line-height: 1.45;
-    color: #334155;
-  }
-
-  .sa-check {
-    color: #10b981;
-    font-weight: 700;
     flex-shrink: 0;
   }
 
-  .sa-module-stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    padding-top: 16px;
-    border-top: 1px solid #f1f5f9;
-  }
-
-  .sa-module-stat strong {
-    display: block;
-    font-size: 0.95rem;
-    color: #0c0e1c;
-  }
-
-  .sa-module-stat span {
-    font-size: 0.72rem;
-    color: #64748b;
-  }
-
-  /* ---- ECOSYSTEM TABS ---- */
-  .sa-eco-tabs {
-    display: flex;
-    flex-wrap: wrap;
+  /* Buttons */
+  .sa-btn {
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
-    gap: 10px;
-    margin-bottom: 28px;
-  }
-
-  .sa-eco-tab {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    color: rgba(255, 255, 255, 0.8);
-    padding: 10px 18px;
-    border-radius: 999px;
-    font-size: 0.86rem;
+    gap: 8px;
+    padding: 13px 22px;
+    border-radius: 10px;
+    font-size: 15px;
     font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.15s ease, filter 0.15s ease;
     cursor: pointer;
-    transition: all 0.15s ease;
   }
 
-  .sa-eco-tab.is-active,
-  .sa-eco-tab:hover {
-    background: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%);
-    border-color: transparent;
+  .sa-btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .sa-btn--sm {
+    padding: 8px 14px;
+    font-size: 13px;
+    border-radius: 8px;
+  }
+
+  .sa-btn--primary {
+    background: var(--c-accent);
     color: #ffffff;
   }
 
-  .sa-eco-panel {
-    display: none;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 18px;
-    padding: 34px;
-    grid-template-columns: 1fr 1fr;
-    gap: 36px;
+  .sa-btn--primary:hover {
+    filter: brightness(1.06);
+  }
+
+  .sa-btn--wa {
+    background: #25d366;
+    color: #062814;
+    font-weight: 700;
+  }
+
+  .sa-btn--ghost {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+  }
+
+  .sa-eyebrow {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--c-accent);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .sa-eyebrow--dark {
+    color: #ff9a5c;
+  }
+
+  .sa-accent-grad {
+    background: linear-gradient(110deg, #ff9a5c 0%, #ff7a2e 50%, #ffb58a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Hero */
+  .sa-hero {
+    position: relative;
+    background:
+      radial-gradient(1000px 520px at 85% -10%, rgba(255, 122, 46, 0.22), transparent 60%),
+      radial-gradient(800px 440px at 0% 30%, rgba(91, 108, 255, 0.14), transparent 60%),
+      linear-gradient(180deg, var(--c-bg-dark) 0%, var(--c-bg-dark-2) 100%);
+    color: #ffffff;
+    padding: clamp(56px, 8vw, 104px) 0 clamp(44px, 6vw, 76px);
+    overflow: hidden;
+  }
+
+  .sa-hero__inner {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(32px, 5vw, 64px);
     align-items: center;
   }
 
-  .sa-eco-panel.is-active {
+  .sa-hero h1 {
+    color: #ffffff;
+    font-size: clamp(28px, 3.8vw, 46px);
+    line-height: 1.16;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    margin: 0 0 18px 0;
+  }
+
+  .sa-hero__lead {
+    font-size: clamp(15px, 1.15vw, 16.5px);
+    line-height: 1.6;
+    color: var(--t-inv-body);
+    max-width: 540px;
+    margin: 0 0 26px 0;
+  }
+
+  .sa-hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .sa-hero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    font-size: 13.5px;
+    color: var(--t-inv-mute);
+  }
+
+  /* 3-card Hero Mosaic */
+  .sa-hero__mosaic {
+    position: relative;
+  }
+
+  .sa-hero__glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255, 122, 46, 0.42), transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    filter: blur(42px);
+    pointer-events: none;
+  }
+
+  .sa-mosaic-grid {
+    position: relative;
+    z-index: 1;
     display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
   }
 
-  .sa-eco-role {
-    display: inline-block;
+  .sa-hcard {
+    border-radius: 20px;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  }
+
+  .sa-hcard--1 {
+    background: linear-gradient(150deg, rgba(0, 192, 120, 0.95), rgba(0, 192, 120, 0.62));
+    transform: translateY(10px);
+  }
+
+  .sa-hcard--2 {
+    background: linear-gradient(150deg, rgba(0, 168, 144, 0.95), rgba(0, 168, 144, 0.62));
+    transform: translateY(-8px);
+  }
+
+  .sa-hcard--3 {
+    grid-column: 1 / -1;
+    background: linear-gradient(150deg, rgba(38, 156, 231, 0.95), rgba(38, 156, 231, 0.62));
+    margin: 0 18px;
+  }
+
+  .sa-hcard__label {
+    display: block;
     font-family: var(--font-mono);
-    font-size: 0.76rem;
-    color: #6ee7b7;
-    margin-bottom: 10px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 8px;
   }
 
-  .sa-eco-panel__left h3 {
-    font-family: var(--font-display);
-    font-size: 1.8rem;
-    line-height: 1.2;
-    font-weight: 400;
-    margin: 0 0 12px 0;
+  .sa-hcard__title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 6px;
   }
 
-  .sa-eco-panel__left p {
-    font-size: 0.95rem;
-    line-height: 1.65;
-    color: rgba(255, 255, 255, 0.78);
-    margin: 0 0 22px 0;
+  .sa-hcard p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.92);
   }
 
-  .sa-eco-checklist {
+  /* Trust Strip */
+  .sa-trust {
+    background: var(--c-bg-dark-2);
+    padding: 40px 0;
+    border-block: 1px solid var(--b-dark);
+  }
+
+  .sa-trust__inner {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .sa-trust__item {
+    text-align: center;
+    color: #ffffff;
+  }
+
+  .sa-trust__num {
+    font-family: var(--font-mono);
+    font-size: clamp(26px, 3.2vw, 38px);
+    font-weight: 700;
+    color: var(--c-accent);
+    display: block;
+    line-height: 1;
+  }
+
+  .sa-trust__label {
+    font-size: 12.5px;
+    color: var(--t-inv-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 10px;
+  }
+
+  /* Sections */
+  .sa-section {
+    padding: clamp(56px, 7vw, 92px) 0;
+  }
+
+  .sa-section--dark {
+    background: var(--c-bg-dark);
+    color: var(--t-inv-body);
+  }
+
+  .sa-section--peach {
+    background: var(--c-bg-peach);
+  }
+
+  .sa-section--off {
+    background: var(--c-bg-off);
+    border-block: 1px solid var(--b-light);
+  }
+
+  .sa-section-head,
+  .sa-products-head {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 44px;
+  }
+
+  .sa-section-head h2,
+  .sa-products-head h2 {
+    font-size: clamp(26px, 3.4vw, 42px);
+    line-height: 1.18;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0 0 14px 0;
+  }
+
+  .sa-products-head h2 {
+    color: #ffffff;
+  }
+
+  .sa-section-head p {
+    color: var(--t-body);
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .sa-products-head p {
+    color: var(--t-inv-body);
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* Build vs Launch */
+  .sa-buybuild-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .sa-buybuild-col {
+    border-radius: 22px;
+    padding: clamp(24px, 3vw, 36px);
+  }
+
+  .sa-buybuild-col.is-negative {
+    background: #fff5f2;
+    border: 1px solid rgba(230, 57, 70, 0.2);
+  }
+
+  .sa-buybuild-col.is-positive {
+    background: linear-gradient(160deg, var(--c-bg-dark) 0%, var(--c-bg-dark-2) 100%);
+    color: #ffffff;
+    border: 1px solid rgba(255, 122, 46, 0.35);
+    box-shadow: 0 20px 56px -20px rgba(255, 122, 46, 0.32);
+  }
+
+  .sa-buybuild-col h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 18px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .sa-buybuild-col ul {
     list-style: none;
     padding: 0;
     margin: 0;
+  }
+
+  .sa-buybuild-col li {
     display: flex;
-    flex-direction: column;
     gap: 12px;
+    padding: 11px 0;
+    border-top: 1px solid rgba(230, 57, 70, 0.12);
+    font-size: 15px;
+    line-height: 1.5;
   }
 
-  .sa-eco-checklist li {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 10px;
-    padding: 11px 14px;
-    font-size: 0.88rem;
-    color: rgba(255, 255, 255, 0.9);
+  .sa-buybuild-col.is-positive li {
+    border-top-color: rgba(255, 255, 255, 0.08);
+    color: var(--t-inv-body);
   }
 
-  .sa-eco-check {
-    color: #34d399;
+  .sa-buybuild-col li:first-child {
+    border-top: 0;
+  }
+
+  .sa-ic {
     font-weight: 800;
     flex-shrink: 0;
   }
 
-  /* ---- MONETIZATION ---- */
-  .sa-monetize-grid {
+  .sa-ic--x {
+    color: var(--c-error);
+  }
+
+  .sa-ic--ok {
+    color: var(--c-success);
+  }
+
+  /* Architecture Tree */
+  .sa-tree {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 auto 48px;
+  }
+
+  .sa-tree__root {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 122, 46, 0.45);
+    border-radius: 16px;
+    padding: 16px 28px;
+    text-align: center;
+  }
+
+  .sa-tree__root strong {
+    display: block;
+    color: #ffffff;
+    font-size: 16px;
+  }
+
+  .sa-tree__root span {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #ff9a5c;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .sa-tree__vline {
+    width: 1px;
+    height: 30px;
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .sa-tree__fork {
+    display: flex;
+    width: 100%;
+    max-width: 820px;
+    position: relative;
+  }
+
+  .sa-tree__fork::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: calc(100% / 6);
+    width: calc(100% * 2 / 3);
+    height: 1px;
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .sa-tree__child {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 28px;
+    position: relative;
+  }
+
+  .sa-tree__child::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 1px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .sa-tree__box {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    padding: 14px 16px;
+    text-align: center;
+    width: 90%;
+    max-width: 240px;
+  }
+
+  .sa-tree__box--mart { border-color: rgba(0, 192, 120, 0.45); }
+  .sa-tree__box--drive { border-color: rgba(0, 168, 144, 0.45); }
+  .sa-tree__box--demand { border-color: rgba(38, 156, 231, 0.45); }
+
+  .sa-tree__box strong {
+    display: block;
+    color: #ffffff;
+    font-size: 13.5px;
+    margin-bottom: 4px;
+  }
+
+  .sa-tree__box span {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  /* 3 Product Cards */
+  .sa-products-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: 20px;
   }
 
-  .sa-monetize-card {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 14px;
-    padding: 24px;
-  }
-
-  .sa-monetize-num {
-    display: inline-block;
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: #7c3aed;
-    margin-bottom: 10px;
-  }
-
-  .sa-monetize-card h3 {
-    font-size: 1.08rem;
-    font-weight: 700;
-    margin: 0 0 8px 0;
-  }
-
-  .sa-monetize-card p {
-    font-size: 0.88rem;
-    line-height: 1.55;
-    color: rgba(12, 14, 28, 0.68);
-    margin: 0;
-  }
-
-  /* ---- TIMELINE & TECH STACK ---- */
-  .sa-timeline-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
-    margin-bottom: 42px;
-  }
-
-  .sa-step-card {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 14px;
-    padding: 22px;
-  }
-
-  .sa-step-card__head {
+  .sa-product-card {
+    background: var(--c-bg-dark-2);
+    border: 1px solid var(--b-dark);
+    border-radius: 22px;
+    padding: 28px;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
+    flex-direction: column;
   }
 
-  .sa-step-num {
+  .sa-product-card[data-accent="mart"] { --accent: #00c078; }
+  .sa-product-card[data-accent="drive"] { --accent: #00a890; }
+  .sa-product-card[data-accent="demand"] { --accent: #269ce7; }
+
+  .sa-product-sub {
     font-family: var(--font-mono);
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: #7c3aed;
+    font-size: 11.5px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
   }
 
-  .sa-step-dur {
-    font-size: 0.72rem;
+  .sa-product-card h3 {
+    color: #ffffff;
+    font-size: 21px;
     font-weight: 700;
-    background: #ede9fe;
-    color: #5b21b6;
-    padding: 3px 9px;
-    border-radius: 999px;
+    margin: 0 0 12px 0;
   }
 
-  .sa-step-card h3 {
-    font-size: 1rem;
+  .sa-product-card p {
+    color: var(--t-inv-body);
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 16px 0;
+  }
+
+  .sa-product-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 18px 0;
+    display: grid;
+    gap: 8px;
+  }
+
+  .sa-product-card li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13.5px;
+    color: var(--t-inv-body);
+  }
+
+  .sa-product-card li::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+    margin-top: 7px;
+  }
+
+  .sa-module-tags {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .sa-module-tag {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+  }
+
+  /* 9 Features Grid */
+  .sa-features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .sa-feature {
+    background: #ffffff;
+    border: 1px solid var(--b-light);
+    border-radius: 16px;
+    padding: 24px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .sa-feature:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(15, 15, 30, 0.08);
+  }
+
+  .sa-feature__num {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--c-accent-soft);
+    color: var(--c-accent);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 14px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 14px;
+  }
+
+  .sa-feature h4 {
+    font-size: 16.5px;
     font-weight: 700;
     margin: 0 0 6px 0;
   }
 
-  .sa-step-card p {
-    font-size: 0.85rem;
+  .sa-feature p {
+    margin: 0;
+    font-size: 14px;
     line-height: 1.55;
-    color: rgba(12, 14, 28, 0.68);
+    color: var(--t-mute);
+  }
+
+  /* White-label */
+  .sa-whitelabel {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(28px, 5vw, 60px);
+    align-items: center;
+  }
+
+  .sa-whitelabel h2 {
+    font-size: clamp(26px, 3.4vw, 40px);
+    font-weight: 700;
+    margin: 0 0 12px 0;
+  }
+
+  .sa-whitelabel p {
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--t-body);
     margin: 0;
   }
 
-  .sa-tech-strip {
-    background: #0c0e1c;
-    color: #ffffff;
-    border-radius: 16px;
-    padding: 28px;
-  }
-
-  .sa-tech-strip__header {
-    text-align: center;
-    margin-bottom: 22px;
-  }
-
-  .sa-tech-strip__header span {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: #a78bfa;
-    letter-spacing: 0.08em;
-  }
-
-  .sa-tech-strip__header h3 {
-    font-size: 1.35rem;
-    font-weight: 600;
-    margin: 6px 0 0 0;
-  }
-
-  .sa-tech-grid {
+  .sa-whitelabel-bullets {
+    list-style: none;
+    padding: 0;
+    margin: 22px 0 0 0;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .sa-whitelabel-bullets li {
+    display: flex;
     gap: 12px;
+    align-items: flex-start;
   }
 
-  .sa-tech-pill {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 10px;
-    padding: 12px 14px;
-  }
-
-  .sa-tech-pill strong {
+  .sa-whitelabel-bullets strong {
     display: block;
-    font-size: 0.9rem;
+    font-size: 15px;
+  }
+
+  .sa-whitelabel-bullets span {
+    font-size: 14px;
+    color: var(--t-mute);
+  }
+
+  .sa-code-window {
+    background: var(--c-bg-dark);
+    border-radius: 20px;
+    padding: 20px;
+    border: 1px solid var(--b-dark);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--t-inv-body);
+    box-shadow: 0 22px 50px -12px rgba(15, 15, 30, 0.25);
+  }
+
+  .sa-code-bar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--b-dark);
+  }
+
+  .sa-code-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+  }
+
+  .sa-code-dot.red { background: #ff5f57; }
+  .sa-code-dot.yellow { background: #febc2e; }
+  .sa-code-dot.green { background: #28c840; }
+
+  .sa-code-label {
+    font-size: 12px;
+    color: var(--t-inv-mute);
+    margin-left: 8px;
+  }
+
+  .sa-code-line .cc { color: #71718a; }
+  .sa-code-line .ck { color: #ff9a5c; }
+  .sa-code-line .cs { color: #6ee7b7; }
+  .sa-code-line .cn { color: #93c5fd; }
+
+  /* Deal Sizes */
+  .sa-cases-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .sa-case {
+    background: var(--c-bg-dark-2);
+    border: 1px solid var(--b-dark);
+    border-radius: 18px;
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sa-case__size {
+    font-family: var(--font-mono);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--c-accent);
+  }
+
+  .sa-case h4 {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 700;
+    margin: 8px 0;
+  }
+
+  .sa-case p {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--t-inv-mute);
+    margin: 0 0 18px 0;
+  }
+
+  .sa-case__tags {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--b-dark);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .sa-case__tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--t-inv-mute);
+    padding: 4px 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+  }
+
+  .sa-cases-cta {
+    margin-top: 36px;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* Comparison Table */
+  .sa-compare {
+    background: #ffffff;
+    border: 1px solid var(--b-light);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(15, 15, 30, 0.05);
+  }
+
+  .sa-compare-row {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    border-top: 1px solid var(--b-light);
+    font-size: 14.5px;
+  }
+
+  .sa-compare-row--head {
+    border-top: 0;
+    background: var(--c-bg-off);
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .sa-compare-row > div {
+    padding: 15px 18px;
+  }
+
+  .sa-compare-row > div.is-highlight {
+    background: rgba(255, 122, 46, 0.07);
+    color: var(--t-hi);
+  }
+
+  .sa-compare-row--head > div.is-highlight {
+    background: var(--c-accent);
     color: #ffffff;
   }
 
-  .sa-tech-pill span {
-    font-size: 0.76rem;
-    color: rgba(255, 255, 255, 0.65);
+  .sa-compare-cap {
+    font-weight: 600;
   }
 
-  /* ---- PRICING ---- */
-  .sa-pricing-grid {
+  /* Four Grid + Testimonials */
+  .sa-four-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
-    align-items: stretch;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
   }
 
-  .sa-price-card {
+  .sa-mini-card {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--b-light);
     border-radius: 16px;
-    padding: 28px;
+    padding: 22px;
+  }
+
+  .sa-mini-card h4 {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+  }
+
+  .sa-mini-card p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--t-mute);
+  }
+
+  .sa-mini-card--dark {
+    background: var(--c-bg-dark-2);
+    border-color: var(--b-dark);
+  }
+
+  .sa-mini-card--dark h4 {
+    color: #ffffff;
+  }
+
+  .sa-mini-card--dark p {
+    color: var(--t-inv-mute);
+  }
+
+  .sa-quotes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .sa-quote-card {
+    margin: 0;
+    background: var(--c-bg-off);
+    border: 1px solid var(--b-light);
+    border-radius: 18px;
+    padding: 24px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
   }
 
-  .sa-price-card--featured {
-    border: 2px solid #7c3aed;
-    box-shadow: 0 20px 44px rgba(124, 58, 237, 0.12);
-    background: linear-gradient(180deg, #faf5ff 0%, #ffffff 35%);
+  .sa-quote-card p {
+    margin: 0 0 18px 0;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--t-body);
   }
 
-  .sa-price-badge {
-    display: inline-block;
-    font-size: 0.72rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    padding: 3px 10px;
-    border-radius: 999px;
-    background: #f1f5f9;
-    color: #334155;
-    margin-bottom: 10px;
-  }
-
-  .sa-price-badge--pop {
-    background: #7c3aed;
-    color: #ffffff;
-  }
-
-  .sa-price-card h3 {
-    font-size: 1.25rem;
-    font-weight: 700;
-    margin: 0 0 10px 0;
-  }
-
-  .sa-price-amount {
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-    margin-bottom: 6px;
-  }
-
-  .sa-price-amount strong {
-    font-size: 2rem;
-    font-weight: 800;
-    color: #0c0e1c;
-  }
-
-  .sa-price-amount span {
-    font-size: 0.9rem;
-    color: #64748b;
-  }
-
-  .sa-price-timeline {
-    display: inline-block;
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: #059669;
-    margin-bottom: 12px;
-  }
-
-  .sa-price-card__top p {
-    font-size: 0.88rem;
-    line-height: 1.5;
-    color: rgba(12, 14, 28, 0.68);
-    margin: 0 0 20px 0;
-  }
-
-  .sa-price-features {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 24px 0;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .sa-price-features li {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    font-size: 0.85rem;
-    line-height: 1.45;
-    color: #334155;
-  }
-
-  .sa-price-btn {
+  .sa-quote-card footer strong {
     display: block;
-    width: 100%;
-    text-align: center;
-    padding: 12px 16px;
-    border-radius: 10px;
-    font-size: 0.9rem;
-    font-weight: 700;
-    text-decoration: none;
-    border: 1px solid #cbd5e1;
-    color: #0c0e1c;
-    background: #ffffff;
-    transition: all 0.15s ease;
+    font-size: 14px;
+    color: var(--t-hi);
   }
 
-  .sa-price-btn:hover {
-    background: #0c0e1c;
-    color: #ffffff;
-    border-color: #0c0e1c;
+  .sa-quote-card footer span {
+    font-size: 12.5px;
+    color: var(--t-mute);
   }
 
-  .sa-price-btn--featured {
-    background: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%);
-    color: #ffffff;
-    border-color: transparent;
-  }
-
-  .sa-price-btn--featured:hover {
-    filter: brightness(1.08);
-    background: linear-gradient(135deg, #6d28d9 0%, #1d4ed8 100%);
-  }
-
-  /* ---- FAQ (#faq) ---- */
+  /* FAQ */
   .sa-faq-container {
-    max-width: 840px;
+    max-width: 820px;
   }
 
   .sa-faq-list {
-    display: flex;
-    flex-direction: column;
+    display: grid;
     gap: 12px;
   }
 
   .sa-faq-item {
+    border: 1px solid var(--b-light);
+    border-radius: 14px;
     background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
     overflow: hidden;
-    transition: border-color 0.15s ease;
   }
 
   .sa-faq-item.is-open {
-    border-color: #8b5cf6;
+    border-color: rgba(255, 122, 46, 0.5);
   }
 
   .sa-faq-trigger {
@@ -2047,25 +1723,26 @@ const faqs = [
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    text-align: left;
-    background: transparent;
-    border: none;
     padding: 18px 20px;
-    font-size: 0.98rem;
+    background: transparent;
+    border: 0;
+    text-align: left;
+    font-size: 16px;
     font-weight: 600;
-    color: #0c0e1c;
+    color: var(--t-hi);
     cursor: pointer;
   }
 
-  .sa-faq-chevron {
-    flex-shrink: 0;
+  .sa-faq-plus {
+    font-size: 22px;
+    line-height: 1;
+    color: var(--c-accent);
     transition: transform 0.2s ease;
-    color: #64748b;
+    flex-shrink: 0;
   }
 
-  .sa-faq-item.is-open .sa-faq-chevron {
-    transform: rotate(180deg);
-    color: #7c3aed;
+  .sa-faq-item.is-open .sa-faq-plus {
+    transform: rotate(45deg);
   }
 
   .sa-faq-answer {
@@ -2079,113 +1756,102 @@ const faqs = [
 
   .sa-faq-answer p {
     margin: 0;
-    font-size: 0.92rem;
+    font-size: 14.5px;
     line-height: 1.65;
-    color: rgba(12, 14, 28, 0.72);
+    color: var(--t-body);
   }
 
-  /* ---- FINAL CTA BAND ---- */
-  .sa-cta-band {
-    background: linear-gradient(135deg, #0b0f24 0%, #24124d 100%);
-    color: #ffffff;
+  /* Final CTA */
+  .sa-cta-sec {
+    background: linear-gradient(160deg, var(--c-bg-dark) 0%, var(--c-bg-dark-2) 100%);
     padding: 72px 0;
+    color: #ffffff;
   }
 
-  .sa-cta-band__inner {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  .sa-cta-box {
     text-align: center;
-    gap: 24px;
+    max-width: 720px;
   }
 
-  .sa-cta-band__copy h2 {
-    font-family: var(--font-display);
-    font-size: clamp(1.8rem, 3.2vw, 2.6rem);
-    font-weight: 400;
-    margin: 0 0 10px 0;
+  .sa-cta-box h2 {
+    font-size: clamp(26px, 3.6vw, 40px);
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0 0 14px 0;
   }
 
-  .sa-cta-band__copy p {
-    max-width: 640px;
-    margin: 0 auto;
-    color: rgba(255, 255, 255, 0.78);
+  .sa-cta-box p {
+    color: var(--t-inv-body);
+    font-size: 16px;
     line-height: 1.6;
+    margin: 0 0 28px 0;
   }
 
-  .sa-cta-band__actions {
+  .sa-cta-actions {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    align-items: center;
     gap: 12px;
   }
 
-  /* ---- RESPONSIVE ---- */
-  @media (max-width: 1024px) {
-    .sa-hero__inner {
+  /* Responsive */
+  @media (max-width: 960px) {
+    .sa-hero__inner,
+    .sa-whitelabel,
+    .sa-products-grid,
+    .sa-cases-grid,
+    .sa-quotes-grid,
+    .sa-four-grid {
       grid-template-columns: 1fr;
     }
 
-    .sa-modules-grid,
-    .sa-monetize-grid,
-    .sa-pricing-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .sa-features-grid {
+      grid-template-columns: repeat(2, 1fr);
     }
 
-    .sa-timeline-grid,
-    .sa-tech-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .sa-compare {
+      overflow-x: auto;
     }
 
-    .sa-eco-panel.is-active {
-      grid-template-columns: 1fr;
+    .sa-compare-row {
+      min-width: 640px;
     }
   }
 
-  @media (max-width: 768px) {
-    .sa-hero {
-      padding-top: 44px;
+  @media (max-width: 720px) {
+    .sa-subnav__ctas {
+      display: none;
     }
 
-    .sa-hero__metrics {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .sa-mockup-body {
+    .sa-trust__inner,
+    .sa-buybuild-grid,
+    .sa-features-grid {
       grid-template-columns: 1fr;
     }
 
-    .sa-mockup-sidebar {
-      border-right: none;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      padding-right: 0;
-      padding-bottom: 12px;
-    }
-
-    .sa-compare-grid,
-    .sa-modules-grid,
-    .sa-monetize-grid,
-    .sa-pricing-grid,
-    .sa-timeline-grid,
-    .sa-tech-grid {
+    .sa-mosaic-grid {
       grid-template-columns: 1fr;
     }
 
-    .sa-sec {
-      padding: 54px 0;
+    .sa-hcard--1,
+    .sa-hcard--2,
+    .sa-hcard--3 {
+      transform: none;
+      margin: 0;
     }
 
-    .sa-eco-panel {
-      padding: 22px;
+    .sa-tree__fork {
+      flex-direction: column;
+      gap: 12px;
     }
-  }
 
-  @media (prefers-reduced-motion: reduce) {
-    .sa-btn,
-    .sa-module-card,
-    .sa-faq-chevron {
-      transition: none;
+    .sa-tree__fork::before,
+    .sa-tree__child::before {
+      display: none;
+    }
+
+    .sa-tree__child {
+      padding-top: 0;
     }
   }
 </style>

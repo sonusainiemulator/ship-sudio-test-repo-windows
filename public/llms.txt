@@ -61,6 +61,9 @@ Rakebig Services (https://www.rakebig.com) is an engineering and AI automation a
 
 12. IT Consulting (https://www.rakebig.com/services/it-consulting)
     - Architectural reviews, tech audits, security compliance, and technology roadmaps.
+
+13. Reskinning & Publishing (https://www.rakebig.com/services/reskinning)
+    - Brand reskinning, CodeCanyon/script installation, theme/logo rebranding, Firebase/Maps setup, and Play Store / App Store publishing packages ($249–$999).
 ## AI Solutions & Autonomous Agents
 Hub: https://www.rakebig.com/solutions
 

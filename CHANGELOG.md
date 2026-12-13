@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.7.9] - 2026-12-13 21:45 IST
+
+### Added & Improved (SuperApp Simplification, Reskinning Page & Animated Footer)
+- **Simplified `/superapp` to Match `6amSuperApp` Format ([src/pages/superapp.astro](file:///g:/rakebig-com-new-site/src/pages/superapp.astro))**:
+  - Rebuilt with clean, easy-to-scan layout, `#0b0b14` + `#ff7a2e` orange accents + `#fff2ea` peach bands, 3-card hero mosaic, Build vs. Launch cards, 1-to-3 ecosystem tree, 9-tile features grid, white-label code preview, real deal-size cards (`$4K–10K`, `$12K–20K`, `$25K+`), 4-column comparison table, operator testimonials, cloud infrastructure cards, and `#faq` accordion.
+- **Cloned Reskinning & Publishing Service Page ([src/pages/services/reskinning.astro](file:///g:/rakebig-com-new-site/src/pages/services/reskinning.astro))**:
+  - Built `/services/reskinning` matching InfinitieTech's Reskinning & Publishing page: hero stats (`150+ Projects Delivered`, `99% Developer Happiness`), full 5-plan 23-row comparison matrix (`Starter $249`, `One Platform Setup $399`, `Android + iOS Setup $649`, `Premium $799`, `Complete Launch $999`), Why Businesses Choose Us, 4-step Work Process, interactive Technology filter tabs, FAQ accordion, consultation CTA, and Customer Reviews grid.
+- **Animated Bloom Footer Wordmark ([src/components/SiteFooter.astro](file:///g:/rakebig-com-new-site/src/components/SiteFooter.astro))**:
+  - Added InfinitieTech's dual-layer giant `RAKEBIG` wordmark with 4-ellipse radial gradient bloom mask reveal on hover (`#8c3aff` → `#3b82f6` → `#0408d4`) and mobile glow fallback, plus linked `/services/reskinning`.
+- **Navigation & SEO**: Linked `/services/reskinning` in [src/components/SiteHeader.astro](file:///g:/rakebig-com-new-site/src/components/SiteHeader.astro), [public/sitemap.xml](file:///g:/rakebig-com-new-site/public/sitemap.xml), and [public/llms.txt](file:///g:/rakebig-com-new-site/public/llms.txt).
+
 ## [1.7.8] - 2026-12-11 13:30 IST
 
 ### Changed (Brand Favicon)
