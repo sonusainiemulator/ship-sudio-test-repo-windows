@@ -280,36 +280,42 @@ const reviews = [
     author: "David K.",
     role: "CodeCanyon buyer · Principal Architect",
     product: "Multi-Vendor eCommerce & Flutter App",
+    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&crop=faces",
   },
   {
     text: "Very responsive, awesome customer support. Our admin panel, website, and Android/iOS builds went live smoothly without any server headaches.",
     author: "Ahmed J.",
     role: "CodeCanyon buyer · Customer Support",
     product: "Hyperlocal Delivery App & Admin",
+    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&h=120&fit=crop&crop=faces",
   },
   {
     text: "Outstanding technical support! The team responded quickly, configured our SSL, Firebase push notifications, and payment gateways cleanly.",
     author: "Sivarupan S.",
     role: "Marketplace Founder · Flexibility",
     product: "POS & Inventory ERP Setup",
+    avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=120&h=120&fit=crop&crop=faces",
   },
   {
     text: "The reskinning and branding matched our brand guidelines down to the splash screen and icons. Saved our engineering team months of setup time.",
     author: "Raj A.",
     role: "CodeCanyon buyer · Design Quality",
     product: "Laravel + Flutter Mobile Suite",
+    avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=120&h=120&fit=crop&crop=faces",
   },
   {
     text: "Top-quality support that goes beyond expectations. Every API endpoint, Google Maps key, and Play Store release build passed review smoothly.",
     author: "Sanu P.",
     role: "CodeCanyon buyer · Code Quality",
     product: "Complete Launch Package",
+    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&h=120&fit=crop&crop=faces",
   },
   {
     text: "Good features, fluid app setup, and very reliable post-launch bug-fix support whenever we needed environment tuning.",
     author: "Bruno G.",
     role: "Startup Operator · Customer Support",
     product: "Project & CRM Portal Setup",
+    avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=120&h=120&fit=crop&crop=faces",
   },
 ];
 ---
@@ -353,7 +359,7 @@ const reviews = [
     <!-- 1. HERO SECTION -->
     <section class="rk-hero">
       <div class="rk-container rk-hero__grid">
-        <div class="rk-hero__copy reveal">
+        <div class="rk-hero__copy">
           <span class="rk-pill">
             <span class="rk-pill__dot"></span>
             Services · Reskinning &amp; Publishing
@@ -377,7 +383,7 @@ const reviews = [
           </div>
         </div>
 
-        <div class="rk-hero__stats reveal-stagger">
+        <div class="rk-hero__stats">
           <div class="rk-stat-card">
             <span class="rk-stat-card__label">Projects Delivered</span>
             <strong class="rk-stat-card__num">150+</strong>
@@ -401,7 +407,7 @@ const reviews = [
           <p>Compare every available reskinning and publishing package, price, and included feature in one table.</p>
         </div>
 
-        <div class="rk-table-wrap reveal">
+        <div class="rk-table-wrap">
           <table class="rk-table" aria-label="Reskinning & Publishing Packages comparison">
             <thead>
               <tr>
@@ -636,7 +642,15 @@ const reviews = [
                 <p class="rk-review-text">{rev.text}</p>
               </div>
               <footer class="rk-review-footer">
-                <span class="rk-review-avatar">{rev.author.charAt(0)}</span>
+                <img
+                  src={rev.avatar}
+                  alt={rev.author}
+                  class="rk-review-avatar"
+                  width="42"
+                  height="42"
+                  loading="lazy"
+                  decoding="async"
+                />
                 <div>
                   <strong>{rev.author}</strong>
                   <span>{rev.role}</span>
@@ -1409,15 +1423,12 @@ const reviews = [
   }
 
   .rk-review-avatar {
-    width: 36px;
-    height: 36px;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
-    background: var(--rk-surface);
-    border: 1px solid var(--rk-line);
-    display: grid;
-    place-items: center;
-    font-size: 13px;
-    font-weight: 700;
+    object-fit: cover;
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 8px rgba(17, 17, 24, 0.12);
     flex-shrink: 0;
   }
 

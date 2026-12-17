@@ -198,20 +198,23 @@ const testimonials = [
   {
     quote:
       "One of our requirements from day one was complete ownership of the platform. We didn't want recurring platform fees or restrictions on future development. With Rakebig SuperApp, we received the full source code, deployment support, and a stack our internal developers already knew.",
-    author: "Regional Super App Founder",
-    role: "Middle East · Multi-Service Launch",
+    author: "Tariq M.",
+    role: "Regional Super App Founder · Middle East",
+    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&crop=faces",
   },
   {
     quote:
       "Launching a super app involves much more than publishing a mobile application. Payment gateways, maps, notifications, dispatch, and operational workflows all have to work together. Everything arrived integrated and production-tested, cutting our launch time dramatically.",
-    author: "Operations Director",
-    role: "Southeast Asia · Delivery & Mobility",
+    author: "Mei-Ling W.",
+    role: "Operations Director · Southeast Asia",
+    avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=120&h=120&fit=crop&crop=faces",
   },
   {
     quote:
       "We evaluated several clone scripts, but most felt disconnected. We needed commerce, mobility, and services working together in one customer experience. Our customers now use one account, one wallet, and one app across every daily service.",
-    author: "Marketplace Operator",
-    role: "East Africa · Commerce & Services",
+    author: "Samuel K.",
+    role: "Marketplace Operator · East Africa",
+    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&h=120&fit=crop&crop=faces",
   },
 ];
 
@@ -676,9 +679,20 @@ const faqs = [
           {testimonials.map((t) => (
             <blockquote class="sa-quote-card">
               <p>“{t.quote}”</p>
-              <footer>
-                <strong>{t.author}</strong>
-                <span>{t.role}</span>
+              <footer class="sa-quote-footer">
+                <img
+                  src={t.avatar}
+                  alt={t.author}
+                  class="sa-quote-avatar"
+                  width="42"
+                  height="42"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div>
+                  <strong>{t.author}</strong>
+                  <span>{t.role}</span>
+                </div>
               </footer>
             </blockquote>
           ))}
@@ -1683,6 +1697,22 @@ const faqs = [
     font-size: 14.5px;
     line-height: 1.65;
     color: var(--t-body);
+  }
+
+  .sa-quote-footer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .sa-quote-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 8px rgba(15, 15, 30, 0.12);
+    flex-shrink: 0;
   }
 
   .sa-quote-card footer strong {

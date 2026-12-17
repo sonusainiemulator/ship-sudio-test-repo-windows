@@ -7,6 +7,7 @@ import TeamCard from "../components/TeamCard.astro";
 import PrimaryButton from "../components/PrimaryButton.astro";
 import ComparisonCard from "../components/ComparisonCard.astro";
 import MagneticArrowCta from "../components/MagneticArrowCta.astro";
+import HomeIdeaModal from "../components/HomeIdeaModal.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import { BOOK_CONSULTATION_URL, SITE_NAME, SITE_URL } from "../consts";
 
@@ -463,6 +464,8 @@ const trustedCells = [3, 0, 4, 1, 2, 2, 4, 0, 3, 1].map((i) => baseLogos[i]);
       </div>
     </section>
   </main>
+
+  <HomeIdeaModal />
 
   <!-- ============ FOOTER ============ -->
   <SiteFooter />

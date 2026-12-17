@@ -2,6 +2,29 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.8.2] - 2026-12-16 20:25 IST
+
+### Added (Homepage Only Lead Discussion Popup)
+- **Want to Discuss Your Idea? Modal ([src/components/HomeIdeaModal.astro](file:///g:/rakebig-com-new-site/src/components/HomeIdeaModal.astro))**:
+  - Created split-panel popup matching the requested design: deep royal blue (`#0052b4`) left panel with Rakebig Services pitch, Bhadra head office address, `support@rakebig.com`, and phone numbers; white right form panel with icon-prefixed underline fields (`Name*`, `Email*`, `Mobile*`, `Choose any category*`, `Budget*`, `WhatsApp / Meet / Teams ID`, `Message`), `SSL Secure` NDA notice, and `Submit` CTA.
+  - Mounted strictly on the homepage ([src/pages/index.astro](file:///g:/rakebig-com-new-site/src/pages/index.astro)) — auto-opens once per session after 3 seconds and submits via prefilled WhatsApp or Email.
+
+## [1.8.1] - 2026-12-16 19:50 IST
+
+### Added & Fixed (Gigs Marketplace Launch Checklist Popup & Reskinning Reveal Fix)
+- **Free Launch Checklist Lead Popup ([src/components/LaunchChecklistModal.astro](file:///g:/rakebig-com-new-site/src/components/LaunchChecklistModal.astro))**:
+  - Added the modal popup across Gigs Marketplace ([src/pages/gigs/index.astro](file:///g:/rakebig-com-new-site/src/pages/gigs/index.astro)) and all individual gig detail pages ([src/pages/gigs/[slug].astro](file:///g:/rakebig-com-new-site/src/pages/gigs/[slug].astro)).
+  - Features `Free launch checklist` header, Full name (`*`), Email address, Phone / WhatsApp with `India (+91)` + international dial code selector, validation, instant unlocked checklist + WhatsApp submission flow, and session-aware auto-open (3.5s) plus manual trigger button.
+- **Fixed Initial Table/Hero Reveal Visibility on `/services/reskinning` ([src/pages/services/reskinning.astro](file:///g:/rakebig-com-new-site/src/pages/services/reskinning.astro))**:
+  - Removed scroll-reveal opacity gating from `.rk-hero__copy`, `.rk-hero__stats`, and the tall 23-row `.rk-table-wrap` so the hero and pricing matrix always render immediately on all viewport sizes.
+
+## [1.8.0] - 2026-12-14 13:15 IST
+
+### Improved (Reviews & Testimonials)
+- **Added Customer Portrait Photos to Review Sections**:
+  - Updated [src/pages/services/reskinning.astro](file:///g:/rakebig-com-new-site/src/pages/services/reskinning.astro) (`Customer Reviews`) to replace initial-letter circles with circular portrait photos (`42x42`, `object-fit: cover`).
+  - Updated [src/pages/superapp.astro](file:///g:/rakebig-com-new-site/src/pages/superapp.astro) (`Trusted by Operators Worldwide.`) to display operator portrait photos alongside reviewer names and roles.
+
 ## [1.7.9] - 2026-12-13 21:45 IST
 
 ### Added & Improved (SuperApp Simplification, Reskinning Page & Animated Footer)

@@ -2,6 +2,7 @@
 import Layout from "../../layouts/Layout.astro";
 import GigsHeader from "../../components/GigsHeader.astro";
 import GigCard from "../../components/GigCard.astro";
+import LaunchChecklistModal from "../../components/LaunchChecklistModal.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
 import { GIGS_CATALOG, GIG_CATEGORIES } from "../../data/gigs";
 import { SITE_NAME, SITE_URL, SUPPORT_PHONE, BOOK_CONSULTATION_URL } from "../../consts";
@@ -173,10 +174,15 @@ const pageDescription =
           <a href={BOOK_CONSULTATION_URL} target="_blank" rel="noopener noreferrer" class="gigs-custom-btn gigs-custom-btn--consult">
             Schedule Video Call
           </a>
+          <button type="button" class="gigs-custom-btn gigs-custom-btn--checklist" data-open-launch-checklist>
+            Free Launch Checklist
+          </button>
         </div>
       </section>
     </div>
   </main>
+
+  <LaunchChecklistModal />
 
   <!-- Interactive Package Drawer / Modal for Buying Gigs -->
   <div class="gig-modal" id="gig-modal" aria-hidden="true">
@@ -723,6 +729,18 @@ const pageDescription =
   .gigs-custom-btn--consult:hover {
     background: #f7f7f8;
     border-color: #222325;
+  }
+
+  .gigs-custom-btn--checklist {
+    background: #136f47;
+    color: #ffffff;
+    border: 1px solid #136f47;
+    cursor: pointer;
+  }
+
+  .gigs-custom-btn--checklist:hover {
+    background: #0f5c3a;
+    border-color: #0f5c3a;
   }
 
   /* ============ GIG MODAL / ORDER DRAWER ============ */

@@ -2,6 +2,7 @@
 import Layout from "../../layouts/Layout.astro";
 import GigsHeader from "../../components/GigsHeader.astro";
 import GigCard from "../../components/GigCard.astro";
+import LaunchChecklistModal from "../../components/LaunchChecklistModal.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
 import { GIGS_CATALOG, type GigItem } from "../../data/gigs";
 import { SITE_NAME, SITE_URL, SUPPORT_PHONE, BOOK_CONSULTATION_URL } from "../../consts";
@@ -782,6 +783,8 @@ const keywords = gig.seoKeywords && gig.seoKeywords.length > 0
       </a>
     </div>
   </main>
+
+  <LaunchChecklistModal />
 
   <SiteFooter />
 </Layout>
