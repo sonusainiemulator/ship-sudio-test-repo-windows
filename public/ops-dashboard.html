@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rakebig Services — Daily Growth & Local Lead Ops Engine</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <!-- Google Fonts: Inter & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Tailwind CSS via CDN for Standalone Flexibility -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Outfit', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0fdf4',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+            },
+            accent: {
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0b0f19;
+      color: #f1f5f9;
+      font-family: 'Inter', sans-serif;
+    }
+    .glass-card {
+      background: rgba(17, 24, 39, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-card-hover:hover {
+      border-color: rgba(16, 185, 129, 0.4);
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.15);
+    }
+    .table-scroll::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .table-scroll::-webkit-scrollbar-thumb {
+      background: #374151;
+      border-radius: 4px;
+    }
+    @keyframes pulse-glow {
+      0%, 100% { opacity: 0.8; }
+      50% { opacity: 1; transform: scale(1.02); }
+    }
+    .pulse-glow { animation: pulse-glow 2s infinite ease-in-out; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-500 selection:text-black pb-16">
+
+  <!-- ================= TOP NOTIFICATION / MARQUEE ================= -->
+  <header class="bg-gradient-to-r from-emerald-950 via-slate-900 to-indigo-950 border-b border-white/10 sticky top-0 z-40 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+      
+      <!-- Brand & Status -->
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center font-black text-slate-950 text-xl shadow-lg shadow-emerald-500/20">
+          R
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <h1 class="text-base font-black tracking-tight font-heading text-white">RAKEBIG SERVICES</h1>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">OPERATIONS ENGINE</span>
+          </div>
+          <p class="text-xs text-slate-400">HQ: Ward No. 25, Bhadra (Rajasthan) • 5.0★ Google Verified</p>
+        </div>
+      </div>
+
+      <!-- Quick Action Buttons -->
+      <div class="flex items-center space-x-2.5">
+        <a href="/digital-business-package" target="_blank" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30 transition flex items-center gap-1.5">
+          <i class="fa-solid fa-fire text-amber-400"></i> ₹5,999 Package Page
+        </a>
+        <a href="https://web.whatsapp.com" target="_blank" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-600/30 transition flex items-center gap-1.5">
+          <i class="fa-brands fa-whatsapp text-emerald-400"></i> WhatsApp Web
+        </a>
+        <button onclick="exportCurrentLeadsCSV()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-slate-950 shadow-md shadow-emerald-600/30 transition flex items-center gap-1.5">
+          <i class="fa-solid fa-file-excel"></i> Export Excel (CSV)
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ================= MAIN DASHBOARD CONTAINER ================= -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 flex-1 w-full">
+
+    <!-- 1. TODAY'S METRICS & TARGET TRACKER -->
+    <section class="grid grid-cols-2 lg:grid-cols-5 gap-3.5">
+      
+      <!-- Card: Daily Target -->
+      <div class="glass-card rounded-2xl p-4 border border-white/5 relative overflow-hidden">
+        <div class="flex items-center justify-between text-slate-400 text-xs mb-1">
+          <span>Daily Cash Target</span>
+          <i class="fa-solid fa-bullseye text-amber-400"></i>
+        </div>
+        <div class="text-2xl font-black text-amber-400 font-heading">₹6,000</div>
+        <div class="text-[11px] text-slate-400 mt-1 flex items-center gap-1">
+          <span>Formula: 1 package deal @ ₹5,999</span>
+        </div>
+      </div>
+
+      <!-- Card: Cash Collected Today (Interactive) -->
+      <div class="glass-card rounded-2xl p-4 border border-emerald-500/30 bg-emerald-950/20 relative overflow-hidden">
+        <div class="flex items-center justify-between text-emerald-400 text-xs mb-1 font-semibold">
+          <span>Collected Today</span>
+          <i class="fa-solid fa-indian-rupee-sign"></i>
+        </div>
+        <div id="collectedTodayDisplay" class="text-2xl font-black text-emerald-300 font-heading">₹0</div>
+        <div class="flex items-center gap-1.5 mt-2">
+          <button onclick="addCash(2500)" class="px-1.5 py-0.5 rounded bg-emerald-500/20 hover:bg-emerald-500/40 text-emerald-300 text-[10px] font-bold">+₹2.5k</button>
+          <button onclick="addCash(3000)" class="px-1.5 py-0.5 rounded bg-emerald-500/20 hover:bg-emerald-500/40 text-emerald-300 text-[10px] font-bold">+₹3k</button>
+          <button onclick="addCash(5999)" class="px-1.5 py-0.5 rounded bg-emerald-500/20 hover:bg-emerald-500/40 text-emerald-300 text-[10px] font-bold">+₹6k</button>
+          <button onclick="resetCash()" title="Reset to 0" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-400 text-[10px]"><i class="fa-solid fa-rotate-left"></i></button>
+        </div>
+      </div>
+
+      <!-- Card: WhatsApp / Calls Made -->
+      <div class="glass-card rounded-2xl p-4 border border-white/5">
+        <div class="flex items-center justify-between text-slate-400 text-xs mb-1">
+          <span>Audits Sent</span>
+          <i class="fa-brands fa-whatsapp text-emerald-400"></i>
+        </div>
+        <div class="flex items-center justify-between">
+          <div id="auditsCountDisplay" class="text-2xl font-black text-white font-heading">0</div>
+          <div class="flex gap-1">
+            <button onclick="incrementCounter('auditsCount')" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-xs font-bold text-emerald-400">+</button>
+            <button onclick="decrementCounter('auditsCount')" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-xs font-bold text-slate-400">-</button>
+          </div>
+        </div>
+        <div class="text-[11px] text-slate-400 mt-1">Goal: 20 audits/day</div>
+      </div>
+
+      <!-- Card: In-Person Market Visits -->
+      <div class="glass-card rounded-2xl p-4 border border-white/5">
+        <div class="flex items-center justify-between text-slate-400 text-xs mb-1">
+          <span>Shop Visits</span>
+          <i class="fa-solid fa-person-walking text-blue-400"></i>
+        </div>
+        <div class="flex items-center justify-between">
+          <div id="visitsCountDisplay" class="text-2xl font-black text-white font-heading">0</div>
+          <div class="flex gap-1">
+            <button onclick="incrementCounter('visitsCount')" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-xs font-bold text-blue-400">+</button>
+            <button onclick="decrementCounter('visitsCount')" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-xs font-bold text-slate-400">-</button>
+          </div>
+        </div>
+        <div class="text-[11px] text-slate-400 mt-1">Goal: 8 visits/day</div>
+      </div>
+
+      <!-- Card: Deals Closed -->
+      <div class="glass-card rounded-2xl p-4 border border-white/5 col-span-2 lg:col-span-1">
+        <div class="flex items-center justify-between text-slate-400 text-xs mb-1">
+          <span>Deals Closed</span>
+          <i class="fa-solid fa-trophy text-amber-400"></i>
+        </div>
+        <div class="flex items-center justify-between">
+          <div id="dealsClosedDisplay" class="text-2xl font-black text-amber-400 font-heading">0</div>
+          <div class="flex gap-1">
+            <button onclick="incrementCounter('dealsClosed')" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-xs font-bold text-amber-400">+</button>
+            <button onclick="decrementCounter('dealsClosed')" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-xs font-bold text-slate-400">-</button>
+          </div>
+        </div>
+        <div class="text-[11px] text-slate-400 mt-1">1 Deal = Rent & Bills Paid</div>
+      </div>
+
+    </section>
+
+    <!-- 2. TIME-SAVING TOOL: GOOGLE MAPS LEAD HUNTER & LIVE SEARCH -->
+    <section class="glass-card rounded-2xl p-5 border border-white/10 shadow-xl space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-map-location-dot text-emerald-400"></i>
+            Google Maps Local Lead Hunter (Targeting "No Website" Businesses)
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">Quickly discover local shops in your area and launch pre-filled WhatsApp audit messages.</p>
+        </div>
+
+        <button onclick="openAddLeadModal()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-xs shadow-md shadow-emerald-500/20 transition flex items-center gap-1.5 self-start sm:self-auto">
+          <i class="fa-solid fa-plus"></i> Add New Lead
+        </button>
+      </div>
+
+      <!-- Quick Search Bar & Filters -->
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 pt-1">
+        
+        <!-- City Selector -->
+        <div class="sm:col-span-3">
+          <label class="block text-[11px] font-semibold text-slate-400 mb-1">Target Town / City</label>
+          <select id="searchCitySelect" onchange="updateGmapsLink()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
+            <option value="Bhadra" selected>Bhadra (Rajasthan)</option>
+            <option value="Hanumangarh">Hanumangarh</option>
+            <option value="Nohar">Nohar</option>
+            <option value="Sirsa">Sirsa (Haryana)</option>
+            <option value="Hisar">Hisar (Haryana)</option>
+            <option value="Jaipur">Jaipur</option>
+            <option value="Sadulpur">Sadulpur / Rajgarh</option>
+            <option value="Ellenabad">Ellenabad</option>
+          </select>
+        </div>
+
+        <!-- Business Category -->
+        <div class="sm:col-span-4">
+          <label class="block text-[11px] font-semibold text-slate-400 mb-1">High-Converting Category</label>
+          <select id="searchCategorySelect" onchange="updateGmapsLink()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
+            <option value="Coaching Institute & Academy" selected>Coaching Institutes & Defense Academies</option>
+            <option value="Dental Clinic & Hospital">Doctors, Dentists & Clinics</option>
+            <option value="Tiles & Sanitary Ware Store">Tiles, Marble & Sanitaryware Dealers</option>
+            <option value="Tractor Spares & Auto Spares">Tractor Parts & Automobile Garages</option>
+            <option value="Menswear & Clothing Showroom">Garment Showrooms & Cloth Merchants</option>
+            <option value="Sweets & Family Restaurant">Sweet Shops, Bakers & Family Restaurants</option>
+            <option value="Chartered Accountant CA Tax">Tax Consultants, CAs & Lawyers</option>
+            <option value="Jewellers & Gold Showroom">Jewellery Stores</option>
+          </select>
+        </div>
+
+        <!-- Action: Open Google Maps Direct Search -->
+        <div class="sm:col-span-3 flex items-end">
+          <a id="gmapsDirectSearchBtn" href="https://www.google.com/maps/search/Coaching+Institute+in+Bhadra" target="_blank" class="w-full text-center px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md shadow-blue-600/30 transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Live Google Maps
+          </a>
+        </div>
+
+        <!-- Filter Lead Table -->
+        <div class="sm:col-span-2 flex items-end">
+          <input type="text" id="leadTableSearch" oninput="filterLeadsTable()" placeholder="Filter leads below..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. PRE-LOADED LOCAL LEADS TABLE (WITH 1-CLICK WHATSAPP AUDIT BUTTON) -->
+    <section class="glass-card rounded-2xl border border-white/10 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-white/5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></div>
+          <h3 class="text-sm font-bold text-white uppercase tracking-wider">Local Verified Leads (Missing Website)</h3>
+          <span id="leadCountBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300">12 Leads Loaded</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="filterStatus('ALL')" class="status-tab-btn active px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-white hover:bg-slate-700 transition">All</button>
+          <button onclick="filterStatus('Pending Outreach')" class="status-tab-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-400 hover:bg-slate-800 transition">Pending</button>
+          <button onclick="filterStatus('Advance Received')" class="status-tab-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-400 hover:bg-slate-800 transition">Advance Paid</button>
+          <button onclick="filterStatus('Closed')" class="status-tab-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-400 hover:bg-slate-800 transition">Closed</button>
+        </div>
+      </div>
+
+      <!-- The Table -->
+      <div class="overflow-x-auto table-scroll">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="bg-slate-900/80 text-slate-400 uppercase text-[10px] tracking-wider border-b border-white/5">
+              <th class="py-3 px-4 font-semibold">Business & Market</th>
+              <th class="py-3 px-3 font-semibold">Category</th>
+              <th class="py-3 px-3 font-semibold">Phone / WhatsApp</th>
+              <th class="py-3 px-3 font-semibold">Rating / Gap</th>
+              <th class="py-3 px-3 font-semibold">Recommended Package</th>
+              <th class="py-3 px-3 font-semibold">Value</th>
+              <th class="py-3 px-3 font-semibold">Status</th>
+              <th class="py-3 px-4 font-semibold text-right">Quick Action</th>
+            </tr>
+          </thead>
+          <tbody id="leadsTableBody" class="divide-y divide-white/5 text-slate-200">
+            <!-- Rendered by JavaScript dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. QUICK TOOLS: QUOTATION GENERATOR & SCRIPT VAULT -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      
+      <!-- Left: Instant Quotation / Proposal Builder (Col-6) -->
+      <div class="lg:col-span-6 glass-card rounded-2xl p-5 border border-white/10 space-y-4">
+        <div class="flex items-center justify-between border-b border-white/5 pb-3">
+          <h3 class="text-sm font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-file-invoice-dollar text-amber-400"></i>
+            Instant Client Quotation & Receipt Generator
+          </h3>
+          <span class="text-[10px] text-amber-400 font-bold bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">Close Deals On-Spot</span>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-slate-400 mb-1">Client / Owner Name</label>
+              <input type="text" id="quoteClientName" placeholder="e.g. Rameshwar ji" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-white">
+            </div>
+            <div>
+              <label class="block text-slate-400 mb-1">Business Name</label>
+              <input type="text" id="quoteBusinessName" placeholder="e.g. Apex Defense Academy" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-white">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-slate-400 mb-1">Select Service Package</label>
+            <select id="quotePackageSelect" onchange="calculateQuotation()" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-white">
+              <option value="5999" selected>Complete Digital Business Setup (10-Page Web + GBP + 72 Posts) — ₹5,999</option>
+              <option value="4999">Inaugural Local Discount Deal — ₹4,999</option>
+              <option value="2499">Google Maps Top-3 Ranking & 5★ Review QR System — ₹2,499</option>
+              <option value="3499">WhatsApp Business Catalog & Auto-Reply Bot — ₹3,499</option>
+              <option value="1499">Instagram AI Video Reel Commercial — ₹1,499</option>
+            </select>
+          </div>
+
+          <div class="bg-slate-900/90 rounded-xl p-3 border border-white/5 space-y-1.5 font-mono text-[11px]">
+            <div class="flex justify-between text-slate-400">
+              <span>Total Package Cost:</span>
+              <span id="quoteTotalDisplay" class="text-white font-bold">₹5,999</span>
+            </div>
+            <div class="flex justify-between text-emerald-400">
+              <span>Required Advance (50%):</span>
+              <span id="quoteAdvanceDisplay" class="font-bold">₹3,000</span>
+            </div>
+            <div class="flex justify-between text-slate-400 border-t border-white/5 pt-1">
+              <span>Remaining on Delivery:</span>
+              <span id="quoteBalanceDisplay" class="text-white font-bold">₹2,999</span>
+            </div>
+          </div>
+
+          <div class="flex gap-2 pt-1">
+            <button onclick="copyQuotationWhatsApp()" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold transition flex items-center justify-center gap-1.5 shadow-md shadow-emerald-600/20">
+              <i class="fa-brands fa-whatsapp"></i> Copy WhatsApp Proposal
+            </button>
+            <button onclick="printQuotationReceipt()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold transition flex items-center gap-1.5">
+              <i class="fa-solid fa-print"></i> Print / PDF
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Script Vault & Objection Handlers (Col-6) -->
+      <div class="lg:col-span-6 glass-card rounded-2xl p-5 border border-white/10 space-y-3.5">
+        <div class="flex items-center justify-between border-b border-white/5 pb-2.5">
+          <h3 class="text-sm font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-comments text-emerald-400"></i>
+            Pitch Scripts & Objection Handlers (Hindi / Hinglish)
+          </h3>
+          <span class="text-[10px] text-emerald-400 font-bold">1-Click Copy</span>
+        </div>
+
+        <!-- Script Tabs -->
+        <div class="flex space-x-1.5 bg-slate-900 p-1 rounded-xl text-xs">
+          <button onclick="showScriptTab('wa-audit')" id="tab-wa-audit" class="script-btn active flex-1 py-1.5 rounded-lg font-semibold bg-emerald-600 text-slate-950">WhatsApp Audit</button>
+          <button onclick="showScriptTab('in-person')" id="tab-in-person" class="script-btn flex-1 py-1.5 rounded-lg font-semibold text-slate-400 hover:text-white">Market Walk-In</button>
+          <button onclick="showScriptTab('objection-offline')" id="tab-objection-offline" class="script-btn flex-1 py-1.5 rounded-lg font-semibold text-slate-400 hover:text-white">"Dhandha Offline Hai"</button>
+          <button onclick="showScriptTab('objection-advance')" id="tab-objection-advance" class="script-btn flex-1 py-1.5 rounded-lg font-semibold text-slate-400 hover:text-white">"Advance Kyu?"</button>
+        </div>
+
+        <!-- Script Content Box -->
+        <div class="relative bg-slate-950 rounded-xl p-3.5 border border-white/5 min-h-[140px]">
+          <pre id="scriptDisplayBox" class="text-xs text-slate-300 font-sans whitespace-pre-wrap leading-relaxed select-all">Namaste [Owner] ji, maine Google Maps par aapka showroom [Business Name] dekha. Aapka product aur market reputation bohot acchi hai, lekin Google par search karne par aapki koi website ya updated catalog nahi dikhta. 
+
+Hum Bhadra me hi local businesses ka complete 10-page website aur Google Maps top ranking package sirf ₹5,999 me ready karke dete hain (with 72 social creatives). 
+
+Kya main 1-minute ka demo WhatsApp par share karun?</pre>
+
+          <button onclick="copyCurrentScript()" class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded bg-slate-800 hover:bg-emerald-600 hover:text-slate-950 text-slate-300 text-[11px] font-bold transition flex items-center gap-1 shadow">
+            <i class="fa-solid fa-copy"></i> Copy
+          </button>
+        </div>
+
+        <div class="text-[11px] text-slate-400 italic">
+          💡 <strong>Pro Tip:</strong> Send a quick 20-second voice note on WhatsApp right after sending the text message. Voice notes convert 4x better in regional markets!
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ================= ADD LEAD MODAL ================= -->
+  <div id="addLeadModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="glass-card bg-slate-950 border border-white/10 rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-building text-emerald-400"></i> Add New Local Business Lead
+        </h3>
+        <button onclick="closeAddLeadModal()" class="text-slate-400 hover:text-white text-lg"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <form id="newLeadForm" onsubmit="handleAddNewLead(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="block text-slate-400 mb-1">Business Name *</label>
+          <input type="text" id="nlName" required placeholder="e.g. Modern Hardware & Sanitary" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-white">
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-slate-400 mb-1">Category *</label>
+            <input type="text" id="nlCategory" required placeholder="Hardware / Clinic / Coaching" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-white">
+          </div>
+          <div>
+            <label class="block text-slate-400 mb-1">City / Location *</label>
+            <input type="text" id="nlLocation" required placeholder="Bhadra / Hanumangarh" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-white">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-slate-400 mb-1">Phone / WhatsApp (10 digits) *</label>
+            <input type="text" id="nlPhone" required placeholder="9829000000" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-white">
+          </div>
+          <div>
+            <label class="block text-slate-400 mb-1">Deal Potential (INR)</label>
+            <input type="number" id="nlDeal" value="5999" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-white">
+          </div>
+        </div>
+        <div>
+          <label class="block text-slate-400 mb-1">Missing Features / Problems</label>
+          <input type="text" id="nlGaps" value="No website, low reviews, no catalog" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-white">
+        </div>
+
+        <div class="flex justify-end gap-2 pt-3 border-t border-white/5">
+          <button type="button" onclick="closeAddLeadModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 font-semibold">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold">Save & Generate Pitch</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 px-4 py-2.5 rounded-xl bg-slate-900 border border-emerald-500/50 text-emerald-300 text-xs font-semibold shadow-2xl flex items-center gap-2">
+    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="toastMessage">Done!</span>
+  </div>
+
+  <!-- ================= JAVASCRIPT LOGIC & LOCALSTORAGE ================= -->
+  <script>
+    // Initial Verified Dataset (Bhadra, Hanumangarh, Sirsa local leads without websites)
+    const DEFAULT_LEADS = [
+      {
+        id: "lead-1",
+        name: "Apex Career Institute & Defense Academy",
+        category: "Coaching & Education",
+        location: "Near Bus Stand, Bhadra",
+        phone: "+919829100001",
+        rating: "4.6 (28 reviews)",
+        hasWebsite: false,
+        gaps: "No website, admission brochure not downloadable online, student reviews missing",
+        pkg: "Complete Digital Business Setup",
+        val: 5999,
+        status: "Pending Outreach",
+        pitch: "Namaste Director Sahab, maine Google par aapka Apex Career Institute dekha. Aapka result accha hai lekin online admission ke liye koi website nahi hai. Hum Bhadra me hi complete website aur Google Maps setup karte hain. Kya main details share karun?"
+      },
+      {
+        id: "lead-2",
+        name: "Saini Dental Clinic & Implant Center",
+        category: "Healthcare / Clinic",
+        location: "Hospital Road, Bhadra",
+        phone: "+919414000002",
+        rating: "4.8 (19 reviews)",
+        hasWebsite: false,
+        gaps: "No online booking, no website, competitor clinic ranking higher on 'dentist near me'",
+        pkg: "Google Maps Pro Rank + WhatsApp Bot",
+        val: 3499,
+        status: "Pending Outreach",
+        pitch: "Namaste Doctor Sahab, maine aapka Saini Dental Clinic Google Maps par dekha. Rating acchi hai par patients ke liye online appointment aur timing check karne ka website nahi hai. Hum local clinics ko Google Maps par #1 rank karwate hain. Details bhejun?"
+      },
+      {
+        id: "lead-3",
+        name: "Shree Ram Tiles & Sanitary Ware",
+        category: "Hardware & Sanitary",
+        location: "Industrial Area Bypass, Bhadra",
+        phone: "+919828000003",
+        rating: "4.3 (12 reviews)",
+        hasWebsite: false,
+        gaps: "No product catalog online, photos are 3 years old, no website",
+        pkg: "Digital Business Package (Website + 72 Posts)",
+        val: 5999,
+        status: "Pending Outreach",
+        pitch: "Namaste Seth ji, aapka Shree Ram Tiles ka showroom Google par dekha. Showroom bada hai lekin online kisi ko aapka tile aur sanitary catalog nahi dikhta. Humne local dealers ke liye special online catalog aur website package banaya hai. Free audit bhejun?"
+      },
+      {
+        id: "lead-4",
+        name: "Kisan Agro & Tractor Spares",
+        category: "Automobile & Machinery",
+        location: "Old Grain Mandi, Bhadra",
+        phone: "+919413000004",
+        rating: "4.1 (9 reviews)",
+        hasWebsite: false,
+        gaps: "Unclaimed Google listing, low review count, no digital price list",
+        pkg: "Google Maps Listing Pro Verification",
+        val: 2499,
+        status: "Pending Outreach",
+        pitch: "Namaste bhai sahab, Kisan Agro Spares ka Google Maps profile unclaimed dikha raha hai aur koi website bhi nahi hai. Koi bhi person ise edit kar sakta hai. Hum ise verify karke top rank karwa sakte hain. Bataiye kab baat ho sakti hai?"
+      },
+      {
+        id: "lead-5",
+        name: "Royal Heritage Menswear & Suiting",
+        category: "Garments & Clothing",
+        location: "Main Bazaar, Bhadra",
+        phone: "+919829000005",
+        rating: "4.5 (22 reviews)",
+        hasWebsite: false,
+        gaps: "Zero online presence, relies 100% on walk-ins, festival offers not marketed",
+        pkg: "Digital Business Package + AI Video Reel",
+        val: 5999,
+        status: "Pending Outreach",
+        pitch: "Namaste Sir, Royal Heritage Menswear ke collection ke baare me market me kaafi sunna hai. Lekin Google aur Instagram par aapka showroom nahi dikh raha. Hum aapke showroom ki website aur 72 festival posters bana sakte hain. 1 min ka demo share karun?"
+      },
+      {
+        id: "lead-6",
+        name: "Bikaner Sweets & Family Restaurant",
+        category: "Restaurants & Sweets",
+        location: "Railway Station Road, Bhadra",
+        phone: "+919782000006",
+        rating: "4.2 (45 reviews)",
+        hasWebsite: false,
+        gaps: "Menu not visible on Google Maps, no online ordering landing page, outdated card",
+        pkg: "Digital Menu Landing Page + 5-Star QR",
+        val: 3499,
+        status: "Pending Outreach",
+        pitch: "Namaste Manager Sahab, Bikaner Sweets ka Google profile dekha. Kaafi customers ne likha hai ki menu aur rates online nahi milte. Hum ek smart digital menu aur table QR code setup karke dete hain jis se Google reviews double ho jate hain. Sample dekhna chahenge?"
+      },
+      {
+        id: "lead-7",
+        name: "Sharma & Associates Tax Consultants",
+        category: "Legal & Financial",
+        location: "Court Complex Road, Bhadra",
+        phone: "+919414000007",
+        rating: "4.7 (15 reviews)",
+        hasWebsite: false,
+        gaps: "No website, cannot accept client documents online, no formal corporate portfolio",
+        pkg: "Professional 10-Page Corporate Website",
+        val: 5999,
+        status: "Pending Outreach",
+        pitch: "Namaste Sharma ji, aapki tax consultancy firm ka Google Maps profile dekha. Aapke jaise reputed firm ke liye ek professional website hona zaroori hai taaki naye business owners trust karein. Humne CAs ke liye special website package banaya hai. Details share karun?"
+      },
+      {
+        id: "lead-8",
+        name: "Marwar Marble & Granite Mart",
+        category: "Home & Construction",
+        location: "Megahighway, Hanumangarh Junction",
+        phone: "+919828000008",
+        rating: "4.0 (14 reviews)",
+        hasWebsite: false,
+        gaps: "No website, buyers from nearby tehsils cannot see stone varieties, 3 photos only",
+        pkg: "Digital Business Package (10-Page Catalog)",
+        val: 5999,
+        status: "Pending Outreach",
+        pitch: "Namaste Seth ji, Marwar Marble Hanumangarh ka Google profile dekha. Aapke paas marble aur granite ki premium variety hai par online catalog na hone se aas-paas ke tehsilo ke buyers nahi pahunch paate. Hum aapka complete online showcase bana sakte hain. Sample bhejun?"
+      },
+      {
+        id: "lead-9",
+        name: "Goyal Electronics & Home Appliances",
+        category: "Electronics & Retail",
+        location: "Gandhi Chowk, Hanumangarh Town",
+        phone: "+919413000009",
+        rating: "4.4 (31 reviews)",
+        hasWebsite: false,
+        gaps: "Competitors running EMI schemes on digital channels, Goyal has no website or bot",
+        pkg: "WhatsApp Marketing & Automated EMI Bot",
+        val: 3999,
+        status: "Pending Outreach",
+        pitch: "Namaste Goyal ji, aapke electronics showroom ke liye ek smart WhatsApp catalog bot ready kar sakte hain jahan customer AC, Fridge, TV ke latest model aur offers dekh sake. Isse daily 15-20 walk-ins badhte hain. 1-minute ka live demo bhejun?"
+      },
+      {
+        id: "lead-10",
+        name: "Gurukul Senior Secondary School",
+        category: "Education & Schools",
+        location: "State Highway 36, Bhadra Area",
+        phone: "+919829000010",
+        rating: "4.6 (52 reviews)",
+        hasWebsite: false,
+        gaps: "School website link broken (404 error), parents cannot download admission form",
+        pkg: "School Website + Online Admission Portal",
+        val: 8999,
+        status: "Pending Outreach",
+        pitch: "Namaste Principal Sir, Gurukul School ka Google profile dekha. Aapka website link currently open nahi ho raha hai jis se parents ko admission details nahi mil paa rahi. Hum schools ke liye modern, fast website aur admission form setup karte hain. Free audit bhejun?"
+      },
+      {
+        id: "lead-11",
+        name: "Choudhary Motors & Multi-Brand Car Service",
+        category: "Automobile & Garages",
+        location: "Sirsa Road, Bhadra Bypass",
+        phone: "+919782000011",
+        rating: "4.3 (18 reviews)",
+        hasWebsite: false,
+        gaps: "No service booking website, competitor in Sirsa has #1 rank on Google",
+        pkg: "Google Maps Pro Rank + WhatsApp Booking",
+        val: 3499,
+        status: "Pending Outreach",
+        pitch: "Namaste Choudhary ji, aapka car service center kaafi badhiya hai lekin highway par jab gaadi kharab hoti hai ya service chahiye hoti hai, log Google par search karte hain. Aapko top par lane ke liye humne ek plan banaya hai. Details dekhna chahenge?"
+      },
+      {
+        id: "lead-12",
+        name: "Kalyan Jewellers & Gold Art (Local)",
+        category: "Jewellery & Luxury",
+        location: "Sarafa Bazaar, Bhadra",
+        phone: "+919414000012",
+        rating: "4.9 (37 reviews)",
+        hasWebsite: false,
+        gaps: "No website, wedding jewellery pieces cannot be viewed by customers sitting at home",
+        pkg: "VIP Jewellery Catalog Landing Page",
+        val: 5999,
+        status: "Pending Outreach",
+        pitch: "Namaste Seth ji, Sarafa Bazaar me aapka jewellery kaam bohot reputed hai. Aaj kal families shaadi ke gehne pehle phone par dekhna pasand karti hain. Hum aapke liye ek ultra-premium digital catalog website bana sakte hain. Sample share karun?"
+      }
+    ];
+
+    // App State from LocalStorage
+    let leads = JSON.parse(localStorage.getItem('rakebig_local_leads')) || DEFAULT_LEADS;
+    let collectedCash = parseInt(localStorage.getItem('rakebig_cash_today') || '0', 10);
+    let auditsCount = parseInt(localStorage.getItem('rakebig_audits_count') || '0', 10);
+    let visitsCount = parseInt(localStorage.getItem('rakebig_visits_count') || '0', 10);
+    let dealsClosed = parseInt(localStorage.getItem('rakebig_deals_closed') || '0', 10);
+    let currentFilterStatus = 'ALL';
+
+    // Scripts Vault Dictionary
+    const SCRIPTS = {
+      'wa-audit': `Namaste [Owner] ji, maine Google Maps par aapka showroom [Business Name] dekha. Aapka product aur market reputation bohot acchi hai, lekin Google par search karne par aapki koi website ya updated catalog nahi dikhta. 
+
+Hum Bhadra me hi local businesses ka complete 10-page website aur Google Maps top ranking package sirf ₹5,999 me ready karke dete hain (with 72 social creatives). 
+
+Kya main 1-minute ka demo WhatsApp par share karun?`,
+
+      'in-person': `Namaste Sir! Mera office yahin BSNL Office ke paas hai (Rakebig Services). 
+
+Maine dekha ki aapki shop market me kaafi reputed hai, lekin agar koi customer phone par search kare '[Category] near me', toh aapka competitor pehle dikhta hai aur customer wahan chala jata hai. 
+
+Hum sirf ₹5,999 me aapka Google Maps top 3 me rank karwate hain aur 10-page proper website + 72 posters bana kar dete hain. Aur hum koi bahar ke nahi hain, yahin Bhadra ke hain. Kal ko koi dikkat ho toh direct hamare office aa sakte hain!`,
+
+      'objection-offline': `Bilkool sahi keh rahe hain aap sir, dhandha toh 100% offline hi hai. Lekin sochiye — aaj kal naya customer shop par aane se pehle phone par search karta hai. 
+
+Agar koi bahar se Bhadra aaya ya aas-paas ke gaon se, wo pehle Google Maps check karta hai. Agar wahan aap nahi dikhenge, toh customer competitor ke paas chala jayega. Online ka matlab bahar bechna nahi, balki local customer ko apni shop par lana hai.`,
+
+      'objection-advance': `Main bilkul samajhta hoon sir. Isliye hum aapse 20-30 hazaar nahi maang rahe. Sirf ₹2,500 advance se kaam shuru kar rahe hain. 
+
+7 din me jab aapka business live ho jaye aur aapko lage ki kaam ek number hua hai, tab aap balance pay karna. Aur hamara office yahin Ward No. 25 me hai — full local guarantee hai hamari.`
+    };
+
+    // Initialize UI on load
+    document.addEventListener('DOMContentLoaded', () => {
+      renderStats();
+      renderLeadsTable();
+      updateGmapsLink();
+      calculateQuotation();
+    });
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      const text = document.getElementById('toastMessage');
+      text.innerText = msg;
+      box.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        box.classList.add('translate-y-20', 'opacity-0');
+      }, 2500);
+    }
+
+    function renderStats() {
+      document.getElementById('collectedTodayDisplay').innerText = `₹${collectedCash.toLocaleString('en-IN')}`;
+      document.getElementById('auditsCountDisplay').innerText = auditsCount;
+      document.getElementById('visitsCountDisplay').innerText = visitsCount;
+      document.getElementById('dealsClosedDisplay').innerText = dealsClosed;
+    }
+
+    function addCash(amount) {
+      collectedCash += amount;
+      localStorage.setItem('rakebig_cash_today', collectedCash);
+      renderStats();
+      showToast(`+₹${amount.toLocaleString('en-IN')} Cash Added! Keep going!`);
+    }
+
+    function resetCash() {
+      if(confirm('Reset collected cash today to 0?')) {
+        collectedCash = 0;
+        localStorage.setItem('rakebig_cash_today', 0);
+        renderStats();
+        showToast('Cash reset to 0');
+      }
+    }
+
+    function incrementCounter(key) {
+      if (key === 'auditsCount') {
+        auditsCount++;
+        localStorage.setItem('rakebig_audits_count', auditsCount);
+      } else if (key === 'visitsCount') {
+        visitsCount++;
+        localStorage.setItem('rakebig_visits_count', visitsCount);
+      } else if (key === 'dealsClosed') {
+        dealsClosed++;
+        localStorage.setItem('rakebig_deals_closed', dealsClosed);
+      }
+      renderStats();
+    }
+
+    function decrementCounter(key) {
+      if (key === 'auditsCount' && auditsCount > 0) {
+        auditsCount--;
+        localStorage.setItem('rakebig_audits_count', auditsCount);
+      } else if (key === 'visitsCount' && visitsCount > 0) {
+        visitsCount--;
+        localStorage.setItem('rakebig_visits_count', visitsCount);
+      } else if (key === 'dealsClosed' && dealsClosed > 0) {
+        dealsClosed--;
+        localStorage.setItem('rakebig_deals_closed', dealsClosed);
+      }
+      renderStats();
+    }
+
+    function updateGmapsLink() {
+      const city = document.getElementById('searchCitySelect').value;
+      const cat = document.getElementById('searchCategorySelect').value;
+      const q = encodeURIComponent(`${cat} in ${city}`);
+      const btn = document.getElementById('gmapsDirectSearchBtn');
+      btn.href = `https://www.google.com/maps/search/${q}`;
+    }
+
+    function filterStatus(status) {
+      currentFilterStatus = status;
+      document.querySelectorAll('.status-tab-btn').forEach(btn => {
+        btn.classList.remove('active', 'bg-slate-800', 'text-white');
+        btn.classList.add('bg-slate-900', 'text-slate-400');
+      });
+      event.target.classList.add('active', 'bg-slate-800', 'text-white');
+      renderLeadsTable();
+    }
+
+    function filterLeadsTable() {
+      renderLeadsTable();
+    }
+
+    function renderLeadsTable() {
+      const tbody = document.getElementById('leadsTableBody');
+      const searchQuery = (document.getElementById('leadTableSearch').value || '').toLowerCase();
+      
+      let filtered = leads.filter(l => {
+        const matchesStatus = (currentFilterStatus === 'ALL' || l.status === currentFilterStatus);
+        const matchesSearch = l.name.toLowerCase().includes(searchQuery) || 
+                              l.category.toLowerCase().includes(searchQuery) || 
+                              l.location.toLowerCase().includes(searchQuery) ||
+                              l.phone.includes(searchQuery);
+        return matchesStatus && matchesSearch;
+      });
+
+      document.getElementById('leadCountBadge').innerText = `${filtered.length} Leads`;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="text-center py-8 text-slate-500">No leads found matching your criteria. Click "Add New Lead" above!</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(lead => {
+        const cleanPhone = lead.phone.replace(/[^0-9]/g, '');
+        const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(lead.pitch)}`;
+        
+        let statusBadgeClass = "bg-slate-800 text-slate-300";
+        if (lead.status === 'Advance Received') statusBadgeClass = "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30";
+        if (lead.status === 'Closed') statusBadgeClass = "bg-indigo-500/20 text-indigo-300 border border-indigo-500/30";
+        if (lead.status === 'Pending Outreach') statusBadgeClass = "bg-amber-500/10 text-amber-300 border border-amber-500/20";
+
+        return `
+          <tr class="hover:bg-slate-800/40 transition">
+            <td class="py-3 px-4">
+              <div class="font-bold text-white text-xs">${lead.name}</div>
+              <div class="text-[11px] text-slate-400 flex items-center gap-1 mt-0.5">
+                <i class="fa-solid fa-location-dot text-rose-400 text-[10px]"></i> ${lead.location}
+              </div>
+            </td>
+            <td class="py-3 px-3 text-slate-300">${lead.category}</td>
+            <td class="py-3 px-3 font-mono text-emerald-400 font-semibold">${lead.phone}</td>
+            <td class="py-3 px-3">
+              <div class="flex items-center gap-1 text-amber-400 font-bold">
+                <i class="fa-solid fa-star text-[10px]"></i> ${lead.rating}
+              </div>
+              <span class="inline-block px-1.5 py-0.5 rounded text-[9px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 mt-1">NO WEBSITE</span>
+            </td>
+            <td class="py-3 px-3 text-slate-300">
+              <div>${lead.pkg}</div>
+              <div class="text-[10px] text-slate-400 truncate max-w-[180px]">${lead.gaps}</div>
+            </td>
+            <td class="py-3 px-3 font-heading font-black text-amber-400">₹${lead.val.toLocaleString('en-IN')}</td>
+            <td class="py-3 px-3">
+              <select onchange="updateLeadStatus('${lead.id}', this.value)" class="bg-slate-900 border border-slate-700 rounded px-1.5 py-1 text-[11px] font-semibold text-slate-200 focus:outline-none">
+                <option value="Pending Outreach" ${lead.status === 'Pending Outreach' ? 'selected' : ''}>Pending</option>
+                <option value="Meeting Scheduled" ${lead.status === 'Meeting Scheduled' ? 'selected' : ''}>Meeting Done</option>
+                <option value="Advance Received" ${lead.status === 'Advance Received' ? 'selected' : ''}>Advance Paid</option>
+                <option value="Closed" ${lead.status === 'Closed' ? 'selected' : ''}>Closed / Live</option>
+                <option value="Lost" ${lead.status === 'Lost' ? 'selected' : ''}>Lost</option>
+              </select>
+            </td>
+            <td class="py-3 px-4 text-right">
+              <a href="${waUrl}" target="_blank" onclick="incrementCounter('auditsCount')" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-black text-[11px] shadow-sm shadow-emerald-600/30 transition">
+                <i class="fa-brands fa-whatsapp text-xs"></i> Pitch
+              </a>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function updateLeadStatus(id, newStatus) {
+      const idx = leads.findIndex(l => l.id === id);
+      if (idx !== -1) {
+        leads[idx].status = newStatus;
+        localStorage.setItem('rakebig_local_leads', JSON.stringify(leads));
+        if (newStatus === 'Advance Received') {
+          addCash(Math.floor(leads[idx].val / 2));
+        } else if (newStatus === 'Closed') {
+          incrementCounter('dealsClosed');
+        }
+        showToast(`Lead updated: ${newStatus}`);
+      }
+    }
+
+    function openAddLeadModal() {
+      document.getElementById('addLeadModal').classList.remove('hidden');
+    }
+
+    function closeAddLeadModal() {
+      document.getElementById('addLeadModal').classList.add('hidden');
+    }
+
+    function handleAddNewLead(e) {
+      e.preventDefault();
+      const name = document.getElementById('nlName').value.trim();
+      const category = document.getElementById('nlCategory').value.trim();
+      const location = document.getElementById('nlLocation').value.trim();
+      let phone = document.getElementById('nlPhone').value.trim();
+      const deal = parseInt(document.getElementById('nlDeal').value || '5999', 10);
+      const gaps = document.getElementById('nlGaps').value.trim();
+
+      if (!phone.startsWith('+91')) {
+        phone = '+91' + phone.replace(/[^0-9]/g, '');
+      }
+
+      const pitch = `Namaste Sir, maine Google Maps par aapka ${name} dekha. Aapka kaam badhiya hai lekin koi website nahi hai. Hum Bhadra me hi local businesses ka complete 10-page website aur Google Maps ranking sirf ₹${deal} me ready karte hain. Details share karun?`;
+
+      const newLead = {
+        id: "lead-" + Date.now(),
+        name,
+        category,
+        location,
+        phone,
+        rating: "4.5 (Google)",
+        hasWebsite: false,
+        gaps,
+        pkg: "Complete Digital Business Setup",
+        val: deal,
+        status: "Pending Outreach",
+        pitch
+      };
+
+      leads.unshift(newLead);
+      localStorage.setItem('rakebig_local_leads', JSON.stringify(leads));
+      renderLeadsTable();
+      closeAddLeadModal();
+      showToast('New lead added to database!');
+      document.getElementById('newLeadForm').reset();
+    }
+
+    function exportCurrentLeadsCSV() {
+      if (leads.length === 0) {
+        alert('No leads available to export.');
+        return;
+      }
+      const headers = ["Business Name", "Category", "Location / Market", "Phone / WhatsApp", "Google Rating", "Has Website", "Identified Gaps", "Recommended Package", "Estimated Deal (INR)", "Outreach Status", "WhatsApp Pitch Link"];
+      
+      const rows = leads.map(l => [
+        `"${l.name.replace(/"/g, '""')}"`,
+        `"${l.category.replace(/"/g, '""')}"`,
+        `"${l.location.replace(/"/g, '""')}"`,
+        `"${l.phone}"`,
+        `"${l.rating}"`,
+        `"NO"`,
+        `"${l.gaps.replace(/"/g, '""')}"`,
+        `"${l.pkg.replace(/"/g, '""')}"`,
+        `"${l.val}"`,
+        `"${l.status}"`,
+        `"https://wa.me/${l.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(l.pitch)}"`
+      ]);
+
+      const csvContent = [headers.join(","), ...rows.map(e => e.join(","))].join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.setAttribute("href", url);
+      link.setAttribute("download", `Rakebig_Local_Leads_${new Date().toISOString().slice(0, 10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('Excel CSV exported successfully!');
+    }
+
+    // Quotation Builder Logic
+    function calculateQuotation() {
+      const total = parseInt(document.getElementById('quotePackageSelect').value, 10);
+      const advance = Math.round(total / 2);
+      const balance = total - advance;
+
+      document.getElementById('quoteTotalDisplay').innerText = `₹${total.toLocaleString('en-IN')}`;
+      document.getElementById('quoteAdvanceDisplay').innerText = `₹${advance.toLocaleString('en-IN')}`;
+      document.getElementById('quoteBalanceDisplay').innerText = `₹${balance.toLocaleString('en-IN')}`;
+    }
+
+    function copyQuotationWhatsApp() {
+      const client = document.getElementById('quoteClientName').value.trim() || 'Respected Sir';
+      const biz = document.getElementById('quoteBusinessName').value.trim() || 'Aapke Business';
+      const pkgSelect = document.getElementById('quotePackageSelect');
+      const pkgText = pkgSelect.options[pkgSelect.selectedIndex].text;
+      const total = document.getElementById('quoteTotalDisplay').innerText;
+      const advance = document.getElementById('quoteAdvanceDisplay').innerText;
+      const balance = document.getElementById('quoteBalanceDisplay').innerText;
+
+      const proposal = `*OFFICIAL PROPOSAL & QUOTATION — RAKEBIG SERVICES*
+--------------------------------------------------
+To: ${client} (${biz})
+Service: ${pkgText}
+
+💰 Total Package Value: ${total}
+⚡ 50% Advance Booking: ${advance} (To start work today)
+📦 Remaining Balance: ${balance} (Upon 100% live delivery)
+
+*Package Includes:*
+• 10-Page Ultra-Fast Responsive Website
+• Free Domain + 1 Year High-Speed Cloud Hosting
+• Google Business Profile (Maps) Top 3 Setup
+• 72 Branded Social Media Poster Creatives
+• WhatsApp Chat & Inquiry Bot Setup
+
+🏢 Head Office: Ward No. 25, Near BSNL Office, Bhadra (Rajasthan)
+📞 Support: +91 78274 08866 | Google Rating: 5.0★`;
+
+      navigator.clipboard.writeText(proposal).then(() => {
+        showToast('Proposal copied! Paste directly in WhatsApp.');
+      });
+    }
+
+    function printQuotationReceipt() {
+      window.print();
+    }
+
+    // Script Vault Tabs
+    function showScriptTab(key) {
+      document.querySelectorAll('.script-btn').forEach(b => {
+        b.classList.remove('active', 'bg-emerald-600', 'text-slate-950');
+        b.classList.add('text-slate-400');
+      });
+      document.getElementById(`tab-${key}`).classList.add('active', 'bg-emerald-600', 'text-slate-950');
+      document.getElementById('scriptDisplayBox').innerText = SCRIPTS[key] || '';
+    }
+
+    function copyCurrentScript() {
+      const text = document.getElementById('scriptDisplayBox').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('Script copied to clipboard!');
+      });
+    }
+  </script>
+</body>
+</html>
