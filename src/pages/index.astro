@@ -458,12 +458,15 @@ const trustedCells = [3, 0, 4, 1, 2, 2, 4, 0, 3, 1].map((i) => baseLogos[i]);
           <p class="mcp-sell__sub">
             Already use Claude, ChatGPT, or Cursor? Connect it to your Rakebig
             seller account and manage gigs, orders, and listings by typing or
-            talking — no dashboard needed.
+            talking — no dashboard needed. AI can even write your gig titles,
+            descriptions, and images for you.
           </p>
           <ul class="mcp-sell__caps">
+            <li>AI writes gig titles, descriptions &amp; images</li>
             <li>Create &amp; update gigs and services</li>
             <li>Track orders from paid to completed</li>
             <li>Read-only or full access — your choice</li>
+            <li>Works in the dashboard or via MCP chat</li>
             <li>Turn access off anytime</li>
           </ul>
           <div class="mcp-sell__actions">
@@ -473,21 +476,38 @@ const trustedCells = [3, 0, 4, 1, 2, 2, 4, 0, 3, 1].map((i) => baseLogos[i]);
             <a href="/gigs#seller-mcp" class="mcp-sell__link">See how it works on the marketplace →</a>
           </div>
         </div>
-        <div class="mcp-sell__terminal" aria-label="MCP seller demo">
-          <div class="mcp-sell__terminal-bar">
-            <span></span><span></span><span></span>
-            <em>claude desktop — MCP: rakebig-seller</em>
+        <div class="mcp-sell__chat" aria-label="MCP chat widget demo">
+          <div class="mcp-sell__chat-head">
+            <span class="mcp-sell__chat-avatar">R</span>
+            <div class="mcp-sell__chat-who">
+              <strong>Rakebig Seller Assistant</strong>
+              <span><i></i>online · powered by MCP</span>
+            </div>
           </div>
-          <pre class="mcp-sell__terminal-body"><code><span class="mcp-sell__t-dim">you&gt;</span> list my pending orders
-<span class="mcp-sell__t-mcp">MCP → rakebig/list_orders &#123;"status":"pending"&#125;</span>
-<span class="mcp-sell__t-dim">seller&gt;</span> 3 orders · $1,240 pending
-
-<span class="mcp-sell__t-dim">you&gt;</span> create a gig: "Perfex CRM Setup"
-              $299 · 3-day delivery
-<span class="mcp-sell__t-mcp">MCP → rakebig/create_gig ✓ slug: perfex-crm-setup-a1b2c3</span>
-
-<span class="mcp-sell__t-dim">you&gt;</span> mark order #1042 delivered
-<span class="mcp-sell__t-mcp">MCP → rakebig/update_order_status ✓</span></code></pre>
+          <div class="mcp-sell__chat-body">
+            <div class="mcp-sell__msg mcp-sell__msg--user">
+              Show my pending orders
+            </div>
+            <div class="mcp-sell__msg mcp-sell__msg--ai">
+              You have <strong>3 pending orders</strong> — $1,240 total. The oldest has been waiting 2 days.
+            </div>
+            <div class="mcp-sell__msg mcp-sell__msg--user">
+              Create a gig: "Perfex CRM Setup" — $299, 3-day delivery
+            </div>
+            <div class="mcp-sell__msg mcp-sell__msg--ai">
+              Done — gig <code>perfex-crm-setup-a1b2c3</code> created as a draft. Say "publish it" when you're ready.
+            </div>
+            <div class="mcp-sell__msg mcp-sell__msg--user">
+              Mark order #1042 as delivered
+            </div>
+            <div class="mcp-sell__msg mcp-sell__msg--ai">
+              Order #1042 is now <strong>delivered</strong>. The buyer has been notified.
+            </div>
+          </div>
+          <div class="mcp-sell__chat-input">
+            <span>Message your seller assistant…</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </div>
         </div>
       </div>
     </section>
@@ -1196,47 +1216,81 @@ const trustedCells = [3, 0, 4, 1, 2, 2, 4, 0, 3, 1].map((i) => baseLogos[i]);
   .mcp-sell__link:hover {
     text-decoration: underline;
   }
-  .mcp-sell__terminal {
-    background: #161b22;
-    border: 1px solid #30363d;
-    border-radius: 12px;
+  .mcp-sell__chat {
+    background: #f4f6f9;
+    border-radius: 14px;
     overflow: hidden;
     box-shadow: 0 24px 60px rgba(12, 14, 28, 0.18);
+    display: flex;
+    flex-direction: column;
   }
-  .mcp-sell__terminal-bar {
+  .mcp-sell__chat-head {
     display: flex;
     align-items: center;
-    gap: 6px;
-    padding: 12px 16px;
-    background: #21262d;
-    border-bottom: 1px solid #30363d;
+    gap: 12px;
+    padding: 14px 16px;
+    background: #ffffff;
+    border-bottom: 1px solid #e4e7ec;
   }
-  .mcp-sell__terminal-bar span {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #ff5f57;
+  .mcp-sell__chat-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--color-blue);
+    color: #ffffff;
+    font-weight: 800; font-size: 0.95rem;
+    display: inline-flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
   }
-  .mcp-sell__terminal-bar span:nth-child(2) { background: #febc2e; }
-  .mcp-sell__terminal-bar span:nth-child(3) { background: #28c840; }
-  .mcp-sell__terminal-bar em {
-    font-style: normal;
-    font-size: 0.72rem;
-    color: #8b949e;
-    margin-left: 10px;
+  .mcp-sell__chat-who { display: flex; flex-direction: column; line-height: 1.3; }
+  .mcp-sell__chat-who strong { font-size: 0.85rem; color: var(--color-ink); }
+  .mcp-sell__chat-who span {
+    font-size: 0.72rem; color: #7a7d85;
+    display: inline-flex; align-items: center; gap: 5px;
   }
-  .mcp-sell__terminal-body {
-    margin: 0;
-    padding: 20px;
+  .mcp-sell__chat-who i {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #1dbf73; display: inline-block;
+  }
+  .mcp-sell__chat-body {
+    padding: 18px 16px;
+    display: flex; flex-direction: column; gap: 10px;
+    background: #eef1f5;
+  }
+  .mcp-sell__msg {
+    max-width: 82%;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+  .mcp-sell__msg--user {
+    align-self: flex-end;
+    background: var(--color-blue);
+    color: #ffffff;
+    border-bottom-right-radius: 4px;
+  }
+  .mcp-sell__msg--ai {
+    align-self: flex-start;
+    background: #ffffff;
+    color: #2b2d31;
+    border: 1px solid #e4e7ec;
+    border-bottom-left-radius: 4px;
+  }
+  .mcp-sell__msg--ai strong { color: #136f47; }
+  .mcp-sell__msg--ai code {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.78rem;
-    line-height: 1.75;
-    color: #c9d1d9;
-    overflow-x: auto;
-    white-space: pre;
+    font-size: 0.74rem;
+    background: #eef1f5;
+    padding: 1px 5px;
+    border-radius: 4px;
   }
-  .mcp-sell__t-dim { color: #8b949e; }
-  .mcp-sell__t-mcp { color: #7dd3a8; }
+  .mcp-sell__chat-input {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 12px 14px;
+    background: #ffffff;
+    border-top: 1px solid #e4e7ec;
+  }
+  .mcp-sell__chat-input span { font-size: 0.8rem; color: #9aa0a8; }
+  .mcp-sell__chat-input svg { width: 18px; height: 18px; color: var(--color-blue); flex-shrink: 0; }
 
   @media (max-width: 900px) {
     .mcp-sell { padding: 64px 0; }

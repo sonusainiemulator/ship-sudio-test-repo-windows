@@ -6,6 +6,30 @@ import LaunchChecklistModal from "../../components/LaunchChecklistModal.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
 import { GIGS_CATALOG, GIG_CATEGORIES } from "../../data/gigs";
 import { SITE_NAME, SITE_URL, SUPPORT_PHONE, BOOK_CONSULTATION_URL } from "../../consts";
+import { createServerSupabase } from "../../lib/supabase.server";
+
+export const prerender = false;
+
+const serverSupabase = createServerSupabase();
+const { data: liveGigs } = serverSupabase
+  ? await serverSupabase
+      .from("gigs")
+      .select("id, title, slug, description, price_cents, currency, delivery_days, images, packages, profiles!gigs_seller_id_fkey(display_name, username, avatar_url)")
+      .eq("status", "active")
+      .order("created_at", { ascending: false })
+      .limit(24)
+  : { data: [] as any[] };
+
+function liveFromPrice(gig: any) {
+  const pkgs = Array.isArray(gig.packages) ? gig.packages : [];
+  const prices = pkgs.map((p: any) => p.price_cents ?? 0).filter((n: number) => n > 0);
+  const cents = prices.length ? Math.min(...prices) : gig.price_cents ?? 0;
+  try {
+    return new Intl.NumberFormat("en-US", { style: "currency", currency: gig.currency || "USD", maximumFractionDigits: 0 }).format(cents / 100);
+  } catch {
+    return `${(cents / 100).toFixed(0)} ${gig.currency}`;
+  }
+}
 
 const pageTitle = `Gigs Marketplace — Buy Verified AI & Software Services | ${SITE_NAME}`;
 const pageDescription =
@@ -150,6 +174,43 @@ const pageDescription =
         ))}
       </div>
 
+      <!-- Live freelancer marketplace gigs -->
+      {liveGigs && liveGigs.length > 0 && (
+        <section class="live-gigs" id="live-gigs">
+          <div class="live-gigs__head">
+            <div>
+              <span class="live-gigs__eyebrow">FREELANCER NETWORK</span>
+              <h2>Fresh gigs from independent sellers</h2>
+              <p>Listed directly by freelancers on Rakebig — pay securely via Razorpay.</p>
+            </div>
+            <a class="live-gigs__sell" href="/dashboard/gigs/new">Sell on Rakebig →</a>
+          </div>
+          <div class="live-gigs__grid">
+            {liveGigs.map((gig: any) => {
+              const seller = Array.isArray(gig.profiles) ? gig.profiles[0] : gig.profiles;
+              const thumb = Array.isArray(gig.images) && gig.images.length ? gig.images[0] : null;
+              return (
+                <a class="live-gig-card" href={`/gigs/live/${gig.slug}`}>
+                  {thumb
+                    ? <img class="live-gig-card__img" src={thumb} alt="" loading="lazy" />
+                    : <div class="live-gig-card__img live-gig-card__img--placeholder">{gig.title.slice(0, 1)}</div>}
+                  <div class="live-gig-card__body">
+                    <h3>{gig.title}</h3>
+                    <div class="live-gig-card__meta">
+                      <span>{seller?.display_name ?? seller?.username ?? "Seller"}</span>
+                      {gig.delivery_days && <span>· {gig.delivery_days}d delivery</span>}
+                    </div>
+                    <div class="live-gig-card__foot">
+                      <strong>from {liveFromPrice(gig)}</strong>
+                    </div>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
       <!-- Seller MCP Feature -->
       <section class="gigs-mcp" id="seller-mcp">
         <div class="gigs-mcp__inner">
@@ -159,7 +220,8 @@ const pageDescription =
             <p>
               Already use Claude, ChatGPT, or Cursor? Connect it to your Rakebig
               seller account and run your whole storefront by typing or talking —
-              no dashboard needed.
+              no dashboard needed. Let AI write your gig titles, descriptions, and
+              images, then publish straight from the chat.
             </p>
 
             <ol class="gigs-mcp__steps">
@@ -188,29 +250,46 @@ const pageDescription =
             </a>
           </div>
 
-          <div class="gigs-mcp__demo" aria-label="MCP integration demo">
-            <div class="gigs-mcp__terminal">
-              <div class="gigs-mcp__terminal-bar">
-                <span></span><span></span><span></span>
-                <em>claude desktop — MCP: rakebig-seller</em>
+          <div class="gigs-mcp__demo" aria-label="MCP chat widget demo">
+            <div class="gigs-mcp__chat">
+              <div class="gigs-mcp__chat-head">
+                <span class="gigs-mcp__chat-avatar">R</span>
+                <div class="gigs-mcp__chat-who">
+                  <strong>Rakebig Seller Assistant</strong>
+                  <span><i></i>online · powered by MCP</span>
+                </div>
               </div>
-              <pre class="gigs-mcp__terminal-body"><code><span class="gigs-mcp__t-dim">you&gt;</span> list my pending orders
-<span class="gigs-mcp__t-mcp">MCP → rakebig/list_orders &#123;"status":"pending"&#125;</span>
-<span class="gigs-mcp__t-dim">seller&gt;</span> 3 orders · $1,240 pending
-
-<span class="gigs-mcp__t-dim">you&gt;</span> create a gig: "Perfex CRM Setup"
-              $299 · 3-day delivery
-<span class="gigs-mcp__t-mcp">MCP → rakebig/create_gig ✓ slug: perfex-crm-setup-a1b2c3</span>
-
-<span class="gigs-mcp__t-dim">you&gt;</span> mark order #1042 delivered
-<span class="gigs-mcp__t-mcp">MCP → rakebig/update_order_status ✓</span></code></pre>
+              <div class="gigs-mcp__chat-body">
+                <div class="gigs-mcp__msg gigs-mcp__msg--user">
+                  Show my pending orders
+                </div>
+                <div class="gigs-mcp__msg gigs-mcp__msg--ai">
+                  You have <strong>3 pending orders</strong> — $1,240 total. The oldest has been waiting 2 days.
+                </div>
+                <div class="gigs-mcp__msg gigs-mcp__msg--user">
+                  Create a gig: "Perfex CRM Setup" — $299, 3-day delivery
+                </div>
+                <div class="gigs-mcp__msg gigs-mcp__msg--ai">
+                  Done — gig <code>perfex-crm-setup-a1b2c3</code> created as a draft. Say "publish it" when you're ready.
+                </div>
+                <div class="gigs-mcp__msg gigs-mcp__msg--user">
+                  Mark order #1042 as delivered
+                </div>
+                <div class="gigs-mcp__msg gigs-mcp__msg--ai">
+                  Order #1042 is now <strong>delivered</strong>. The buyer has been notified.
+                </div>
+              </div>
+              <div class="gigs-mcp__chat-input">
+                <span>Message your seller assistant…</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </div>
             </div>
 
             <div class="gigs-mcp__tools">
               <span class="gigs-mcp__tools-title">What your AI can manage</span>
               <div class="gigs-mcp__tools-grid">
                 <div><strong>Account</strong><span>Profile &amp; revenue summary</span></div>
-                <div><strong>Gigs</strong><span>Create, update &amp; price offers</span></div>
+                <div><strong>Gigs</strong><span>AI writes titles, descriptions &amp; images</span></div>
                 <div><strong>Services</strong><span>Hourly, fixed &amp; retainer</span></div>
                 <div><strong>Listings</strong><span>Classifieds &amp; products</span></div>
                 <div><strong>Orders</strong><span>Statuses from pending → completed</span></div>
@@ -1216,52 +1295,126 @@ const pageDescription =
     min-width: 0;
   }
 
-  .gigs-mcp__terminal {
-    background: #161b22;
-    border: 1px solid #30363d;
-    border-radius: 10px;
+  .gigs-mcp__chat {
+    background: #f4f6f9;
+    border-radius: 14px;
     overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    display: flex;
+    flex-direction: column;
   }
 
-  .gigs-mcp__terminal-bar {
+  .gigs-mcp__chat-head {
     display: flex;
     align-items: center;
-    gap: 6px;
-    padding: 10px 14px;
-    background: #21262d;
-    border-bottom: 1px solid #30363d;
+    gap: 12px;
+    padding: 14px 16px;
+    background: #ffffff;
+    border-bottom: 1px solid #e4e7ec;
   }
 
-  .gigs-mcp__terminal-bar span {
-    width: 10px;
-    height: 10px;
+  .gigs-mcp__chat-avatar {
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
-    background: #ff5f57;
+    background: #1dbf73;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
   }
 
-  .gigs-mcp__terminal-bar span:nth-child(2) { background: #febc2e; }
-  .gigs-mcp__terminal-bar span:nth-child(3) { background: #28c840; }
+  .gigs-mcp__chat-who {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+  }
 
-  .gigs-mcp__terminal-bar em {
-    font-style: normal;
+  .gigs-mcp__chat-who strong {
+    font-size: 0.85rem;
+    color: #222325;
+  }
+
+  .gigs-mcp__chat-who span {
     font-size: 0.72rem;
-    color: #8b949e;
-    margin-left: 10px;
+    color: #7a7d85;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
   }
 
-  .gigs-mcp__terminal-body {
-    margin: 0;
-    padding: 16px;
+  .gigs-mcp__chat-who i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #1dbf73;
+    display: inline-block;
+  }
+
+  .gigs-mcp__chat-body {
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #eef1f5;
+  }
+
+  .gigs-mcp__msg {
+    max-width: 82%;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .gigs-mcp__msg--user {
+    align-self: flex-end;
+    background: #1dbf73;
+    color: #ffffff;
+    border-bottom-right-radius: 4px;
+  }
+
+  .gigs-mcp__msg--ai {
+    align-self: flex-start;
+    background: #ffffff;
+    color: #2b2d31;
+    border: 1px solid #e4e7ec;
+    border-bottom-left-radius: 4px;
+  }
+
+  .gigs-mcp__msg--ai strong { color: #136f47; }
+  .gigs-mcp__msg--ai code {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.76rem;
-    line-height: 1.7;
-    color: #c9d1d9;
-    overflow-x: auto;
-    white-space: pre;
+    font-size: 0.74rem;
+    background: #eef1f5;
+    padding: 1px 5px;
+    border-radius: 4px;
   }
 
-  .gigs-mcp__t-dim { color: #8b949e; }
-  .gigs-mcp__t-mcp { color: #7dd3a8; }
+  .gigs-mcp__chat-input {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    background: #ffffff;
+    border-top: 1px solid #e4e7ec;
+  }
+
+  .gigs-mcp__chat-input span {
+    font-size: 0.8rem;
+    color: #9aa0a8;
+  }
+
+  .gigs-mcp__chat-input svg {
+    width: 18px;
+    height: 18px;
+    color: #1dbf73;
+    flex-shrink: 0;
+  }
 
   .gigs-mcp__tools {
     background: rgba(255, 255, 255, 0.04);
@@ -1301,6 +1454,113 @@ const pageDescription =
     font-size: 0.72rem;
     color: #9aa3b2;
     line-height: 1.4;
+  }
+
+  /* Live freelancer gigs */
+  .live-gigs {
+    margin: 56px 0 24px;
+  }
+
+  .live-gigs__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .live-gigs__eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    color: #34d399;
+    font-weight: 700;
+  }
+
+  .live-gigs__head h2 {
+    font-size: 1.5rem;
+    margin: 4px 0;
+  }
+
+  .live-gigs__head p {
+    color: #9aa3b2;
+    font-size: 0.9rem;
+    margin: 0;
+  }
+
+  .live-gigs__sell {
+    white-space: nowrap;
+    color: #34d399;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .live-gigs__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+
+  .live-gig-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-surface, #0f1115);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 0.9rem;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .live-gig-card:hover {
+    border-color: rgba(52, 211, 153, 0.5);
+    transform: translateY(-2px);
+  }
+
+  .live-gig-card__img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    background: #1a1d24;
+  }
+
+  .live-gig-card__img--placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #34d399;
+  }
+
+  .live-gig-card__body {
+    padding: 0.9rem 1rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    flex: 1;
+  }
+
+  .live-gig-card__body h3 {
+    font-size: 0.92rem;
+    line-height: 1.35;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .live-gig-card__meta {
+    font-size: 0.78rem;
+    color: #9aa3b2;
+  }
+
+  .live-gig-card__foot {
+    margin-top: auto;
+    padding-top: 0.4rem;
+    font-size: 0.95rem;
   }
 
   @media (max-width: 900px) {
