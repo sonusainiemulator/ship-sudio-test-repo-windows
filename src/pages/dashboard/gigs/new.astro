@@ -1,0 +1,16 @@
+---
+import DashboardLayout from "../../../layouts/DashboardLayout.astro";
+import GigForm from "../../../components/GigForm.astro";
+---
+
+<DashboardLayout
+  title="New Gig — Rakebig"
+  description="List a new service gig on the Rakebig marketplace."
+>
+  <h1 class="dash-page__title">List a new gig</h1>
+  <GigForm />
+</DashboardLayout>
+
+<style>
+  .dash-page__title { font-size: 1.5rem; margin: 0 0 1.25rem; }
+</style>

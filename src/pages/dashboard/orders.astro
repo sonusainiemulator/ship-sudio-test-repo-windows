@@ -1,0 +1,110 @@
+---
+import DashboardLayout from "../../layouts/DashboardLayout.astro";
+---
+
+<DashboardLayout
+  title="Orders — Rakebig"
+  description="Orders you've sold and purchased."
+>
+  <h1 class="dash-page__title">Orders</h1>
+
+  <h2 class="dash-section__title">Sold <small>(as seller)</small></h2>
+  <div class="order-table" id="orders-sold"><p class="order-table__loading">Loading…</p></div>
+
+  <h2 class="dash-section__title">Purchased <small>(as buyer)</small></h2>
+  <div class="order-table" id="orders-bought"><p class="order-table__loading">Loading…</p></div>
+</DashboardLayout>
+
+<script>
+  import { supabase } from "../../lib/supabase";
+
+  const STATUS_LABEL: Record<string, string> = {
+    pending: "Pending payment", paid: "Paid", in_progress: "In progress",
+    delivered: "Delivered", completed: "Completed", cancelled: "Cancelled", refunded: "Refunded",
+  };
+
+  window.addEventListener("rakebig:auth", async (e) => {
+    const user = (e as CustomEvent).detail.user;
+    if (!supabase) return;
+
+    const [{ data: sold }, { data: bought }] = await Promise.all([
+      supabase.from("orders")
+        .select("id, amount_cents, currency, status, package_tier, buyer_name, buyer_email, created_at, gigs(title, slug), profiles!orders_seller_id_fkey(display_name)")
+        .eq("seller_id", user.id)
+        .order("created_at", { ascending: false }),
+      supabase.from("orders")
+        .select("id, amount_cents, currency, status, package_tier, created_at, gigs(title, slug)")
+        .eq("buyer_id", user.id)
+        .order("created_at", { ascending: false }),
+    ]);
+
+    render("orders-sold", sold ?? [], "sold");
+    render("orders-bought", bought ?? [], "bought");
+  });
+
+  function escapeHtml(s: unknown) {
+    return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
+  }
+  function money(cents: number, currency: string) {
+    try { return new Intl.NumberFormat("en-US", { style: "currency", currency: currency || "USD" }).format(cents / 100); }
+    catch { return `${(cents / 100).toFixed(2)} ${currency}`; }
+  }
+
+  function render(elId: string, orders: any[], kind: "sold" | "bought") {
+    const el = document.getElementById(elId)!;
+    if (!orders.length) {
+      el.innerHTML = `<p class="order-table__empty">No orders yet.</p>`;
+      return;
+    }
+    el.innerHTML = `
+      <table class="order-table__grid">
+        <thead><tr>
+          <th>${kind === "sold" ? "Buyer" : "Gig"}</th><th>Package</th><th>Amount</th><th>Status</th><th>Date</th>
+        </tr></thead>
+        <tbody>
+          ${orders.map((o) => {
+            const gig = Array.isArray(o.gigs) ? o.gigs[0] : o.gigs;
+            const gigTitle = gig?.title ?? "—";
+            const gigSlug = gig?.slug;
+            const who = kind === "sold"
+              ? (o.buyer_name || o.buyer_email || "—")
+              : gigSlug ? `<a href="/gigs/live/${escapeHtml(gigSlug)}">${escapeHtml(gigTitle)}</a>` : escapeHtml(gigTitle);
+            const date = o.created_at ? new Date(o.created_at).toLocaleDateString() : "—";
+            return `<tr>
+              <td>${who}</td>
+              <td>${escapeHtml(o.package_tier ?? "—")}</td>
+              <td>${money(o.amount_cents, o.currency)}</td>
+              <td><span class="order-status order-status--${o.status}">${STATUS_LABEL[o.status] ?? o.status}</span></td>
+              <td>${date}</td>
+            </tr>`;
+          }).join("")}
+        </tbody>
+      </table>`;
+  }
+</script>
+
+<style>
+  .dash-page__title { font-size: 1.5rem; margin: 0 0 1.25rem; }
+  .dash-section__title { font-size: 1.05rem; margin: 1.5rem 0 0.6rem; }
+  .dash-section__title small { color: var(--color-muted, #9aa3b2); font-weight: 400; }
+  .order-table {
+    background: var(--color-surface, #0f1115);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 0.75rem;
+    overflow: hidden;
+  }
+  .order-table__loading, .order-table__empty { padding: 1.25rem; color: var(--color-muted, #9aa3b2); }
+  .order-table__grid { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  .order-table__grid th {
+    text-align: left; padding: 0.7rem 1rem; font-size: 0.72rem; text-transform: uppercase;
+    letter-spacing: 0.04em; color: var(--color-muted, #9aa3b2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .order-table__grid td { padding: 0.75rem 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+  .order-table__grid a { color: #34d399; text-decoration: none; }
+  .order-status { font-size: 0.75rem; padding: 0.15rem 0.55rem; border-radius: 999px; border: 1px solid rgba(255,255,255,0.15); }
+  .order-status--paid, .order-status--in_progress, .order-status--delivered { color: #34d399; border-color: rgba(52,211,153,0.4); }
+  .order-status--pending { color: #fbbf24; border-color: rgba(251,191,36,0.4); }
+  .order-status--completed { color: #60a5fa; border-color: rgba(96,165,250,0.4); }
+  .order-status--cancelled, .order-status--refunded { color: #f87171; border-color: rgba(248,113,113,0.4); }
+</style>

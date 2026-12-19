@@ -1,0 +1,272 @@
+---
+import { GIG_CATEGORIES } from "../data/gigs";
+
+interface Props {
+  /** When set, the form loads and updates this gig instead of creating one. */
+  gigId?: string;
+}
+
+const { gigId } = Astro.props;
+const categories = GIG_CATEGORIES.filter((c) => c.id !== "all");
+---
+
+<form class="gig-form" id="gig-form" novalidate data-gig-id={gigId ?? ""}>
+  <div class="gig-form__grid">
+    <label class="gig-field gig-field--full">
+      <span>Gig title</span>
+      <input type="text" name="title" required maxlength="120" placeholder="e.g. I will build an AI WhatsApp bot for your business" />
+    </label>
+
+    <label class="gig-field">
+      <span>Slug <small class="gig-field__hint">auto-generated from title</small></span>
+      <input type="text" name="slug" required pattern="[a-z0-9-]+" placeholder="ai-whatsapp-bot" />
+    </label>
+
+    <label class="gig-field">
+      <span>Category</span>
+      <select name="category" required>
+        {categories.map((c) => <option value={c.id}>{c.name}</option>)}
+      </select>
+    </label>
+
+    <label class="gig-field">
+      <span>Currency</span>
+      <select name="currency">
+        <option value="USD">USD</option>
+        <option value="INR">INR</option>
+      </select>
+    </label>
+
+    <label class="gig-field">
+      <span>Tags <small class="gig-field__hint">comma separated</small></span>
+      <input type="text" name="tags" placeholder="ai, whatsapp, chatbot" />
+    </label>
+
+    <label class="gig-field gig-field--full">
+      <span>Description</span>
+      <textarea name="description" rows="5" required placeholder="What you deliver, what's included, how you work…"></textarea>
+    </label>
+
+    <label class="gig-field">
+      <span>Cover image URL <small class="gig-field__hint">optional</small></span>
+      <input type="url" name="image" placeholder="https://…" />
+    </label>
+
+    <label class="gig-field">
+      <span>Status</span>
+      <select name="status">
+        <option value="draft">Draft</option>
+        <option value="active">Active (visible to buyers)</option>
+        <option value="paused">Paused</option>
+      </select>
+    </label>
+  </div>
+
+  <h2 class="gig-form__section">Packages &amp; pricing</h2>
+  <p class="gig-form__hint">Fiverr-style tiers. Leave a tier's price at 0 to hide it. Prices are in the selected currency's major units.</p>
+
+  <div class="gig-packages">
+    {(["basic", "standard", "premium"] as const).map((tier, i) => (
+      <fieldset class="gig-package" data-tier={tier}>
+        <legend>{tier === "basic" ? "Basic" : tier === "standard" ? "Standard" : "Premium"}</legend>
+        <label class="gig-field">
+          <span>Package title</span>
+          <input type="text" name={`${tier}_title`} placeholder={tier === "basic" ? "e.g. Starter bot setup" : tier === "standard" ? "e.g. Bot + CRM integration" : "e.g. Full AI automation suite"} />
+        </label>
+        <label class="gig-field">
+          <span>Price</span>
+          <input type="number" name={`${tier}_price`} min="0" step="0.01" placeholder="0" />
+        </label>
+        <label class="gig-field">
+          <span>Delivery (days)</span>
+          <input type="number" name={`${tier}_days`} min="1" step="1" placeholder="3" />
+        </label>
+        <label class="gig-field gig-field--full">
+          <span>Features <small class="gig-field__hint">one per line or comma separated</small></span>
+          <textarea name={`${tier}_features`} rows="3" placeholder="What's included…"></textarea>
+        </label>
+      </fieldset>
+    ))}
+  </div>
+
+  <p class="gig-form__error" id="gig-form-error" role="alert" hidden></p>
+  <div class="gig-form__actions">
+    <button type="submit" class="btn btn-dark" id="gig-form-submit">Save gig</button>
+    <span class="gig-form__status" id="gig-form-status"></span>
+  </div>
+</form>
+
+<script>
+  import { supabase, isSupabaseConfigured } from "../lib/supabase";
+
+  const form = document.getElementById("gig-form") as HTMLFormElement;
+  const errorBox = document.getElementById("gig-form-error")!;
+  const statusEl = document.getElementById("gig-form-status")!;
+  const submitBtn = document.getElementById("gig-form-submit") as HTMLButtonElement;
+  const gigId = form.dataset.gigId || "";
+  const slugInput = form.elements.namedItem("slug") as HTMLInputElement;
+  const titleInput = form.elements.namedItem("title") as HTMLInputElement;
+  let slugTouched = false;
+
+  const slugify = (s: string) =>
+    s.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80);
+
+  slugInput?.addEventListener("input", () => { slugTouched = true; });
+  titleInput?.addEventListener("input", () => {
+    if (!slugTouched) slugInput.value = slugify(titleInput.value);
+  });
+
+  const showError = (msg: string) => {
+    errorBox.textContent = msg;
+    errorBox.hidden = false;
+  };
+
+  function val(name: string) {
+    return (form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement).value.trim();
+  }
+
+  function parseList(s: string) {
+    return s.split(/\n|,/).map((x) => x.trim()).filter(Boolean);
+  }
+
+  const TIERS = ["basic", "standard", "premium"] as const;
+
+  function buildPayload() {
+    const currency = val("currency") || "USD";
+    const packages = TIERS.map((tier) => {
+      const priceMajor = parseFloat(val(`${tier}_price`)) || 0;
+      const features = parseList(val(`${tier}_features`));
+      return {
+        tier,
+        name: tier[0].toUpperCase() + tier.slice(1),
+        title: val(`${tier}_title`),
+        description: "",
+        price_cents: Math.round(priceMajor * 100),
+        currency,
+        delivery_days: parseInt(val(`${tier}_days`), 10) || null,
+        features,
+      };
+    }).filter((p) => p.price_cents > 0 || p.title);
+
+    const standard = packages.find((p) => p.tier === "standard") ?? packages[0];
+    const image = val("image");
+
+    return {
+      title: val("title"),
+      slug: slugify(val("slug") || val("title")),
+      description: val("description"),
+      category: val("category"),
+      price_cents: standard?.price_cents ?? 0,
+      currency,
+      delivery_days: standard?.delivery_days ?? null,
+      status: val("status") || "draft",
+      tags: parseList(val("tags")),
+      images: image ? [image] : [],
+      packages,
+    };
+  }
+
+  // Load existing gig for edit mode
+  if (gigId && supabase) {
+    (async () => {
+      const { data: gig } = await supabase.from("gigs").select("*").eq("id", gigId).single();
+      if (!gig) { showError("Gig not found or not yours."); return; }
+      const set = (name: string, v: unknown) => {
+        const el = form.elements.namedItem(name) as HTMLInputElement | null;
+        if (el) el.value = String(v ?? "");
+      };
+      set("title", gig.title); set("slug", gig.slug); set("category", gig.category);
+      set("description", gig.description); set("currency", gig.currency);
+      set("status", gig.status); set("tags", (gig.tags ?? []).join(", "));
+      set("image", (gig.images ?? [])[0] ?? "");
+      slugTouched = true;
+
+      const pkgs = Array.isArray(gig.packages) ? gig.packages : [];
+      for (const p of pkgs) {
+        const t = p.tier as string;
+        if (!TIERS.includes(t as any)) continue;
+        set(`${t}_title`, p.title);
+        set(`${t}_price`, p.price_cents != null ? (p.price_cents / 100).toString() : "");
+        set(`${t}_days`, p.delivery_days ?? "");
+        set(`${t}_features`, (p.features ?? []).join("\n"));
+      }
+    })();
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    errorBox.hidden = true;
+    statusEl.textContent = "";
+
+    if (!isSupabaseConfigured || !supabase) {
+      showError("Supabase is not configured.");
+      return;
+    }
+
+    const payload = buildPayload();
+    if (!payload.title || !payload.slug || !payload.description) {
+      showError("Title, slug and description are required.");
+      return;
+    }
+    if (!payload.packages.length) {
+      showError("Add at least one package with a price.");
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Saving…";
+
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) { location.href = "/login?next=/dashboard"; return; }
+
+    const res = gigId
+      ? await supabase.from("gigs").update(payload).eq("id", gigId).eq("seller_id", user.id).select("id").single()
+      : await supabase.from("gigs").insert({ ...payload, seller_id: user.id }).select("id").single();
+
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Save gig";
+
+    if (res.error) {
+      showError(res.error.message);
+      return;
+    }
+    statusEl.textContent = "Saved. Redirecting…";
+    setTimeout(() => { location.href = "/dashboard/gigs"; }, 800);
+  });
+</script>
+
+<style>
+  .gig-form { display: flex; flex-direction: column; gap: 1.25rem; }
+  .gig-form__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+  .gig-field { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.85rem; }
+  .gig-field--full { grid-column: 1 / -1; }
+  .gig-field input, .gig-field select, .gig-field textarea {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 0.5rem;
+    padding: 0.6rem 0.75rem;
+    color: inherit;
+    font: inherit;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .gig-field input:focus, .gig-field select:focus, .gig-field textarea:focus {
+    outline: none; border-color: #34d399;
+  }
+  .gig-field__hint { color: var(--color-muted, #9aa3b2); font-weight: 400; }
+  .gig-form__section { font-size: 1.05rem; margin: 0.5rem 0 0; }
+  .gig-form__hint { font-size: 0.82rem; color: var(--color-muted, #9aa3b2); margin: 0 0 0.75rem; }
+  .gig-packages { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.9rem; }
+  .gig-package {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.75rem;
+    padding: 1rem;
+    display: flex; flex-direction: column; gap: 0.8rem;
+    margin: 0;
+  }
+  .gig-package legend { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: #34d399; padding: 0 0.4rem; }
+  .gig-form__error { color: #f87171; font-size: 0.85rem; margin: 0; }
+  .gig-form__actions { display: flex; align-items: center; gap: 1rem; }
+  .gig-form__status { font-size: 0.85rem; color: #34d399; }
+  @media (max-width: 700px) { .gig-form__grid { grid-template-columns: 1fr; } }
+</style>

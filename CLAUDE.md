@@ -31,6 +31,16 @@ When verifying UI changes, prefer the `shipstudio-preview` MCP tools (`preview_n
 - **`public/assets/`** — static images/SVGs/video referenced by absolute path (e.g. `/assets/...`) from pages and components.
 - **`.shipstudio/`** — Ship Studio project metadata and plugins (e.g. a Vercel deploy plugin under `.shipstudio/plugins/vercel/`); generally not something to hand-edit for site content changes.
 
+## Marketplace (Supabase + Razorpay)
+
+The site is a hybrid Astro app (`output: 'hybrid'` + `@astrojs/vercel`): marketing pages stay static, marketplace routes are server-rendered.
+
+- `src/lib/supabase.ts` — browser client (`PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY`). `src/lib/supabase.server.ts` — SSR client for public reads.
+- `backend/supabase/migrations/` — seller schema + `20261212020000_marketplace.sql` (public gig/profile read, buyer orders, `gigs.packages` jsonb, reviews).
+- `backend/supabase/functions/` — `create-order` / `verify-payment` edge functions (Razorpay; secrets `RAZORPAY_KEY_ID`/`RAZORPAY_KEY_SECRET` set via `supabase secrets set`).
+- Auth: `/login`, `/signup` (supabase-js email/password). Seller dashboard under `/dashboard` (`DashboardLayout.astro` guards client-side, page scripts wait for the `rakebig:auth` window event). Gig form: `src/components/GigForm.astro` (used by `/dashboard/gigs/new` and `/dashboard/gigs/edit?id=`).
+- Buyer flow: `/gigs` shows live gigs (SSR) → `/gigs/live/[slug]` (SSR detail + Razorpay checkout) → orders land in `/dashboard/orders`. Live gigs coexist with the static `GIGS_CATALOG` mock catalog.
+
 ## Conventions
 
 - Fonts: `Geist`/`Geist Mono` (body/mono) via Google Fonts, `Tobias TRIAL` (display) self-hosted — all wired through the `--font-*` CSS variables in `global.css`, not per-component `font-family` overrides.

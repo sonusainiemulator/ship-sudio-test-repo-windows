@@ -1,0 +1,249 @@
+---
+import DashboardLayout from "../../layouts/DashboardLayout.astro";
+---
+
+<DashboardLayout
+  title="AI Assistant — Rakebig"
+  description="Chat or talk to your seller assistant — it can manage gigs, services, listings and orders."
+>
+  <div class="assistant">
+    <div class="assistant__head">
+      <div>
+        <h1 class="dash-page__title">Seller Assistant</h1>
+        <p class="assistant__sub">
+          Ask in plain words or tap the mic — it can manage your gigs, services,
+          listings, orders and profile.
+        </p>
+      </div>
+      <div class="assistant__voice-controls">
+        <button type="button" class="assistant__voice-btn" id="voice-toggle" title="Toggle spoken replies" aria-pressed="false">
+          🔊 Voice replies: off
+        </button>
+        <button type="button" class="assistant__voice-btn" id="mic-btn" title="Voice input" hidden>
+          🎤 Talk
+        </button>
+      </div>
+    </div>
+
+    <div class="assistant__log" id="assistant-log" aria-live="polite">
+      <div class="assistant__msg assistant__msg--ai">
+        Hi! I'm your seller assistant. Try:
+        <ul>
+          <li>"Show my account summary"</li>
+          <li>"Create a $299 gig for Perfex CRM setup, 3-day delivery"</li>
+          <li>"Mark order … as delivered"</li>
+          <li>"Publish my draft gigs"</li>
+        </ul>
+      </div>
+    </div>
+
+    <form class="assistant__input" id="assistant-form">
+      <input
+        type="text"
+        id="assistant-input"
+        placeholder="Ask or command your assistant…"
+        autocomplete="off"
+        maxlength="4000"
+      />
+      <button type="submit" class="btn btn-dark" id="assistant-send">Send</button>
+    </form>
+    <p class="assistant__hint" id="assistant-hint"></p>
+  </div>
+</DashboardLayout>
+
+<script>
+  import { supabase, isSupabaseConfigured } from "../../lib/supabase";
+
+  const SUPABASE_URL = import.meta.env.PUBLIC_SUPABASE_URL as string;
+  const log = document.getElementById("assistant-log")!;
+  const form = document.getElementById("assistant-form") as HTMLFormElement;
+  const input = document.getElementById("assistant-input") as HTMLInputElement;
+  const sendBtn = document.getElementById("assistant-send") as HTMLButtonElement;
+  const hint = document.getElementById("assistant-hint")!;
+  const voiceToggle = document.getElementById("voice-toggle") as HTMLButtonElement;
+  const micBtn = document.getElementById("mic-btn") as HTMLButtonElement;
+
+  const history: { role: "user" | "assistant"; content: string }[] = [];
+  let voiceReplies = false;
+  let listening = false;
+  let recognition: any = null;
+
+  const scrollDown = () => { log.scrollTop = log.scrollHeight; };
+
+  function addMsg(role: "user" | "assistant", text: string) {
+    const div = document.createElement("div");
+    div.className = `assistant__msg assistant__msg--${role}`;
+    div.textContent = text;
+    log.appendChild(div);
+    scrollDown();
+  }
+
+  function setHint(msg: string, isError = false) {
+    hint.textContent = msg;
+    hint.style.color = isError ? "#f87171" : "";
+  }
+
+  function speak(text: string) {
+    if (!voiceReplies || !("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text.slice(0, 1200));
+    u.rate = 1.02;
+    window.speechSynthesis.speak(u);
+  }
+
+  async function send(text: string) {
+    const msg = text.trim();
+    if (!msg) return;
+    addMsg("user", msg);
+    history.push({ role: "user", content: msg });
+    input.value = "";
+    sendBtn.disabled = true;
+    sendBtn.textContent = "…";
+    setHint("");
+
+    try {
+      const { data } = await supabase!.auth.getSession();
+      const token = data.session?.access_token;
+      if (!token) throw new Error("Session expired — please sign in again.");
+
+      const res = await fetch(`${SUPABASE_URL}/functions/v1/seller-assistant`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ messages: history.slice(-20) }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json.error || json.detail || `Request failed (${res.status})`);
+
+      const reply = json.reply || "Done.";
+      addMsg("assistant", reply);
+      history.push({ role: "assistant", content: reply });
+      speak(reply);
+    } catch (err: any) {
+      setHint(err.message || "Something went wrong.", true);
+      history.pop(); // drop the failed user turn so retry works cleanly
+    } finally {
+      sendBtn.disabled = false;
+      sendBtn.textContent = "Send";
+      input.focus();
+    }
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    send(input.value);
+  });
+
+  // ---- Voice replies toggle ----
+  voiceToggle.addEventListener("click", () => {
+    voiceReplies = !voiceReplies;
+    voiceToggle.setAttribute("aria-pressed", String(voiceReplies));
+    voiceToggle.textContent = voiceReplies ? "🔊 Voice replies: on" : "🔊 Voice replies: off";
+    if (!voiceReplies && "speechSynthesis" in window) window.speechSynthesis.cancel();
+  });
+
+  // ---- Voice input (Web Speech API) ----
+  const SR = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+  if (SR) {
+    micBtn.hidden = false;
+    recognition = new SR();
+    recognition.lang = "en-US";
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+
+    recognition.onresult = (e: any) => {
+      const transcript = e.results[0][0].transcript;
+      input.value = transcript;
+      send(transcript);
+    };
+    recognition.onend = () => {
+      listening = false;
+      micBtn.textContent = "🎤 Talk";
+      micBtn.classList.remove("is-listening");
+    };
+    recognition.onerror = (e: any) => {
+      setHint(e.error === "not-allowed" ? "Microphone permission denied." : `Voice error: ${e.error}`, true);
+    };
+
+    micBtn.addEventListener("click", () => {
+      if (listening) { recognition.stop(); return; }
+      listening = true;
+      micBtn.textContent = "⏹ Stop";
+      micBtn.classList.add("is-listening");
+      recognition.start();
+    });
+  } else {
+    setHint("Voice input isn't supported in this browser — Chrome/Edge recommended.");
+  }
+
+  if (!isSupabaseConfigured) {
+    setHint("Supabase is not configured — set PUBLIC_SUPABASE_URL and PUBLIC_SUPABASE_ANON_KEY.", true);
+  }
+</script>
+
+<style>
+  .dash-page__title { font-size: 1.5rem; margin: 0 0 0.35rem; }
+  .assistant__sub { color: var(--color-muted, #9aa3b2); font-size: 0.88rem; margin: 0 0 1rem; }
+  .assistant__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+  .assistant__voice-controls { display: flex; gap: 0.5rem; }
+  .assistant__voice-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 0.6rem;
+    color: inherit;
+    padding: 0.45rem 0.8rem;
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+  .assistant__voice-btn[aria-pressed="true"] { border-color: rgba(52, 211, 153, 0.6); color: #34d399; }
+  .assistant__voice-btn.is-listening { border-color: #f87171; color: #f87171; animation: pulse 1.2s infinite; }
+  @keyframes pulse { 50% { opacity: 0.6; } }
+
+  .assistant__log {
+    margin-top: 1rem;
+    height: 28rem;
+    overflow-y: auto;
+    background: var(--color-surface, #0f1115);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 0.9rem;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .assistant__msg {
+    max-width: 85%;
+    padding: 0.7rem 0.95rem;
+    border-radius: 0.9rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .assistant__msg--user {
+    align-self: flex-end;
+    background: #10b981;
+    color: #04120c;
+    border-bottom-right-radius: 0.25rem;
+  }
+  .assistant__msg--ai {
+    align-self: flex-start;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom-left-radius: 0.25rem;
+  }
+  .assistant__msg ul { margin: 0.4rem 0 0; padding-left: 1.1rem; }
+  .assistant__msg li { margin: 0.15rem 0; }
+
+  .assistant__input { display: flex; gap: 0.6rem; margin-top: 0.9rem; }
+  .assistant__input input {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 0.7rem;
+    padding: 0.7rem 0.9rem;
+    color: inherit;
+    font: inherit;
+  }
+  .assistant__input input:focus { outline: none; border-color: #34d399; }
+  .assistant__hint { font-size: 0.8rem; color: var(--color-muted, #9aa3b2); min-height: 1.1em; margin: 0.4rem 0 0; }
+</style>

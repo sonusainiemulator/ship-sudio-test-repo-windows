@@ -1,0 +1,136 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import { SITE_NAME } from "../consts";
+---
+
+<Layout
+  title={`Sign up — ${SITE_NAME}`}
+  description="Create a Rakebig account to sell gigs or hire engineers."
+  canonicalPath="/signup"
+>
+  <SiteHeader />
+
+  <main class="auth-page">
+    <div class="container auth-page__container">
+      <div class="auth-card">
+        <span class="eyebrow">Join the marketplace</span>
+        <h1 class="auth-card__title">Create your account</h1>
+        <p class="auth-card__sub">
+          List gigs as a freelancer, or hire vetted AI &amp; software engineers.
+        </p>
+
+        <form id="signup-form" class="auth-form" novalidate>
+          <label class="auth-field">
+            <span>Display name</span>
+            <input type="text" name="display_name" required autocomplete="name" placeholder="Ada Lovelace" />
+          </label>
+          <label class="auth-field">
+            <span>Username</span>
+            <input type="text" name="username" required autocomplete="username" placeholder="ada" pattern="[a-zA-Z0-9_]{3,24}" />
+          </label>
+          <label class="auth-field">
+            <span>Email</span>
+            <input type="email" name="email" required autocomplete="email" placeholder="you@company.com" />
+          </label>
+          <label class="auth-field">
+            <span>Password</span>
+            <input type="password" name="password" required minlength="8" autocomplete="new-password" placeholder="8+ characters" />
+          </label>
+          <p class="auth-error" id="signup-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn-dark auth-submit" id="signup-submit">
+            Create account
+          </button>
+        </form>
+
+        <p class="auth-switch">
+          Already have an account? <a href="/login">Sign in</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <SiteFooter />
+</Layout>
+
+<script>
+  import { supabase, isSupabaseConfigured } from "../lib/supabase";
+
+  const form = document.getElementById("signup-form") as HTMLFormElement;
+  const errorBox = document.getElementById("signup-error")!;
+  const submitBtn = document.getElementById("signup-submit") as HTMLButtonElement;
+
+  const showError = (msg: string) => {
+    errorBox.textContent = msg;
+    errorBox.hidden = false;
+  };
+
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    errorBox.hidden = true;
+
+    if (!isSupabaseConfigured || !supabase) {
+      showError("Auth is not configured yet — set PUBLIC_SUPABASE_URL and PUBLIC_SUPABASE_ANON_KEY.");
+      return;
+    }
+
+    const display_name = (form.elements.namedItem("display_name") as HTMLInputElement).value.trim();
+    const username = (form.elements.namedItem("username") as HTMLInputElement).value.trim();
+    const email = (form.elements.namedItem("email") as HTMLInputElement).value.trim();
+    const password = (form.elements.namedItem("password") as HTMLInputElement).value;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Creating account…";
+
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: { data: { display_name, username } },
+    });
+
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Create account";
+
+    if (error) {
+      showError(error.message);
+      return;
+    }
+
+    // If email confirmation is disabled, a session exists already.
+    if (data.session) {
+      location.href = "/dashboard";
+    } else {
+      showError("Account created — check your email to confirm, then sign in.");
+    }
+  });
+</script>
+
+<style>
+  .auth-page { padding: 7rem 0 5rem; }
+  .auth-page__container { display: flex; justify-content: center; }
+  .auth-card {
+    width: 100%; max-width: 26rem;
+    background: var(--color-surface, #0f1115);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 1rem;
+    padding: 2rem;
+  }
+  .auth-card__title { font-size: 1.6rem; margin: 0.5rem 0 0.25rem; }
+  .auth-card__sub { color: var(--color-muted, #9aa3b2); font-size: 0.9rem; margin-bottom: 1.5rem; }
+  .auth-form { display: flex; flex-direction: column; gap: 1rem; }
+  .auth-field { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.85rem; }
+  .auth-field input {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 0.5rem;
+    padding: 0.65rem 0.8rem;
+    color: inherit;
+    font: inherit;
+  }
+  .auth-field input:focus { outline: none; border-color: var(--color-accent, #10b981); }
+  .auth-error { color: #f87171; font-size: 0.85rem; margin: 0; }
+  .auth-submit { justify-content: center; }
+  .auth-switch { margin-top: 1.25rem; font-size: 0.85rem; color: var(--color-muted, #9aa3b2); text-align: center; }
+  .auth-switch a { color: inherit; text-decoration: underline; }
+</style>

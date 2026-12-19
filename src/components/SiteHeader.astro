@@ -460,7 +460,7 @@ const openSourceGroups = [
           <circle cx="17" cy="20" r="1.2" fill="currentColor" />
         </svg>
       </a>
-      <a href="#" class="site-header__avatar" aria-label="Account">
+      <a href="/login" id="site-account-link" class="site-header__avatar" aria-label="Account">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <circle cx="12" cy="9" r="3.2" stroke="currentColor" stroke-width="1.7" />
           <path d="M5.5 19c1.4-2.8 3.7-4.2 6.5-4.2S17.6 16.2 19 19" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
@@ -1607,3 +1607,25 @@ const openSourceGroups = [
     }
   }
 </style>
+
+<script>
+  import { supabase, isSupabaseConfigured } from "../lib/supabase";
+
+  // Reflect sign-in state on the account icon: /dashboard when signed in.
+  if (isSupabaseConfigured && supabase) {
+    supabase.auth.getSession().then(({ data }) => {
+      const link = document.getElementById("site-account-link");
+      if (link && data.session) {
+        link.setAttribute("href", "/dashboard");
+        link.setAttribute("aria-label", "Dashboard");
+      }
+    });
+    supabase.auth.onAuthStateChange((_event, session) => {
+      const link = document.getElementById("site-account-link");
+      if (link) {
+        link.setAttribute("href", session ? "/dashboard" : "/login");
+        link.setAttribute("aria-label", session ? "Dashboard" : "Account");
+      }
+    });
+  }
+</script>

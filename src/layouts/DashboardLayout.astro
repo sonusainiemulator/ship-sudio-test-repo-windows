@@ -1,0 +1,159 @@
+---
+import Layout from "./Layout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<Layout title={title} description={description} canonicalPath={Astro.url.pathname}>
+  <SiteHeader />
+
+  <main class="dash">
+    <div class="container dash__container">
+      <aside class="dash__sidebar">
+        <nav class="dash__nav" id="dash-nav">
+          <a href="/dashboard" data-nav="overview">Overview</a>
+          <a href="/dashboard/gigs" data-nav="gigs">My Gigs</a>
+          <a href="/dashboard/gigs/new" data-nav="new">New Gig</a>
+          <a href="/dashboard/orders" data-nav="orders">Orders</a>
+          <a href="/dashboard/assistant" data-nav="assistant">AI Assistant</a>
+          <a href="/gigs" data-nav="market">Marketplace</a>
+        </nav>
+        <div class="dash__user">
+          <div>
+            <div class="dash__user-name" id="dash-user-name">…</div>
+            <div class="dash__user-email" id="dash-user-email"></div>
+          </div>
+          <button type="button" class="dash__signout" id="dash-signout">Sign out</button>
+        </div>
+      </aside>
+
+      <section class="dash__content" id="dash-content">
+        <p class="dash__loading" id="dash-loading">Loading your account…</p>
+        <div id="dash-body" hidden>
+          <slot />
+        </div>
+        <p class="dash__error" id="dash-error" hidden></p>
+      </section>
+    </div>
+  </main>
+
+  <SiteFooter />
+</Layout>
+
+<script>
+  import { supabase, isSupabaseConfigured } from "../lib/supabase";
+
+  const loading = document.getElementById("dash-loading")!;
+  const body = document.getElementById("dash-body")!;
+  const errorBox = document.getElementById("dash-error")!;
+
+  const showError = (msg: string) => {
+    loading.hidden = true;
+    errorBox.textContent = msg;
+    errorBox.hidden = false;
+  };
+
+  (async () => {
+    if (!isSupabaseConfigured || !supabase) {
+      showError("Supabase is not configured. Set PUBLIC_SUPABASE_URL and PUBLIC_SUPABASE_ANON_KEY.");
+      return;
+    }
+
+    const { data, error } = await supabase.auth.getUser();
+    if (error || !data.user) {
+      const next = encodeURIComponent(location.pathname + location.search);
+      location.href = `/login?next=${next}`;
+      return;
+    }
+
+    const user = data.user;
+    const nameEl = document.getElementById("dash-user-name")!;
+    const emailEl = document.getElementById("dash-user-email")!;
+    const meta = (user.user_metadata ?? {}) as Record<string, string>;
+    nameEl.textContent = meta.display_name || meta.username || user.email || "Account";
+    emailEl.textContent = user.email ?? "";
+
+    // Highlight current nav item
+    const path = location.pathname;
+    document.querySelectorAll<HTMLElement>("#dash-nav a").forEach((a) => {
+      const href = a.getAttribute("href")!;
+      const active =
+        href === "/dashboard" ? path === "/dashboard" : path.startsWith(href);
+      if (active) a.classList.add("is-active");
+    });
+
+    document.getElementById("dash-signout")?.addEventListener("click", async () => {
+      await supabase.auth.signOut();
+      location.href = "/";
+    });
+
+    loading.hidden = true;
+    body.hidden = false;
+    // Let page scripts know auth resolved
+    window.dispatchEvent(new CustomEvent("rakebig:auth", { detail: { user } }));
+  })();
+</script>
+
+<style>
+  .dash { padding: 6.5rem 0 4rem; }
+  .dash__container {
+    display: grid;
+    grid-template-columns: 14rem 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+  .dash__sidebar {
+    position: sticky;
+    top: 6rem;
+    background: var(--color-surface, #0f1115);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 1rem;
+    padding: 1rem;
+  }
+  .dash__nav { display: flex; flex-direction: column; gap: 0.25rem; }
+  .dash__nav a {
+    padding: 0.55rem 0.8rem;
+    border-radius: 0.5rem;
+    color: var(--color-muted, #9aa3b2);
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+  .dash__nav a:hover { background: rgba(255, 255, 255, 0.05); color: inherit; }
+  .dash__nav a.is-active { background: rgba(16, 185, 129, 0.12); color: #34d399; }
+  .dash__user {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .dash__user-name { font-size: 0.9rem; font-weight: 600; }
+  .dash__user-email { font-size: 0.78rem; color: var(--color-muted, #9aa3b2); word-break: break-all; }
+  .dash__signout {
+    align-self: flex-start;
+    background: none;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 0.5rem;
+    color: inherit;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  .dash__signout:hover { background: rgba(255, 255, 255, 0.06); }
+  .dash__content { min-height: 20rem; }
+  .dash__loading, .dash__error { color: var(--color-muted, #9aa3b2); }
+  .dash__error { color: #f87171; }
+  @media (max-width: 800px) {
+    .dash__container { grid-template-columns: 1fr; }
+    .dash__sidebar { position: static; }
+    .dash__nav { flex-direction: row; flex-wrap: wrap; }
+  }
+</style>

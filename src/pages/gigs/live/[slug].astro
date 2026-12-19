@@ -1,0 +1,317 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import SiteHeader from "../../../components/SiteHeader.astro";
+import SiteFooter from "../../../components/SiteFooter.astro";
+import { createServerSupabase } from "../../../lib/supabase.server";
+import { SITE_NAME, SITE_URL } from "../../../consts";
+
+export const prerender = false;
+
+const { slug } = Astro.params;
+const supabase = createServerSupabase();
+
+const { data: gig } = supabase
+  ? await supabase
+      .from("gigs")
+      .select("*, profiles!gigs_seller_id_fkey(display_name, username, avatar_url, bio)")
+      .eq("slug", slug)
+      .eq("status", "active")
+      .maybeSingle()
+  : { data: null };
+
+if (!gig) {
+  return Astro.redirect("/gigs");
+}
+
+const seller = Array.isArray(gig.profiles) ? gig.profiles[0] : gig.profiles;
+
+const { data: reviews } = supabase
+  ? await supabase
+      .from("reviews")
+      .select("id, rating, comment, created_at, profiles!reviews_buyer_id_fkey(display_name, username)")
+      .eq("gig_id", gig.id)
+      .order("created_at", { ascending: false })
+      .limit(20)
+  : { data: [] };
+
+const packages = Array.isArray(gig.packages) ? gig.packages : [];
+const sortedPackages = [...packages].sort((a: any, b: any) => (a.price_cents ?? 0) - (b.price_cents ?? 0));
+const cover = Array.isArray(gig.images) && gig.images.length ? gig.images[0] : null;
+
+function money(cents: number, currency: string) {
+  try {
+    return new Intl.NumberFormat("en-US", { style: "currency", currency: currency || "USD" }).format((cents ?? 0) / 100);
+  } catch {
+    return `${((cents ?? 0) / 100).toFixed(2)} ${currency}`;
+  }
+}
+---
+
+<Layout
+  title={`${gig.title} — ${SITE_NAME}`}
+  description={gig.description?.slice(0, 160) ?? `Buy ${gig.title} on the Rakebig marketplace.`}
+  canonicalPath={`/gigs/live/${gig.slug}`}
+  jsonLd={[
+    {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: gig.title,
+      description: gig.description,
+      url: `${SITE_URL}/gigs/live/${gig.slug}`,
+      ...(cover ? { image: cover.startsWith("http") ? cover : `${SITE_URL}${cover}` } : {}),
+      offers: sortedPackages.map((p: any) => ({
+        "@type": "Offer",
+        price: ((p.price_cents ?? 0) / 100).toFixed(2),
+        priceCurrency: p.currency ?? gig.currency ?? "USD",
+        availability: "https://schema.org/InStock",
+      })),
+    },
+  ]}
+>
+  <SiteHeader />
+
+  <main class="gig-page">
+    <div class="container gig-page__container">
+      <nav class="gig-breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span>/</span>
+        <a href="/gigs">Gigs</a><span>/</span>
+        <span class="current">{gig.title}</span>
+      </nav>
+
+      <div class="gig-layout">
+        <article class="gig-main">
+          {cover && <img class="gig-cover" src={cover} alt={gig.title} loading="eager" />}
+
+          <h1 class="gig-title">{gig.title}</h1>
+
+          <div class="gig-meta">
+            <span class="gig-seller">
+              {seller?.avatar_url
+                ? <img src={seller.avatar_url} alt="" class="gig-avatar" />
+                : <span class="gig-avatar gig-avatar--initial">{(seller?.display_name ?? "S")[0].toUpperCase()}</span>}
+              <strong>{seller?.display_name ?? seller?.username ?? "Seller"}</strong>
+            </span>
+            {gig.delivery_days && <span>⏱ {gig.delivery_days} day delivery</span>}
+            {reviews && reviews.length > 0 && (
+              <span>★ {reviews.length} review{reviews.length === 1 ? "" : "s"}</span>
+            )}
+          </div>
+
+          <section class="gig-desc">
+            <h2>About this gig</h2>
+            <p class="gig-desc__text">{gig.description}</p>
+            {gig.tags?.length > 0 && (
+              <div class="gig-tags">
+                {gig.tags.map((t: string) => <span class="gig-tag">{t}</span>)}
+              </div>
+            )}
+          </section>
+
+          {reviews && reviews.length > 0 && (
+            <section class="gig-reviews">
+              <h2>Reviews</h2>
+              {reviews.map((r: any) => {
+                const reviewer = Array.isArray(r.profiles) ? r.profiles[0] : r.profiles;
+                return (
+                  <div class="gig-review">
+                    <div class="gig-review__head">
+                      <strong>{reviewer?.display_name ?? reviewer?.username ?? "Buyer"}</strong>
+                      <span class="gig-review__stars">{"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)}</span>
+                      <time>{new Date(r.created_at).toLocaleDateString()}</time>
+                    </div>
+                    {r.comment && <p>{r.comment}</p>}
+                  </div>
+                );
+              })}
+            </section>
+          )}
+        </article>
+
+        <aside class="gig-buy" id="gig-buy">
+          <h2>Packages</h2>
+          {sortedPackages.length === 0 && (
+            <p class="gig-buy__empty">This gig has no packages yet.</p>
+          )}
+          {sortedPackages.map((p: any) => (
+            <div class={`gig-package-card${p.tier === "standard" ? " gig-package-card--featured" : ""}`} data-tier={p.tier}>
+              <div class="gig-package-card__head">
+                <strong>{p.name ?? p.tier}</strong>
+                {p.tier === "standard" && <span class="gig-package-card__badge">Popular</span>}
+              </div>
+              {p.title && <p class="gig-package-card__title">{p.title}</p>}
+              <div class="gig-package-card__price">
+                {money(p.price_cents, p.currency ?? gig.currency)}
+                {p.delivery_days && <span> · {p.delivery_days} days</span>}
+              </div>
+              {p.features?.length > 0 && (
+                <ul class="gig-package-card__features">
+                  {p.features.map((f: string) => <li>{f}</li>)}
+                </ul>
+              )}
+              <button
+                type="button"
+                class="btn btn-dark gig-order-btn"
+                data-tier={p.tier}
+                data-gig-id={gig.id}
+              >
+                Order now
+              </button>
+            </div>
+          ))}
+          <p class="gig-buy__note" id="gig-buy-note"></p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <SiteFooter />
+</Layout>
+
+<script>
+  import { supabase, isSupabaseConfigured } from "../../../lib/supabase";
+
+  const SUPABASE_URL = import.meta.env.PUBLIC_SUPABASE_URL as string;
+  const note = document.getElementById("gig-buy-note")!;
+
+  const setNote = (msg: string, isError = false) => {
+    note.textContent = msg;
+    note.style.color = isError ? "#f87171" : "";
+  };
+
+  const loadRazorpaySdk = () =>
+    new Promise<any>((resolve, reject) => {
+      if ((window as any).Razorpay) return resolve((window as any).Razorpay);
+      const s = document.createElement("script");
+      s.src = "https://checkout.razorpay.com/v1/checkout.js";
+      s.async = true;
+      s.onload = () => resolve((window as any).Razorpay);
+      s.onerror = () => reject(new Error("Could not load Razorpay SDK"));
+      document.head.appendChild(s);
+    });
+
+  async function callFunction(name: string, body: unknown) {
+    const { data } = await supabase!.auth.getSession();
+    const token = data.session?.access_token;
+    if (!token) throw new Error("login required");
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/${name}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(body),
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(json.error || `Request failed (${res.status})`);
+    return json;
+  }
+
+  document.querySelectorAll<HTMLButtonElement>(".gig-order-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      setNote("");
+      const gigId = btn.dataset.gigId!;
+      const tier = btn.dataset.tier!;
+      btn.disabled = true;
+      const original = btn.textContent;
+      btn.textContent = "Preparing…";
+
+      try {
+        if (!isSupabaseConfigured || !supabase) throw new Error("Marketplace is not configured yet.");
+        const { data: { session } } = await supabase.auth.getSession();
+        if (!session) {
+          const next = encodeURIComponent(location.pathname);
+          location.href = `/login?next=${next}`;
+          return;
+        }
+
+        const order = await callFunction("create-order", { gig_id: gigId, package_tier: tier });
+
+        const RazorpayCtor = await loadRazorpaySdk();
+        const rzp = new RazorpayCtor({
+          key: order.keyId,
+          amount: order.amount,
+          currency: order.currency,
+          name: "Rakebig Marketplace",
+          description: order.description,
+          order_id: order.razorpayOrderId,
+          prefill: order.prefill,
+          theme: { color: "#10b981" },
+          handler: async (response: any) => {
+            try {
+              await callFunction("verify-payment", {
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature,
+              });
+              location.href = "/dashboard/orders";
+            } catch (err: any) {
+              setNote(`Payment received but verification failed: ${err.message}. Contact support with ${response.razorpay_payment_id}.`, true);
+            }
+          },
+          modal: { ondismiss: () => { btn.disabled = false; btn.textContent = original; } },
+        });
+        rzp.on("payment.failed", () => {
+          setNote("Payment failed or was cancelled. Please try again.", true);
+          btn.disabled = false;
+          btn.textContent = original;
+        });
+        rzp.open();
+      } catch (err: any) {
+        setNote(err.message || "Something went wrong.", true);
+        btn.disabled = false;
+        btn.textContent = original;
+      }
+    });
+  });
+</script>
+
+<style>
+  .gig-page { padding: 7rem 0 5rem; }
+  .gig-page__container { max-width: 72rem; }
+  .gig-breadcrumbs { display: flex; gap: 0.5rem; font-size: 0.85rem; color: var(--color-muted, #9aa3b2); margin-bottom: 1.5rem; }
+  .gig-breadcrumbs a { color: inherit; text-decoration: none; }
+  .gig-breadcrumbs a:hover { text-decoration: underline; }
+  .gig-layout { display: grid; grid-template-columns: 1fr 22rem; gap: 2.5rem; align-items: start; }
+  .gig-cover { width: 100%; border-radius: 1rem; margin-bottom: 1.5rem; }
+  .gig-title { font-size: 1.9rem; margin: 0 0 1rem; }
+  .gig-meta { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; color: var(--color-muted, #9aa3b2); font-size: 0.9rem; margin-bottom: 2rem; }
+  .gig-seller { display: inline-flex; align-items: center; gap: 0.5rem; color: inherit; }
+  .gig-avatar { width: 2rem; height: 2rem; border-radius: 50%; object-fit: cover; }
+  .gig-avatar--initial { display: inline-flex; align-items: center; justify-content: center; background: #10b981; color: #04120c; font-weight: 700; }
+  .gig-desc h2, .gig-reviews h2 { font-size: 1.15rem; margin: 0 0 0.75rem; }
+  .gig-desc__text { white-space: pre-wrap; line-height: 1.65; color: #d4d8e0; }
+  .gig-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+  .gig-tag { font-size: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 999px; border: 1px solid rgba(255,255,255,0.15); color: var(--color-muted, #9aa3b2); }
+  .gig-reviews { margin-top: 2.5rem; }
+  .gig-review { border-top: 1px solid rgba(255,255,255,0.08); padding: 1rem 0; }
+  .gig-review__head { display: flex; gap: 0.75rem; align-items: baseline; font-size: 0.9rem; }
+  .gig-review__stars { color: #fbbf24; }
+  .gig-review__head time { color: var(--color-muted, #9aa3b2); font-size: 0.78rem; margin-left: auto; }
+  .gig-review p { margin: 0.5rem 0 0; color: #c6cbd6; font-size: 0.9rem; }
+  .gig-buy {
+    position: sticky; top: 6rem;
+    background: var(--color-surface, #0f1115);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 1rem;
+    padding: 1.25rem;
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .gig-buy h2 { font-size: 1rem; margin: 0; }
+  .gig-buy__empty { color: var(--color-muted, #9aa3b2); font-size: 0.9rem; }
+  .gig-package-card {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.75rem;
+    padding: 1rem;
+    display: flex; flex-direction: column; gap: 0.5rem;
+  }
+  .gig-package-card--featured { border-color: rgba(16, 185, 129, 0.5); }
+  .gig-package-card__head { display: flex; justify-content: space-between; align-items: center; }
+  .gig-package-card__badge { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; color: #04120c; background: #34d399; border-radius: 999px; padding: 0.1rem 0.5rem; }
+  .gig-package-card__title { font-size: 0.85rem; color: var(--color-muted, #9aa3b2); margin: 0; }
+  .gig-package-card__price { font-size: 1.25rem; font-weight: 700; }
+  .gig-package-card__price span { font-size: 0.8rem; font-weight: 400; color: var(--color-muted, #9aa3b2); }
+  .gig-package-card__features { margin: 0; padding-left: 1.1rem; font-size: 0.82rem; color: #c6cbd6; display: flex; flex-direction: column; gap: 0.25rem; }
+  .gig-order-btn { margin-top: auto; }
+  .gig-buy__note { font-size: 0.8rem; min-height: 1em; margin: 0; }
+  @media (max-width: 900px) { .gig-layout { grid-template-columns: 1fr; } .gig-buy { position: static; } }
+</style>

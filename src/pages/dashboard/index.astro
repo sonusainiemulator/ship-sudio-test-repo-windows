@@ -1,0 +1,84 @@
+---
+import DashboardLayout from "../../layouts/DashboardLayout.astro";
+---
+
+<DashboardLayout
+  title="Dashboard — Rakebig"
+  description="Your Rakebig seller and buyer dashboard."
+>
+  <h1 class="dash-page__title">Overview</h1>
+
+  <div class="dash-stats" id="dash-stats">
+    <div class="dash-stat"><span>Active gigs</span><strong id="stat-gigs">–</strong></div>
+    <div class="dash-stat"><span>Orders received</span><strong id="stat-sold">–</strong></div>
+    <div class="dash-stat"><span>Orders placed</span><strong id="stat-bought">–</strong></div>
+    <div class="dash-stat"><span>Completed</span><strong id="stat-done">–</strong></div>
+  </div>
+
+  <div class="dash-cards">
+    <a class="dash-card" href="/dashboard/gigs/new">
+      <h2>List a new gig</h2>
+      <p>Package your AI or software service with tiers and pricing.</p>
+    </a>
+    <a class="dash-card" href="/dashboard/gigs">
+      <h2>Manage gigs</h2>
+      <p>Edit pricing, pause or archive your listings.</p>
+    </a>
+    <a class="dash-card" href="/dashboard/orders">
+      <h2>Orders</h2>
+      <p>Track orders you've sold and purchased.</p>
+    </a>
+  </div>
+</DashboardLayout>
+
+<script>
+  import { supabase } from "../../lib/supabase";
+
+  window.addEventListener("rakebig:auth", async (e) => {
+    const user = (e as CustomEvent).detail.user;
+    if (!supabase) return;
+
+    const [gigsRes, soldRes, boughtRes, doneRes] = await Promise.all([
+      supabase.from("gigs").select("id", { count: "exact", head: true }).eq("seller_id", user.id).eq("status", "active"),
+      supabase.from("orders").select("id", { count: "exact", head: true }).eq("seller_id", user.id),
+      supabase.from("orders").select("id", { count: "exact", head: true }).eq("buyer_id", user.id),
+      supabase.from("orders").select("id", { count: "exact", head: true }).eq("seller_id", user.id).eq("status", "completed"),
+    ]);
+
+    const set = (id: string, v?: number | null) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = String(v ?? 0);
+    };
+    set("stat-gigs", gigsRes.count);
+    set("stat-sold", soldRes.count);
+    set("stat-bought", boughtRes.count);
+    set("stat-done", doneRes.count);
+  });
+</script>
+
+<style>
+  .dash-page__title { font-size: 1.5rem; margin: 0 0 1.25rem; }
+  .dash-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.75rem; margin-bottom: 1.5rem; }
+  .dash-stat {
+    background: var(--color-surface, #0f1115);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 0.75rem;
+    padding: 1rem;
+    display: flex; flex-direction: column; gap: 0.25rem;
+  }
+  .dash-stat span { font-size: 0.78rem; color: var(--color-muted, #9aa3b2); }
+  .dash-stat strong { font-size: 1.5rem; }
+  .dash-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.75rem; }
+  .dash-card {
+    background: var(--color-surface, #0f1115);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 0.75rem;
+    padding: 1.1rem;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.15s ease;
+  }
+  .dash-card:hover { border-color: rgba(16, 185, 129, 0.5); }
+  .dash-card h2 { font-size: 1rem; margin: 0 0 0.35rem; }
+  .dash-card p { font-size: 0.85rem; color: var(--color-muted, #9aa3b2); margin: 0; }
+</style>

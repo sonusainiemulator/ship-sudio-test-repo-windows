@@ -1,0 +1,102 @@
+---
+import DashboardLayout from "../../../layouts/DashboardLayout.astro";
+---
+
+<DashboardLayout
+  title="My Gigs — Rakebig"
+  description="Manage your marketplace gigs."
+>
+  <div class="dash-page__head">
+    <h1 class="dash-page__title">My Gigs</h1>
+    <a class="btn btn-dark" href="/dashboard/gigs/new">+ New gig</a>
+  </div>
+
+  <div class="gig-table" id="gig-table">
+    <div class="gig-table__loading">Loading…</div>
+  </div>
+</DashboardLayout>
+
+<script>
+  import { supabase } from "../../../lib/supabase";
+
+  const STATUS_LABEL: Record<string, string> = {
+    draft: "Draft", active: "Active", paused: "Paused", archived: "Archived",
+  };
+
+  window.addEventListener("rakebig:auth", async (e) => {
+    const user = (e as CustomEvent).detail.user;
+    if (!supabase) return;
+    const table = document.getElementById("gig-table")!;
+
+    const { data: gigs, error } = await supabase
+      .from("gigs")
+      .select("id, title, slug, status, price_cents, currency, delivery_days, created_at")
+      .eq("seller_id", user.id)
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      table.innerHTML = `<p class="gig-table__error">${error.message}</p>`;
+      return;
+    }
+    if (!gigs?.length) {
+      table.innerHTML = `<p class="gig-table__empty">No gigs yet — <a href="/dashboard/gigs/new">list your first gig</a>.</p>`;
+      return;
+    }
+
+    table.innerHTML = `
+      <table class="gig-table__grid">
+        <thead><tr><th>Gig</th><th>Price</th><th>Delivery</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          ${gigs.map((g) => `
+            <tr>
+              <td><strong>${escapeHtml(g.title)}</strong><br/><span class="gig-table__slug">/gigs/live/${escapeHtml(g.slug)}</span></td>
+              <td>${formatMoney(g.price_cents, g.currency)}</td>
+              <td>${g.delivery_days ? `${g.delivery_days}d` : "—"}</td>
+              <td><span class="gig-status gig-status--${g.status}">${STATUS_LABEL[g.status] ?? g.status}</span></td>
+              <td class="gig-table__actions">
+                <a href="/gigs/live/${escapeHtml(g.slug)}" target="_blank" rel="noopener">View</a>
+                <a href="/dashboard/gigs/edit?id=${g.id}">Edit</a>
+              </td>
+            </tr>`).join("")}
+        </tbody>
+      </table>`;
+  });
+
+  function escapeHtml(s: string) {
+    return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
+  }
+  function formatMoney(cents: number, currency: string) {
+    try {
+      return new Intl.NumberFormat("en-US", { style: "currency", currency: currency || "USD" }).format(cents / 100);
+    } catch {
+      return `${(cents / 100).toFixed(2)} ${currency}`;
+    }
+  }
+</script>
+
+<style>
+  .dash-page__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; }
+  .dash-page__title { font-size: 1.5rem; margin: 0; }
+  .gig-table {
+    background: var(--color-surface, #0f1115);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 0.75rem;
+    overflow: hidden;
+  }
+  .gig-table__loading, .gig-table__empty, .gig-table__error { padding: 1.25rem; color: var(--color-muted, #9aa3b2); }
+  .gig-table__grid { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .gig-table__grid th {
+    text-align: left; padding: 0.75rem 1rem; font-size: 0.75rem;
+    text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-muted, #9aa3b2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .gig-table__grid td { padding: 0.85rem 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.05); vertical-align: top; }
+  .gig-table__slug { font-size: 0.75rem; color: var(--color-muted, #9aa3b2); }
+  .gig-table__actions { white-space: nowrap; display: flex; gap: 0.9rem; }
+  .gig-table__actions a { color: #34d399; text-decoration: none; font-size: 0.85rem; }
+  .gig-status { font-size: 0.75rem; padding: 0.15rem 0.55rem; border-radius: 999px; border: 1px solid rgba(255,255,255,0.15); }
+  .gig-status--active { color: #34d399; border-color: rgba(52,211,153,0.4); }
+  .gig-status--paused { color: #fbbf24; border-color: rgba(251,191,36,0.4); }
+  .gig-status--draft { color: #9aa3b2; }
+  .gig-status--archived { color: #f87171; border-color: rgba(248,113,113,0.4); }
+</style>
