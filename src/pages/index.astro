@@ -449,6 +449,49 @@ const trustedCells = [3, 0, 4, 1, 2, 2, 4, 0, 3, 1].map((i) => baseLogos[i]);
       </div>
     </section>
 
+    <!-- ============ SELL WITH AI (MCP) ============ -->
+    <section class="mcp-sell">
+      <div class="container mcp-sell__inner reveal">
+        <div class="mcp-sell__copy">
+          <p class="eyebrow">For freelancer sellers</p>
+          <h2 class="mcp-sell__title">Your storefront, run by your AI assistant.</h2>
+          <p class="mcp-sell__sub">
+            Connect Claude, ChatGPT, Cursor, or any MCP-compatible client to your
+            Rakebig seller account. Manage gigs, services, listings, and orders with
+            plain language — no dashboard required.
+          </p>
+          <ul class="mcp-sell__caps">
+            <li>Gigs &amp; services — create, price, update</li>
+            <li>Listings &amp; orders — track to completed</li>
+            <li>Read-only or read+write token scopes</li>
+            <li>OAuth 2.1 sign-in · revoke anytime</li>
+          </ul>
+          <div class="mcp-sell__actions">
+            <a href={BOOK_CONSULTATION_URL} target="_blank" rel="noopener noreferrer" class="mcp-sell__cta">
+              Become a seller
+            </a>
+            <a href="/gigs#seller-mcp" class="mcp-sell__link">See how it works on the marketplace →</a>
+          </div>
+        </div>
+        <div class="mcp-sell__terminal" aria-label="MCP seller demo">
+          <div class="mcp-sell__terminal-bar">
+            <span></span><span></span><span></span>
+            <em>claude desktop — MCP: rakebig-seller</em>
+          </div>
+          <pre class="mcp-sell__terminal-body"><code><span class="mcp-sell__t-dim">you&gt;</span> list my pending orders
+<span class="mcp-sell__t-mcp">MCP → rakebig/list_orders &#123;"status":"pending"&#125;</span>
+<span class="mcp-sell__t-dim">seller&gt;</span> 3 orders · $1,240 pending
+
+<span class="mcp-sell__t-dim">you&gt;</span> create a gig: "Perfex CRM Setup"
+              $299 · 3-day delivery
+<span class="mcp-sell__t-mcp">MCP → rakebig/create_gig ✓ slug: perfex-crm-setup-a1b2c3</span>
+
+<span class="mcp-sell__t-dim">you&gt;</span> mark order #1042 delivered
+<span class="mcp-sell__t-mcp">MCP → rakebig/update_order_status ✓</span></code></pre>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ CTA ============ -->
     <section class="cta">
       <div class="cta__blob cta__blob--1" aria-hidden="true"></div>
@@ -1070,6 +1113,136 @@ const trustedCells = [3, 0, 4, 1, 2, 2, 4, 0, 3, 1].map((i) => baseLogos[i]);
     background: linear-gradient(90deg, #659cff 0%, #cee2f2 85%);
   }
   .stories__dot.is-active:hover { background: linear-gradient(90deg, #659cff 0%, #cee2f2 85%); }
+
+  /* ---------- SELL WITH AI (MCP) ---------- */
+  .mcp-sell {
+    padding: 96px 0;
+    background: var(--color-panel);
+  }
+  .mcp-sell__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 56px;
+    align-items: center;
+  }
+  .mcp-sell__title {
+    font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    margin: 0 0 16px;
+    line-height: 1.2;
+  }
+  .mcp-sell__sub {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: rgba(12, 14, 28, 0.65);
+    margin: 0 0 24px;
+    max-width: 480px;
+  }
+  .mcp-sell__caps {
+    list-style: none;
+    margin: 0 0 32px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 20px;
+  }
+  .mcp-sell__caps li {
+    position: relative;
+    padding-left: 20px;
+    font-size: 0.88rem;
+    color: rgba(12, 14, 28, 0.75);
+    line-height: 1.45;
+  }
+  .mcp-sell__caps li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.5em;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-blue);
+  }
+  .mcp-sell__actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .mcp-sell__cta {
+    display: inline-flex;
+    align-items: center;
+    padding: 13px 26px;
+    background: var(--color-ink);
+    color: #ffffff;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+  .mcp-sell__cta:hover {
+    background: var(--color-blue);
+    transform: translateY(-1px);
+  }
+  .mcp-sell__link {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--color-blue);
+    text-decoration: none;
+  }
+  .mcp-sell__link:hover {
+    text-decoration: underline;
+  }
+  .mcp-sell__terminal {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(12, 14, 28, 0.18);
+  }
+  .mcp-sell__terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 16px;
+    background: #21262d;
+    border-bottom: 1px solid #30363d;
+  }
+  .mcp-sell__terminal-bar span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ff5f57;
+  }
+  .mcp-sell__terminal-bar span:nth-child(2) { background: #febc2e; }
+  .mcp-sell__terminal-bar span:nth-child(3) { background: #28c840; }
+  .mcp-sell__terminal-bar em {
+    font-style: normal;
+    font-size: 0.72rem;
+    color: #8b949e;
+    margin-left: 10px;
+  }
+  .mcp-sell__terminal-body {
+    margin: 0;
+    padding: 20px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    line-height: 1.75;
+    color: #c9d1d9;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .mcp-sell__t-dim { color: #8b949e; }
+  .mcp-sell__t-mcp { color: #7dd3a8; }
+
+  @media (max-width: 900px) {
+    .mcp-sell { padding: 64px 0; }
+    .mcp-sell__inner { grid-template-columns: 1fr; gap: 36px; }
+    .mcp-sell__caps { grid-template-columns: 1fr; }
+  }
 
   /* ---------- CTA ---------- */
   .cta {

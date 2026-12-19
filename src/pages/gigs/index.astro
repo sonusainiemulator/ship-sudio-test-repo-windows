@@ -150,6 +150,76 @@ const pageDescription =
         ))}
       </div>
 
+      <!-- Seller MCP Feature -->
+      <section class="gigs-mcp" id="seller-mcp">
+        <div class="gigs-mcp__inner">
+          <div class="gigs-mcp__copy">
+            <span class="gigs-mcp__badge">FOR FREELANCER SELLERS</span>
+            <h2>Your storefront, run by your AI assistant</h2>
+            <p>
+              Connect Claude, ChatGPT, Cursor, or any MCP-compatible client to your
+              Rakebig seller account. Manage gigs, services, listings, and orders with
+              plain language — no dashboard required.
+            </p>
+
+            <ol class="gigs-mcp__steps">
+              <li>
+                <strong>1. Get your seller access</strong>
+                <span>Become a seller and we'll set up your account plus an <code>rbk_…</code> MCP token with read or read+write scopes.</span>
+              </li>
+              <li>
+                <strong>2. Paste it into your AI client</strong>
+                <span>One config line connects Claude Desktop, Cursor, Windsurf, or any MCP client to <code>POST /mcp</code>.</span>
+              </li>
+              <li>
+                <strong>3. Just ask</strong>
+                <span>"List my pending orders", "Create a gig for Perfex CRM setup at $299", "Mark order #1042 as delivered".</span>
+              </li>
+            </ol>
+
+            <div class="gigs-mcp__safety">
+              <span>🔒 Read-only or read+write scopes</span>
+              <span>↩️ Revoke tokens anytime</span>
+              <span>🛡️ OAuth 2.1 (PKCE) sign-in</span>
+            </div>
+
+            <a href={BOOK_CONSULTATION_URL} target="_blank" rel="noopener noreferrer" class="gigs-mcp__cta">
+              Become a seller
+            </a>
+          </div>
+
+          <div class="gigs-mcp__demo" aria-label="MCP integration demo">
+            <div class="gigs-mcp__terminal">
+              <div class="gigs-mcp__terminal-bar">
+                <span></span><span></span><span></span>
+                <em>claude desktop — MCP: rakebig-seller</em>
+              </div>
+              <pre class="gigs-mcp__terminal-body"><code><span class="gigs-mcp__t-dim">you&gt;</span> list my pending orders
+<span class="gigs-mcp__t-mcp">MCP → rakebig/list_orders &#123;"status":"pending"&#125;</span>
+<span class="gigs-mcp__t-dim">seller&gt;</span> 3 orders · $1,240 pending
+
+<span class="gigs-mcp__t-dim">you&gt;</span> create a gig: "Perfex CRM Setup"
+              $299 · 3-day delivery
+<span class="gigs-mcp__t-mcp">MCP → rakebig/create_gig ✓ slug: perfex-crm-setup-a1b2c3</span>
+
+<span class="gigs-mcp__t-dim">you&gt;</span> mark order #1042 delivered
+<span class="gigs-mcp__t-mcp">MCP → rakebig/update_order_status ✓</span></code></pre>
+            </div>
+
+            <div class="gigs-mcp__tools">
+              <span class="gigs-mcp__tools-title">What your AI can manage</span>
+              <div class="gigs-mcp__tools-grid">
+                <div><strong>Account</strong><span>Profile &amp; revenue summary</span></div>
+                <div><strong>Gigs</strong><span>Create, update &amp; price offers</span></div>
+                <div><strong>Services</strong><span>Hourly, fixed &amp; retainer</span></div>
+                <div><strong>Listings</strong><span>Classifieds &amp; products</span></div>
+                <div><strong>Orders</strong><span>Statuses from pending → completed</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- Custom Project Promo Banner -->
       <section class="gigs-custom-banner">
         <div class="gigs-custom-banner__left">
@@ -1026,11 +1096,227 @@ const pageDescription =
     margin: 10px 0 0 0;
   }
 
+  /* ============ SELLER MCP FEATURE ============ */
+  .gigs-mcp {
+    margin-bottom: 60px;
+    background: #0d1117;
+    border-radius: 12px;
+    padding: 48px;
+    color: #e6e9ef;
+  }
+
+  .gigs-mcp__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 48px;
+    align-items: center;
+  }
+
+  .gigs-mcp__badge {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #7dd3a8;
+    background: rgba(29, 191, 115, 0.15);
+    border: 1px solid rgba(29, 191, 115, 0.35);
+    padding: 4px 12px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 14px;
+  }
+
+  .gigs-mcp__copy h2 {
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0 0 12px 0;
+    line-height: 1.25;
+  }
+
+  .gigs-mcp__copy > p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #9aa3b2;
+    margin: 0 0 24px 0;
+  }
+
+  .gigs-mcp__steps {
+    list-style: none;
+    margin: 0 0 24px 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .gigs-mcp__steps li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .gigs-mcp__steps strong {
+    font-size: 0.9rem;
+    color: #ffffff;
+  }
+
+  .gigs-mcp__steps span {
+    font-size: 0.84rem;
+    color: #9aa3b2;
+    line-height: 1.5;
+  }
+
+  .gigs-mcp__steps code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    color: #7dd3a8;
+    background: rgba(125, 211, 168, 0.1);
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+
+  .gigs-mcp__safety {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .gigs-mcp__safety span {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: #c4cbd8;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 5px 10px;
+    border-radius: 99px;
+  }
+
+  .gigs-mcp__cta {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 22px;
+    background: #1dbf73;
+    color: #ffffff;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+
+  .gigs-mcp__cta:hover {
+    background: #19a463;
+  }
+
+  .gigs-mcp__demo {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+  }
+
+  .gigs-mcp__terminal {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .gigs-mcp__terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    background: #21262d;
+    border-bottom: 1px solid #30363d;
+  }
+
+  .gigs-mcp__terminal-bar span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ff5f57;
+  }
+
+  .gigs-mcp__terminal-bar span:nth-child(2) { background: #febc2e; }
+  .gigs-mcp__terminal-bar span:nth-child(3) { background: #28c840; }
+
+  .gigs-mcp__terminal-bar em {
+    font-style: normal;
+    font-size: 0.72rem;
+    color: #8b949e;
+    margin-left: 10px;
+  }
+
+  .gigs-mcp__terminal-body {
+    margin: 0;
+    padding: 16px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.76rem;
+    line-height: 1.7;
+    color: #c9d1d9;
+    overflow-x: auto;
+    white-space: pre;
+  }
+
+  .gigs-mcp__t-dim { color: #8b949e; }
+  .gigs-mcp__t-mcp { color: #7dd3a8; }
+
+  .gigs-mcp__tools {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+
+  .gigs-mcp__tools-title {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #8b949e;
+    margin-bottom: 12px;
+  }
+
+  .gigs-mcp__tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+  }
+
+  .gigs-mcp__tools-grid div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .gigs-mcp__tools-grid strong {
+    font-size: 0.82rem;
+    color: #ffffff;
+  }
+
+  .gigs-mcp__tools-grid span {
+    font-size: 0.72rem;
+    color: #9aa3b2;
+    line-height: 1.4;
+  }
+
   @media (max-width: 900px) {
     .gigs-header-sec,
     .gigs-custom-banner {
       flex-direction: column;
       align-items: flex-start;
+    }
+
+    .gigs-mcp {
+      padding: 32px 24px;
+    }
+
+    .gigs-mcp__inner {
+      grid-template-columns: 1fr;
+      gap: 32px;
     }
   }
 </style>
